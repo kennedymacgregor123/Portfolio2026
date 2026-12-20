@@ -29,7 +29,7 @@ function StepButton({
       aria-label={label}
       disabled={disabled}
       onClick={onClick}
-      className="inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] bg-transparent p-0 transition-colors hover:bg-[#f1f2f4] hover:text-[rgb(31,37,45)] disabled:cursor-default disabled:opacity-25 disabled:hover:bg-transparent"
+      className="inline-flex size-[18px] shrink-0 cursor-pointer items-center justify-center rounded-[4px] bg-transparent p-0 transition-colors hover:bg-[var(--ct-hover,#f1f2f4)] hover:text-[var(--ct-ink,rgb(31,37,45))] disabled:cursor-default disabled:opacity-25 disabled:hover:bg-transparent"
       style={{ color: MUTED }}
     >
       <Icon size={10} strokeWidth={2.75} />

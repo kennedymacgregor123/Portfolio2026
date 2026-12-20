@@ -2,6 +2,7 @@ import { useEffect, useLayoutEffect, useState } from "react"
 
 import { About } from "./about"
 import { CaseStudyPage } from "./case-study"
+import { Corners } from "./corners"
 import { Home } from "./home"
 import { CASE_STUDIES, nextProject } from "./projects"
 import { ViewSwitch, type View } from "./view-switch"
@@ -168,6 +169,7 @@ export function Landing() {
       ) : (
         <Home onOpen={openProject} />
       )}
+      <Corners />
     </div>
   )
 }

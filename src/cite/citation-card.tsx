@@ -109,7 +109,7 @@ function GlyphTile({ icon: Icon }: { icon: LucideIcon }) {
   return (
     <span
       className="inline-flex size-[13px] shrink-0 items-center justify-center rounded-[3px]"
-      style={{ background: HAIRLINE, color: MUTED, boxShadow: "0 0 0 1px #fff" }}
+      style={{ background: HAIRLINE, color: MUTED, boxShadow: "0 0 0 1px var(--ct-card, #fff)" }}
     >
       <Icon size={8} strokeWidth={2.5} />
     </span>
@@ -135,11 +135,11 @@ export function AttributionMark({ attribution }: { attribution: Attribution }) {
           {attribution.sources.slice(0, 3).map((s, i, all) => (
             <span
               key={s.name}
-              className="relative inline-flex overflow-hidden rounded-[3px] bg-white"
+              className="relative inline-flex overflow-hidden rounded-[3px] bg-[var(--ct-card,#fff)]"
               style={{
                 marginLeft: i === 0 ? 0 : -4,
                 zIndex: all.length - i,
-                boxShadow: "0 0 0 1px #fff",
+                boxShadow: "0 0 0 1px var(--ct-card, #fff)",
               }}
             >
               <Logo domain={s.domain} name={s.name} size={13} style={{ borderRadius: 3 }} />
@@ -191,8 +191,8 @@ function ChipRow({ chips }: { chips: Chip[] }) {
 
 function Cta({ label, href }: { label: string; href?: string }) {
   const cls =
-    "inline-flex h-6 cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[12px] font-medium leading-none text-white no-underline transition-colors hover:bg-[rgb(55,62,72)]"
-  const style: CSSProperties = { background: INK, color: "#fff" }
+    "inline-flex h-6 cursor-pointer items-center gap-1 rounded-[10px] px-2 text-[12px] font-medium leading-none text-[var(--ct-on-ink,#fff)] no-underline transition-colors hover:bg-[var(--ct-ink-hover,rgb(55,62,72))]"
+  const style: CSSProperties = { background: INK, color: "var(--ct-on-ink, #fff)" }
   return href === undefined ? (
     <button type="button" className={cls} style={style}>
       {label}
@@ -472,7 +472,7 @@ export function CitationCard({
       <span className="block">
         <span
           className="mb-1.5 block text-[9px] font-semibold uppercase leading-3 tracking-[0.12em]"
-          style={{ color: "rgba(31,37,45,0.5)" }}
+          style={{ color: "var(--ct-faint, rgba(31,37,45,0.5))" }}
         >
           {slot}
           {empty ? " — empty" : ""}
@@ -480,8 +480,8 @@ export function CitationCard({
         <span
           className="block rounded-[4px] border border-dashed p-1.5"
           style={{
-            borderColor: "rgba(31,37,45,0.22)",
-            background: empty ? "rgba(31,37,45,0.03)" : undefined,
+            borderColor: "var(--ct-dash, rgba(31,37,45,0.22))",
+            background: empty ? "var(--ct-empty, rgba(31,37,45,0.03))" : undefined,
             minHeight: empty ? 16 : undefined,
           }}
         >
@@ -494,14 +494,14 @@ export function CitationCard({
   return (
     <span
       className={cx(
-        "block w-[21rem] max-w-full rounded-[8px] border bg-white p-3.5 text-left text-[13px] font-normal not-italic leading-normal tracking-normal antialiased",
+        "block w-[21rem] max-w-full rounded-[8px] border bg-[var(--ct-card,#fff)] p-3.5 text-left text-[13px] font-normal not-italic leading-normal tracking-normal antialiased",
         className,
       )}
       style={{
         borderColor: CARD_EDGE,
         color: INK,
         fontFamily: FONT,
-        boxShadow: "0 1px 2px rgba(16,24,40,0.04), 0 8px 24px -8px rgba(16,24,40,0.14)",
+        boxShadow: "var(--ct-shadow, 0 1px 2px rgba(16,24,40,0.04), 0 8px 24px -8px rgba(16,24,40,0.14))",
         ...style,
       }}
       data-citation-kind={c.kind}

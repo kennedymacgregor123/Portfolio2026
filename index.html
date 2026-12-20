@@ -71,6 +71,18 @@
         #loader .dot:nth-child(3) { translate: 14px 0; }
       }
     </style>
+    <!-- Dark or light before anything paints: the saved choice, else the system's. -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme")
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+    <style>
+      html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] #loader { background: #131313; }
+      html[data-theme="dark"] #loader .dot { background: #d8d8d5; }
+    </style>
   </head>
   <body>
     <div id="loader" role="status" aria-label="Loading">

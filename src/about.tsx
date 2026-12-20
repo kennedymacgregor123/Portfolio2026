@@ -20,7 +20,7 @@ const BIO: Run[] = [
 const LINKEDIN = "https://www.linkedin.com/in/kennedy-macgregor-2b8a251b9/"
 
 /** The address the email dialog shows and opens. Fill this in. */
-const EMAIL = "kennedymacgreg@gmail.com"
+export const EMAIL = "kennedymacgreg@gmail.com"
 
 /** The animated signature, shown bottom left. Lives in `landing/public/`. */
 const SIGNATURE = "/signature.mp4"

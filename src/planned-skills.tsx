@@ -9,9 +9,9 @@ import { AiLabel } from "./planned-badge"
  */
 
 const FONT = "font-['Inter_Variable',Inter,system-ui,sans-serif]"
-const INK = "#1d1d1b"
-const MUTED = "#6b6b68"
-const LINE = "#ebebe9"
+const INK = "var(--fig-ink, #1d1d1b)"
+const MUTED = "var(--rh-muted, #6b6b68)"
+const LINE = "var(--fig-line, #ebebe9)"
 
 type Icon = React.ComponentType<{ className?: string; strokeWidth?: number }>
 type Finding = { label: string; value?: string; swatches?: string[] }
@@ -120,7 +120,7 @@ function SkillCard({ skill, active, onSelect }: { skill: Skill; active: boolean;
         boxShadow: active ? "0 0 0 3px rgba(29,29,27,0.06), 0 6px 16px -10px rgba(15,15,15,0.25)" : "0 1px 2px rgba(15,15,15,0.03)",
       }}
     >
-      <span className="flex size-[26px] shrink-0 items-center justify-center rounded-[8px]" style={{ background: "#f4f4f2" }}>
+      <span className="flex size-[26px] shrink-0 items-center justify-center rounded-[8px]" style={{ background: "var(--fig-panel, #f4f4f2)" }}>
         <Icon className="size-[14px]" strokeWidth={1.8} />
       </span>
       <span className="min-w-0 flex-1 text-[13px] leading-tight font-semibold" style={{ color: INK }}>
@@ -136,7 +136,7 @@ function SkillCard({ skill, active, onSelect }: { skill: Skill; active: boolean;
 function Stage({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div>
-      <div className="mb-2 text-[11px] font-medium tracking-[0.08em] uppercase" style={{ color: "#9a9a96" }}>
+      <div className="mb-2 text-[11px] font-medium tracking-[0.08em] uppercase" style={{ color: "var(--rh-muted, #9a9a96)" }}>
         {label}
       </div>
       {children}
@@ -181,7 +181,7 @@ export function SkillsFigure() {
           </span>
         </div>
         <div className="mt-2 text-[17px] font-semibold tracking-[-0.01em]">{active.name}</div>
-        <p className="mt-1.5 text-[13px] leading-[1.55]" style={{ color: "#4a4a48" }}>
+        <p className="mt-1.5 text-[13px] leading-[1.55]" style={{ color: "var(--rh-ink-2, #4a4a48)" }}>
           {active.does}
         </p>
         <div className="mt-3 text-[12px]" style={{ color: MUTED }}>
@@ -192,7 +192,7 @@ export function SkillsFigure() {
         </div>
 
         <div className="mt-4 border-t pt-3.5" style={{ borderColor: LINE }}>
-          <div className="mb-2.5 text-[11px] font-medium tracking-[0.08em] uppercase" style={{ color: "#9a9a96" }}>
+          <div className="mb-2.5 text-[11px] font-medium tracking-[0.08em] uppercase" style={{ color: "var(--rh-muted, #9a9a96)" }}>
             {active.stage === "Check" ? "Checks for Planned Live" : active.stage === "Compose" ? "Rules it follows" : "What it found for Planned Live"}
           </div>
           <ul className="flex flex-col gap-2.5">
@@ -205,7 +205,7 @@ export function SkillsFigure() {
                 )}
                 <span className="min-w-0">
                   <span className="font-medium">{f.label}</span>
-                  {f.value && <span style={{ color: "#4a4a48" }}> · {f.value}</span>}
+                  {f.value && <span style={{ color: "var(--rh-ink-2, #4a4a48)" }}> · {f.value}</span>}
                   {f.swatches && (
                     <span className="mt-1.5 flex flex-wrap gap-1.5">
                       {f.swatches.map((c) => (

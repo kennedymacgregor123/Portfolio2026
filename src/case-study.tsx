@@ -98,7 +98,7 @@ function MediaSlot({ media, figure }: { media: Media; figure: number }) {
         <img src={media.src} alt={media.alt} className="case-media w-full object-cover" />
       ) : (
         <div
-          className={`case-media card-tidy group/media relative isolate flex min-h-[18rem] items-center justify-center ${
+          className={`case-media case-fig-panel card-tidy group/media relative isolate flex min-h-[18rem] items-center justify-center ${
             media.bleed
               ? "overflow-hidden"
               : `p-6 sm:p-10 ${media.interactive || media.tag || media.fullPage ? "pt-[3.75rem] sm:pt-14" : ""}`

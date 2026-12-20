@@ -214,7 +214,7 @@ export function Home({ onOpen }: { onOpen: OpenProject }) {
   return (
     <main
       className={`view-in flex flex-1 flex-col items-center pb-24 ${
-        mode === "carousel" ? "home-fit px-4 sm:px-5 sm:pb-5" : mode === "grid" ? "px-4 sm:px-20 sm:pb-5" : "px-4 sm:px-20"
+        mode === "carousel" ? "home-fit px-4 sm:px-5 sm:pb-5" : mode === "grid" ? "px-4 sm:px-20 sm:pb-5 lg:pb-[4.5rem]" : "px-4 sm:px-20"
       }`}
     >
       <h1 className="sr-only">Kennedy MacGregor, product designer: selected work</h1>

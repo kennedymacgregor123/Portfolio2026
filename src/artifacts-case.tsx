@@ -22,7 +22,7 @@ function Sheet({ children, className = "" }: { children: React.ReactNode; classN
   return (
     <div
       className={`rounded-[14px] border bg-white shadow-[inset_0_1px_0_rgba(255,255,255,0.9),0_1px_2px_rgba(15,15,15,0.04),0_14px_34px_-18px_rgba(15,15,15,0.16)] ${FONT} ${className}`}
-      style={{ borderColor: "#e9e9e6", color: INK }}
+      style={{ borderColor: "var(--fig-line, #e9e9e6)", color: INK }}
     >
       {children}
     </div>
@@ -31,12 +31,12 @@ function Sheet({ children, className = "" }: { children: React.ReactNode; classN
 
 function MiniKpi({ label, value, delta, down }: { label: string; value: string; delta: string; down?: boolean }) {
   return (
-    <div className="min-w-0 flex-1 rounded-[10px] border bg-[#fafaf9] px-2.5 pt-2 pb-2.5" style={{ borderColor: "#efefed" }}>
+    <div className="min-w-0 flex-1 rounded-[10px] border bg-[#fafaf9] px-2.5 pt-2 pb-2.5" style={{ borderColor: "var(--fig-line, #efefed)" }}>
       <div className="text-[9.5px] leading-tight whitespace-nowrap" style={{ color: MUTED }}>{label}</div>
       <div className="mt-1 text-[16px] leading-none font-semibold tracking-[-0.3px] tabular-nums">{value}</div>
       <span
         className="mt-2 inline-flex items-center gap-0.5 rounded-full px-1.5 py-px text-[9px] font-medium tabular-nums"
-        style={down ? { background: "#fcecea", color: "#b8433b" } : { background: "#e7f5ed", color: "#2b7a51" }}
+        style={down ? { background: "var(--fig-raised, #fcecea)", color: "#b8433b" } : { background: "var(--fig-panel, #e7f5ed)", color: "#2b7a51" }}
       >
         {down ? <TrendingDown strokeWidth={2.5} className="size-[8px]" aria-hidden /> : <TrendingUp strokeWidth={2.5} className="size-[8px]" aria-hidden />}
         {delta}
@@ -96,7 +96,7 @@ function RunDate({ date }: { date: string }) {
   return (
     <span
       className="shrink-0 rounded-full border bg-[#fafaf9] px-2 py-[1px] text-[9.5px] font-medium"
-      style={{ borderColor: "#ececea", color: MUTED }}
+      style={{ borderColor: "var(--fig-line, #ececea)", color: MUTED }}
     >
       {date}
     </span>
@@ -106,7 +106,7 @@ function RunDate({ date }: { date: string }) {
 /** A chart card inside a report: a title, an optional figure, the chart. */
 function ChartCard({ title, figure, children }: { title: string; figure?: string; children: React.ReactNode }) {
   return (
-    <div className="mt-3 rounded-[10px] border bg-[#fafaf9] px-3 pt-2.5 pb-2" style={{ borderColor: "#efefed" }}>
+    <div className="mt-3 rounded-[10px] border bg-[#fafaf9] px-3 pt-2.5 pb-2" style={{ borderColor: "var(--fig-line, #efefed)" }}>
       <div className="flex items-baseline justify-between">
         <span className="text-[10px] font-medium">{title}</span>
         {figure && (
@@ -156,8 +156,8 @@ function DriftingReports() {
             gradient bars, and an "AI insight" box nobody asked for. */}
         <div className="flex flex-1">
           <div
-            className={`flex-1 overflow-hidden rounded-[16px] border bg-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.35)] ${FONT}`}
-            style={{ borderColor: "#e0e7ff", color: "#1e1b4b" }}
+            className={`bf-card flex-1 overflow-hidden rounded-[16px] border bg-white shadow-[0_10px_30px_-12px_rgba(79,70,229,0.35)] ${FONT}`}
+            style={{ borderColor: "var(--fig-line, #e0e7ff)", color: "var(--fig-ink, #1e1b4b)" }}
           >
             <div className="px-3.5 py-2.5" style={{ background: "linear-gradient(120deg, #6366f1, #a855f7 60%, #ec4899)" }}>
               <div className="text-[12.5px] font-bold text-white">📊 Weekly Pipeline Review</div>
@@ -170,15 +170,15 @@ function DriftingReports() {
                   ["🎯", "Win rate", "31%", "#ecfdf5", "#059669"],
                   ["⏱️", "Cycle", "38d", "#fff7ed", "#ea580c"],
                 ].map(([e, l, v, bg, c]) => (
-                  <div key={l} className="min-w-0 flex-1 rounded-[10px] px-2 py-1.5" style={{ background: bg }}>
-                    <div className="truncate text-[8.5px] font-medium" style={{ color: c }}>
+                  <div key={l} className="min-w-0 flex-1 rounded-[10px] px-2 py-1.5" style={{ background: bfTint(bg!, c!) }}>
+                    <div className="truncate text-[8.5px] font-medium" style={{ color: bfInk(c!) }}>
                       {e} {l}
                     </div>
-                    <div className="text-[14px] font-extrabold" style={{ color: c }}>{v}</div>
+                    <div className="text-[14px] font-extrabold" style={{ color: bfInk(c!) }}>{v}</div>
                   </div>
                 ))}
               </div>
-              <div className="mt-2 rounded-[10px] border px-2 pt-1.5 pb-1" style={{ borderColor: "#eef2ff" }}>
+              <div className="mt-2 rounded-[10px] border px-2 pt-1.5 pb-1" style={{ borderColor: "var(--fig-line, #eef2ff)" }}>
                 <div className="text-[9.5px] font-semibold">📈 Pipeline Growth Trend</div>
                 <div className="mt-1 flex h-[38px] items-end gap-[4px]">
                   {[0.35, 0.55, 0.45, 0.7, 0.62, 0.85, 0.95].map((v, k) => (
@@ -186,7 +186,7 @@ function DriftingReports() {
                   ))}
                 </div>
               </div>
-              <div className="mt-2 rounded-[10px] px-2 py-1.5 text-[9px] leading-[1.4]" style={{ background: "linear-gradient(120deg, #fdf4ff, #eef2ff)", color: "#6b21a8" }}>
+              <div className="mt-2 rounded-[10px] px-2 py-1.5 text-[9px] leading-[1.4]" style={{ background: "var(--bf-insight, linear-gradient(120deg, #fdf4ff, #eef2ff))", color: bfInk("#6b21a8") }}>
                 <b>✨ AI Insight:</b> Pipeline is trending up! Keep up the momentum 🚀
               </div>
             </div>
@@ -199,8 +199,8 @@ function DriftingReports() {
           {!wide && note}
           <div className="flex flex-1">
             <div
-              className={`flex-1 overflow-hidden rounded-[12px] border bg-white p-3.5 shadow-[0_10px_30px_-12px_rgba(13,148,136,0.35)] ${FONT}`}
-              style={{ borderColor: "#ccfbf1", color: "#134e4a" }}
+              className={`bf-card flex-1 overflow-hidden rounded-[12px] border bg-white p-3.5 shadow-[0_10px_30px_-12px_rgba(13,148,136,0.35)] ${FONT}`}
+              style={{ borderColor: "var(--fig-line, #ccfbf1)", color: "var(--fig-ink, #134e4a)" }}
             >
               {/* The note's arrow lands on the title, which no longer
                   matches the first report's name, or its style. */}
@@ -212,15 +212,15 @@ function DriftingReports() {
                 >
                   🚀 Pipeline Update
                 </span>
-                <span className="rounded-full px-1.5 py-[1px] text-[8.5px] font-semibold" style={{ background: "#ccfbf1", color: "#0f766e" }}>
+                <span className="rounded-full px-1.5 py-[1px] text-[8.5px] font-semibold" style={{ background: bfTint("#ccfbf1", "#0f766e"), color: bfInk("#0f766e") }}>
                   2026-10-12
                 </span>
               </div>
-              <p className="mt-2 text-[10px] leading-[1.6]" style={{ color: "#475569" }}>
+              <p className="mt-2 text-[10px] leading-[1.6]" style={{ color: "var(--rh-ink-2, #475569)" }}>
                 Great week! 🎉 The team added{" "}
-                <span className="rounded-[4px] px-1 font-semibold" style={{ background: "#dbeafe", color: "#1d4ed8" }}>$390K</span> in new pipeline,
+                <span className="rounded-[4px] px-1 font-semibold" style={{ background: bfTint("#dbeafe", "#1d4ed8"), color: bfInk("#1d4ed8") }}>$390K</span> in new pipeline,
                 win rate is around{" "}
-                <span className="rounded-[4px] px-1 font-semibold" style={{ background: "#dcfce7", color: "#15803d" }}>30%</span> and deals are
+                <span className="rounded-[4px] px-1 font-semibold" style={{ background: bfTint("#dcfce7", "#15803d"), color: bfInk("#15803d") }}>30%</span> and deals are
                 taking a little longer to close.
               </p>
               <div className="mt-2 flex items-center gap-2.5">
@@ -238,7 +238,7 @@ function DriftingReports() {
                     ["#a78bfa", "Partner"],
                     ["#f472b6", "Events"],
                   ].map(([c, l]) => (
-                    <span key={l} className="flex items-center gap-1 rounded-full px-1.5 py-[1px]" style={{ background: "#f8fafc", color: "#475569" }}>
+                    <span key={l} className="flex items-center gap-1 rounded-full px-1.5 py-[1px]" style={{ background: "var(--fig-raised, #f8fafc)", color: "var(--rh-ink-2, #475569)" }}>
                       <span className="size-[5px] rounded-full" style={{ background: c }} />
                       {l}
                     </span>
@@ -252,7 +252,7 @@ function DriftingReports() {
                   ["Acme", "$61K", "On track", "#dcfce7", "#15803d"],
                   ["Globex", "$47K", "At risk", "#fef3c7", "#b45309"],
                 ].map(([deal, amount, tag, bg, c]) => (
-                  <li key={deal} className="flex items-center gap-1.5 rounded-[8px] px-1.5 py-1" style={{ background: "#f8fafc" }}>
+                  <li key={deal} className="flex items-center gap-1.5 rounded-[8px] px-1.5 py-1" style={{ background: "var(--fig-raised, #f8fafc)" }}>
                     <span
                       className="flex size-[14px] items-center justify-center rounded-full text-[7.5px] font-bold text-white"
                       style={{ background: "linear-gradient(135deg, #14b8a6, #6366f1)" }}
@@ -260,7 +260,7 @@ function DriftingReports() {
                       {deal![0]}
                     </span>
                     <span className="flex-1 font-medium">{deal}</span>
-                    <span className="rounded-full px-1.5 text-[8px] font-semibold" style={{ background: bg, color: c }}>{tag}</span>
+                    <span className="rounded-full px-1.5 text-[8px] font-semibold" style={{ background: bfTint(bg!, c!), color: bfInk(c!) }}>{tag}</span>
                     <span className="font-bold">{amount}</span>
                   </li>
                 ))}
@@ -281,10 +281,16 @@ function DriftingReports() {
  * green as the hero report's chart), all telling the same report's story.
  */
 
+/* The "before" reports' loud colours, in either theme: a pastel ground in
+   light, a dim tint of the same hue in dark (--bf-light: 0%), and the hue
+   lifted toward white for text on dark. */
+const bfTint = (bg: string, c: string) => `color-mix(in srgb, ${bg} var(--bf-light, 100%), color-mix(in srgb, ${c} 18%, #232323))`
+const bfInk = (c: string) => `color-mix(in srgb, ${c} var(--bf-light, 100%), color-mix(in srgb, ${c} 55%, white))`
+
 const KIT_GREEN = "#3fae7a"
-const KIT_GREEN_SOFT = "#e9f6ef"
-const KIT_SUBTLE = "#9aa0a9"
-const KIT_RULE = "#eeeeec"
+const KIT_GREEN_SOFT = "var(--kt-green-soft, #e9f6ef)"
+const KIT_SUBTLE = "var(--kt-subtle, #9aa0a9)"
+const KIT_RULE = "var(--kt-rule, #eeeeec)"
 
 /**
  * One component of the kit, shown the way a product's gallery shows one: a
@@ -296,20 +302,20 @@ const KIT_RULE = "#eeeeec"
 export function KitTile({ name, icon, children }: { name: string; icon: React.ReactNode; children: React.ReactNode }) {
   return (
     <div
-      className={`kit-card flex flex-col gap-2.5 rounded-[14px] border bg-white p-2 ${FONT}`}
-      style={{ borderColor: "#ececea", color: INK }}
+      className={`kit-card flex flex-col gap-2.5 rounded-[14px] border bg-[var(--kt-card,#fff)] p-2 ${FONT}`}
+      style={{ borderColor: "var(--kt-edge, #ececea)", color: INK }}
     >
       <div className="flex items-center gap-2 px-1 pt-1">
         <span
-          className="flex size-[22px] shrink-0 items-center justify-center rounded-[6px] border bg-white"
-          style={{ borderColor: "#ececea", color: "#4b5160" }}
+          className="flex size-[22px] shrink-0 items-center justify-center rounded-[6px] border bg-[var(--kt-card,#fff)]"
+          style={{ borderColor: "var(--kt-edge, #ececea)", color: "var(--kt-ink-2, #4b5160)" }}
           aria-hidden
         >
           {icon}
         </span>
         <span className="truncate text-[12px] font-medium">{name}</span>
       </div>
-      <div className="relative h-[104px] overflow-hidden rounded-[10px] border" style={{ background: "#f7f7f6", borderColor: "#f0f0ee" }}>
+      <div className="kit-well relative h-[104px] overflow-hidden rounded-[10px] border" style={{ background: "var(--kt-well, #f7f7f6)", borderColor: "var(--kt-well-edge, #f0f0ee)" }}>
         {children}
       </div>
     </div>
@@ -329,8 +335,8 @@ function KitSheet({ children, className = "", fit = false }: { children: React.R
   return (
     <div className={`absolute top-3 left-3 ${fit ? "kit-fade-b right-3" : "kit-fade"} ${className}`}>
       <div
-        className="rounded-[9px] border bg-white shadow-[0_1px_2px_rgba(15,15,15,0.04),0_8px_20px_-12px_rgba(15,15,15,0.14)]"
-        style={{ borderColor: "#ececea" }}
+        className="kit-sheet rounded-[9px] border bg-[var(--kt-sheet,var(--kt-card,#fff))] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_8px_20px_-12px_rgba(15,15,15,0.14)]"
+        style={{ borderColor: "var(--kt-edge, #ececea)" }}
       >
         {children}
       </div>
@@ -400,21 +406,21 @@ export function KitTrend() {
       <svg viewBox="0 0 190 104" className="kit-fade-r absolute inset-0 h-full w-full" preserveAspectRatio="none" aria-hidden>
         <defs>
           <linearGradient id="kit-trend" x1="0" x2="0" y1="0" y2="1">
-            <stop offset="0" stopColor={KIT_GREEN} stopOpacity="0.22" />
-            <stop offset="1" stopColor={KIT_GREEN} stopOpacity="0" />
+            <stop offset="0" style={{ stopColor: "var(--kt-line, #3fae7a)", stopOpacity: "var(--kt-area, 0.22)" }} />
+            <stop offset="1" style={{ stopColor: "var(--kt-line, #3fae7a)", stopOpacity: 0 }} />
           </linearGradient>
         </defs>
         <g transform="translate(12 10)">
           <path d={`${line} L170 94 L0 94 Z`} fill="url(#kit-trend)" />
-          <path d={line} fill="none" stroke={KIT_GREEN} strokeWidth="1.75" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+          <path d={line} fill="none" style={{ stroke: "var(--kt-line, #3fae7a)" }} strokeWidth="1.75" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
         </g>
       </svg>
       {/* The latest reading: a dot with a soft halo, drawn outside the
           stretched chart so it stays round. */}
       <span
         aria-hidden
-        className="absolute size-[7px] rounded-full border-[1.5px] bg-white"
-        style={{ left: "calc((182 / 190) * 100% - 3.5px)", top: "calc((24 / 104) * 100% - 3.5px)", borderColor: KIT_GREEN, boxShadow: "0 0 0 4px rgba(63,174,122,0.16)" }}
+        className="absolute size-[7px] rounded-full border-[1.5px] bg-[var(--kt-card,#fff)]"
+        style={{ left: "calc((182 / 190) * 100% - 3.5px)", top: "calc((24 / 104) * 100% - 3.5px)", borderColor: "var(--kt-line, #3fae7a)", boxShadow: "0 0 0 4px var(--kt-halo, rgba(63,174,122,0.16))" }}
       />
     </>
   )
@@ -437,7 +443,7 @@ function KitBars() {
               className="w-full rounded-t-[4px]"
               style={{
                 height: `${b.v * 58}px`,
-                background: i === 0 ? `linear-gradient(${KIT_GREEN}, #6cc79c)` : "linear-gradient(#d9dcdf, #e8eaec)",
+                background: i === 0 ? `linear-gradient(${KIT_GREEN}, #6cc79c)` : "linear-gradient(var(--fig-bar-2, #d9dcdf), var(--fig-bar, #e8eaec))",
               }}
             />
             <span className="text-[9px] leading-none" style={{ color: KIT_SUBTLE }}>
@@ -480,8 +486,8 @@ export function KitCallout() {
   return (
     <div className="kit-fade-b absolute top-3 right-3 left-3">
       <div
-        className="rounded-[10px] border px-3 py-2.5 shadow-[0_1px_2px_rgba(15,15,15,0.03),0_8px_20px_-12px_rgba(0,110,45,0.18)]"
-        style={{ background: "rgb(237,252,242)", borderColor: "rgb(212,241,222)", color: "rgb(0,110,45)" }}
+        className="kit-callout rounded-[10px] border px-3 py-2.5 shadow-[0_1px_2px_rgba(15,15,15,0.03),0_8px_20px_-12px_rgba(0,110,45,0.18)]"
+        style={{ background: "var(--kt-callout, rgb(237,252,242))", borderColor: "var(--kt-callout-edge, rgb(212,241,222))", color: "var(--kt-callout-ink, rgb(0,110,45))" }}
       >
         <div className="flex items-center gap-1.5 text-[12px] font-semibold tracking-[-0.2px]">
           <svg viewBox="0 0 24 24" className="size-[13px] shrink-0" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
@@ -490,7 +496,7 @@ export function KitCallout() {
           </svg>
           Win
         </div>
-        <p className="mt-1 text-[10.5px] leading-[1.45]">Net new ARR up 80% across the year, led by enterprise.</p>
+        <p className="mt-1 text-[10.5px] leading-[1.45]" style={{ color: "var(--kt-callout-body, inherit)" }}>Net new ARR up 80% across the year, led by enterprise.</p>
       </div>
     </div>
   )
@@ -680,8 +686,8 @@ function AgentReadable() {
  */
 
 const TPL_W = 980
-const TPL_LINE = "#f0f0ee"
-const TPL_EDGE = "#ececea"
+const TPL_LINE = "var(--fig-raised, #f0f0ee)"
+const TPL_EDGE = "var(--fig-line, #ececea)"
 const TPL_GREEN = "#3fae7a"
 
 /** A grey placeholder line, standing in for text on a sheet. */
@@ -788,7 +794,7 @@ function SheetProgress() {
             <span
               key={i}
               className="flex-1 rounded-t-[3px]"
-              style={{ height: `${v * 100}%`, background: v === 1 ? TPL_GREEN : "#d9dcdf" }}
+              style={{ height: `${v * 100}%`, background: v === 1 ? TPL_GREEN : "var(--fig-bar-2, #d9dcdf)" }}
             />
           ))}
         </div>
@@ -830,27 +836,27 @@ function TemplateCard({ title, blurb, icon, sheet }: (typeof TEMPLATES)[number])
     // soft inset panel. The report rises out of the panel at a slight tilt
     // and fades away towards its foot. On hover it straightens a little.
     <div
-      className="group relative h-[300px] min-w-0 flex-1 overflow-hidden rounded-[16px] border bg-white p-2.5 shadow-[0_1px_2px_rgba(15,15,15,0.03)]"
-      style={{ borderColor: "#ececea" }}
+      className="tpl-card group relative h-[300px] min-w-0 flex-1 overflow-hidden rounded-[16px] border bg-white p-2.5 shadow-[0_1px_2px_rgba(15,15,15,0.03)]"
+      style={{ borderColor: "var(--fig-line, #ececea)" }}
     >
       <div className="flex gap-3 px-2 pt-2">
         <span
           className="flex size-[30px] shrink-0 items-center justify-center rounded-[8px] border bg-white shadow-[0_1px_2px_rgba(15,15,15,0.04)]"
-          style={{ borderColor: "#ececea", color: "#4b5160" }}
+          style={{ borderColor: "var(--fig-line, #ececea)", color: "var(--rh-ink-2, #4b5160)" }}
           aria-hidden
         >
           {icon}
         </span>
         <div className="min-w-0">
           <div className="text-[13.5px] font-semibold tracking-[-0.1px]">{title}</div>
-          <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.5]" style={{ color: "#6b7280" }}>
+          <p className="mt-1 line-clamp-2 text-[11.5px] leading-[1.5]" style={{ color: "var(--rh-ink-2, #6b7280)" }}>
             {blurb}
           </p>
         </div>
       </div>
       <div
-        className="absolute inset-x-2.5 top-[96px] bottom-2.5 overflow-hidden rounded-[12px] border"
-        style={{ background: "#f7f7f6", borderColor: "#f0f0ee" }}
+        className="tpl-well absolute inset-x-2.5 top-[96px] bottom-2.5 overflow-hidden rounded-[12px] border"
+        style={{ background: "var(--fig-panel, #f7f7f6)", borderColor: "var(--fig-line, #f0f0ee)" }}
       >
         <div className="kit-fade-b absolute inset-0">
           <div
@@ -874,7 +880,7 @@ function TemplateGallery() {
         <div className={`${FONT} pt-1 pb-2`} style={{ color: INK }}>
           <div className="flex items-center justify-between">
             <span className="text-[14.5px] font-medium">Put your agents to work</span>
-            <span className="flex items-center gap-1.5 text-[12.5px] font-medium" style={{ color: "#4b5160" }}>
+            <span className="flex items-center gap-1.5 text-[12.5px] font-medium" style={{ color: "var(--rh-ink-2, #4b5160)" }}>
               <Store strokeWidth={2} className="size-[13px]" aria-hidden />
               Go to marketplace
             </span>
@@ -912,13 +918,13 @@ function RunTrend({ values }: { values: number[] }) {
   const line = smoothLine(pts)
   const last = pts[pts.length - 1]!
   return (
-    <div className="mt-[12px] rounded-[10px] border bg-white px-[16px] pt-[14px] pb-[12px]" style={{ borderColor: "#e8e8e6" }}>
-      <div className="flex items-center gap-[6px] text-[12px]" style={{ color: "#4b5160" }}>
+    <div className="mt-[12px] rounded-[10px] border bg-white px-[16px] pt-[14px] pb-[12px]" style={{ borderColor: "var(--fig-line, #e8e8e6)" }}>
+      <div className="flex items-center gap-[6px] text-[12px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>
         <span className="size-[7px] rounded-full bg-[#3fae7a]" />
         Pipeline created
       </div>
       <div className="mt-[12px] flex">
-        <div className="flex w-[40px] flex-col justify-between pb-[22px] text-[10px]" style={{ color: "#a3a7b0" }}>
+        <div className="flex w-[40px] flex-col justify-between pb-[22px] text-[10px]" style={{ color: "var(--rh-muted, #a3a7b0)" }}>
           <span>$500K</span>
           <span>$250K</span>
           <span>$0</span>
@@ -932,13 +938,13 @@ function RunTrend({ values }: { values: number[] }) {
               </linearGradient>
             </defs>
             {[4, H / 2, H - 4].map((y) => (
-              <line key={y} x1="0" x2={W} y1={y} y2={y} stroke="#ececea" strokeDasharray="4 4" />
+              <line key={y} x1="0" x2={W} y1={y} y2={y} style={{ stroke: "var(--fig-line, #ececea)" }} strokeDasharray="4 4" />
             ))}
             <path d={`${line} L ${W} ${H} L 0 ${H} Z`} fill={`url(#${id})`} />
             <path d={line} fill="none" stroke="#3fae7a" strokeWidth="1.6" strokeLinecap="round" />
             <circle cx={last[0]} cy={last[1]} r="3.4" fill="#fff" stroke="#3fae7a" strokeWidth="1.6" />
           </svg>
-          <div className="mt-[8px] flex justify-between text-[10px]" style={{ color: "#a3a7b0" }}>
+          <div className="mt-[8px] flex justify-between text-[10px]" style={{ color: "var(--rh-muted, #a3a7b0)" }}>
             {["W36", "W37", "W38", "W39", "W40", "W41", "W42"].map((w) => (
               <span key={w}>{w}</span>
             ))}
@@ -983,7 +989,7 @@ function RecurringRuns() {
           className={`rounded-[14px] border bg-[#fbfbfa] px-[30px] pt-[26px] pb-[28px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_18px_40px_-16px_rgba(15,15,15,0.16)] ${FONT}`}
           style={{ borderColor: LINE, color: INK }}
         >
-          <div className="text-[11.5px]" style={{ color: "#4b5160" }}>
+          <div className="text-[11.5px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>
             Vasco
           </div>
           <div className="mt-[8px] text-[24px] leading-none font-semibold tracking-[-0.3px]">Weekly Pipeline Review</div>
@@ -997,13 +1003,13 @@ function RecurringRuns() {
                 ["Owner", "Sales"],
                 ["Run", run.date],
               ].map(([k, v], j) => (
-                <div key={k} className={j ? "border-l px-[22px]" : "pr-[22px]"} style={{ borderColor: "#e2e2e0" }}>
-                  <div className="text-[11.5px]" style={{ color: "#4b5160" }}>{k}</div>
+                <div key={k} className={j ? "border-l px-[22px]" : "pr-[22px]"} style={{ borderColor: "var(--fig-line, #e2e2e0)" }}>
+                  <div className="text-[11.5px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>{k}</div>
                   <div className="mt-[4px] text-[12.5px] font-semibold">{v}</div>
                 </div>
               ))}
             </div>
-            <p className="mt-[16px] text-[13.5px] leading-[1.5]" style={{ color: "#3b4150" }}>
+            <p className="mt-[16px] text-[13.5px] leading-[1.5]" style={{ color: "var(--fig-ink, #3b4150)" }}>
               {run.summary}
             </p>
             <div className="mt-[20px] text-[15px] font-semibold">Scorecard</div>
@@ -1042,7 +1048,7 @@ const INBOX = [
 function FatigueCard({ r, i, showDate = false }: { r: (typeof INBOX)[number]; i: number; showDate?: boolean }) {
   const line = "h-[4px] rounded-full bg-[#ebebe9]"
   return (
-    <Sheet className="p-3.5">
+    <Sheet className="fatigue-card p-3.5">
       {/* The note points at the second card, which is in the top row
           at every width. Dates give way when the cards are narrow. */}
       <div className="flex items-baseline justify-between gap-2">
@@ -1060,7 +1066,7 @@ function FatigueCard({ r, i, showDate = false }: { r: (typeof INBOX)[number]; i:
           <span
             key={j}
             className="flex flex-1 flex-col gap-[4px] rounded-[5px] border bg-[#fafaf9] px-1.5 pt-1.5 pb-[7px]"
-            style={{ borderColor: "#efefed" }}
+            style={{ borderColor: "var(--fig-line, #efefed)" }}
           >
             <span className="h-[3px] w-[70%] rounded-full bg-[#e6e6e4]" />
             <span className="h-[5px] rounded-full bg-[#d4d4d1]" style={{ width: `${w}%` }} />
@@ -1235,7 +1241,7 @@ function PromptToReport() {
       >
         <div
           className="rounded-[18px] border bg-white p-3.5 shadow-[0_1px_2px_rgba(15,15,15,0.04),0_14px_34px_-18px_rgba(15,15,15,0.18)]"
-          style={{ borderColor: "#e9e9e6" }}
+          style={{ borderColor: "var(--fig-line, #e9e9e6)" }}
         >
           <p className="min-h-[3.4em] text-[13.5px] leading-[1.55]" style={{ color: typed ? INK : "#a3a3a0" }}>
             {typed || "Describe the report you want…"}
@@ -1276,7 +1282,7 @@ function PromptToReport() {
               className="rounded-[14px] border bg-[#fbfbfa] px-[36px] pt-[30px] pb-[40px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_18px_40px_-16px_rgba(15,15,15,0.16)]"
               style={{ borderColor: LINE }}
             >
-              <div className="text-[11.5px]" style={{ color: "#4b5160" }}>
+              <div className="text-[11.5px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>
                 Vasco
               </div>
               <div className="mt-[8px] h-[28px] text-[26px] leading-none font-semibold tracking-[-0.3px]">
@@ -1293,7 +1299,7 @@ function PromptToReport() {
                 </div>
               </Reveal>
               <Reveal on={at(BUILD.summary)} skel={at(BUILD.meta)} className="mt-[16px] h-[40px]">
-                <p className="text-[13.5px] leading-[1.45]" style={{ color: "#3b4150" }}>
+                <p className="text-[13.5px] leading-[1.45]" style={{ color: "var(--fig-ink, #3b4150)" }}>
                   Trailing trend across Q1–Q4 FY2026, reconciled against the Metric Engine, with the trade-offs
                   for FY27 planning.
                 </p>

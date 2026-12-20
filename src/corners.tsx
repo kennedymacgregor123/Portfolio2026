@@ -1,0 +1,223 @@
+import { useEffect, useState } from "react"
+import { createPortal } from "react-dom"
+import { ArrowUpRight, Moon, Sun } from "lucide-react"
+
+import { EMAIL } from "./about"
+
+type Theme = "light" | "dark"
+
+const THEME_KEY = "theme"
+const ZONE = "America/Toronto" // Montréal keeps Toronto's clock.
+
+/** The saved choice, or the system's when there is none. */
+function startTheme(): Theme {
+  const saved = localStorage.getItem(THEME_KEY)
+  if (saved === "light" || saved === "dark") return saved
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+}
+
+function useTheme() {
+  const [theme, setTheme] = useState<Theme>(startTheme)
+  useEffect(() => {
+    document.documentElement.dataset.theme = theme
+  }, [theme])
+  const choose = (next: Theme) => {
+    localStorage.setItem(THEME_KEY, next)
+    setTheme(next)
+  }
+  return [theme, choose] as const
+}
+
+let BASE: number | undefined
+
+/** Montréal's time now, as 24-hour HH:MM, and as a full ISO 8601 stamp with its offset. */
+function montreal(now: Date) {
+  const parts = Object.fromEntries(
+    new Intl.DateTimeFormat("en-CA", {
+      timeZone: ZONE,
+      year: "numeric",
+      month: "2-digit",
+      day: "2-digit",
+      hour: "2-digit",
+      minute: "2-digit",
+      hourCycle: "h23",
+      timeZoneName: "longOffset",
+    })
+      .formatToParts(now)
+      .map((p) => [p.type, p.value]),
+  )
+  const offset = (parts.timeZoneName ?? "GMT-05:00").replace("GMT", "").replace("−", "-") || "+00:00"
+  const [, sign, oh, om] = /([+-])(\d{2}):(\d{2})/.exec(offset) ?? ["", "-", "05", "00"]
+  const offsetMin = (sign === "-" ? -1 : 1) * (Number(oh) * 60 + Number(om))
+  // Seconds on Montréal's clock since the last 12 o'clock before the page
+  // opened: small enough to rotate precisely, and only ever counting up, so
+  // the hands keep turning forward past noon and midnight.
+  const total = Math.floor(now.getTime() / 1000) + offsetMin * 60
+  BASE ??= total - (total % 43_200)
+  const seconds = total - BASE
+  return {
+    seconds,
+    hm: `${parts.hour}:${parts.minute}`,
+    iso: `${parts.year}-${parts.month}-${parts.day}T${parts.hour}:${parts.minute}${offset}`,
+  }
+}
+
+function useMontreal() {
+  const [now, setNow] = useState(() => new Date())
+  useEffect(() => {
+    // Tick on each new second, then every second after.
+    let id = 0
+    const first = window.setTimeout(() => {
+      setNow(new Date())
+      id = window.setInterval(() => setNow(new Date()), 1000)
+    }, 1000 - (Date.now() % 1000))
+    return () => {
+      window.clearTimeout(first)
+      window.clearInterval(id)
+    }
+  }, [])
+  return montreal(now)
+}
+
+/**
+ * A small watch face set to Montréal: a solid dial with twelve marks, the
+ * quarters longer, and slim hands that stop short of the marks so nothing
+ * crowds at this size. A hairline red seconds hand ticks round.
+ */
+function ClockFace({ seconds }: { seconds: number }) {
+  return (
+    <svg viewBox="0 0 20 20" className="corner-face" aria-hidden>
+      <circle cx="10" cy="10" r="9.25" className="corner-face-dial" />
+      {Array.from({ length: 12 }, (_, i) => (
+        <line
+          key={i}
+          x1="10"
+          y1="2"
+          x2="10"
+          y2={i % 3 ? 2.7 : 3.4}
+          className={i % 3 ? "corner-face-mark" : "corner-face-mark is-quarter"}
+          transform={`rotate(${i * 30} 10 10)`}
+        />
+      ))}
+      <line x1="10" y1="10" x2="10" y2="6.2" className="corner-hand corner-hand-h" style={{ rotate: `${seconds / 120}deg` }} />
+      <line x1="10" y1="10" x2="10" y2="4.3" className="corner-hand corner-hand-m" style={{ rotate: `${seconds / 10}deg` }} />
+      <line x1="10" y1="10" x2="10" y2="3.9" className="corner-hand corner-hand-s" style={{ rotate: `${seconds * 6}deg` }} />
+      <circle cx="10" cy="10" r="0.75" className="corner-face-pin" />
+    </svg>
+  )
+}
+
+/** The time, and on hover the pill opens to say where. */
+function Clock() {
+  const { seconds, hm, iso } = useMontreal()
+  return (
+    <span className="corner-pill corner-clock float-glass">
+      <ClockFace seconds={seconds} />
+      <time dateTime={iso} className="corner-time" aria-label={`${hm} in Montréal`}>
+        {hm}
+      </time>
+      <span className="corner-city" aria-hidden>
+        <span>Montréal</span>
+      </span>
+    </span>
+  )
+}
+
+/** Light and dark side by side, the current one filled, like the view switch. */
+function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) {
+  const options = [
+    { id: "light", label: "Light mode", Icon: Sun },
+    { id: "dark", label: "Dark mode", Icon: Moon },
+  ] as const
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Colour theme"
+      className="theme-switch mode-switch float-glass flex gap-0.5 rounded-full"
+      onKeyDown={(e) => {
+        if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return
+        e.preventDefault()
+        e.stopPropagation()
+        const next: Theme = theme === "dark" ? "light" : "dark"
+        onChange(next)
+        ;(e.currentTarget.querySelector(`[data-theme-id="${next}"]`) as HTMLElement | null)?.focus()
+      }}
+    >
+      {options.map(({ id, label, Icon }) => {
+        const on = theme === id
+        return (
+          <button
+            key={id}
+            type="button"
+            role="radio"
+            aria-checked={on}
+            aria-label={label}
+            title={label}
+            tabIndex={on ? 0 : -1}
+            data-theme-id={id}
+            onClick={() => onChange(id)}
+            className={`mode-option ${on ? "is-active" : ""}`}
+          >
+            <Icon className="size-[15px]" strokeWidth={1.8} aria-hidden />
+          </button>
+        )
+      })}
+    </div>
+  )
+}
+
+function Copyright() {
+  return (
+    <span className="corner-pill float-glass">
+      <span className="corner-dim">©</span> {new Date().getFullYear()} Kennedy MacGregor
+    </span>
+  )
+}
+
+function SayHello() {
+  return (
+    <a href={`mailto:${EMAIL}`} className="corner-pill corner-link float-glass">
+      Say hello
+      <ArrowUpRight className="corner-arrow size-3.5" strokeWidth={1.8} aria-hidden />
+    </a>
+  )
+}
+
+/**
+ * Four small things floating in the window's corners, in the header's glass:
+ * Montréal's time top left, light and dark top right, the copyright bottom
+ * left and a way to say hello bottom right, on desktop only. Where the
+ * window is too narrow to leave room beside the header, the top two drop
+ * down to join the bottom pair. Portalled to the body
+ * so no transformed ancestor unpins them.
+ */
+export function Corners() {
+  const [theme, choose] = useTheme()
+  return createPortal(
+    <div className="corners">
+      <div className="corner corner-tl">
+        <Clock />
+      </div>
+      <div className="corner corner-tr">
+        <ThemeToggle theme={theme} onChange={choose} />
+      </div>
+      <div className="corner corner-bl">
+        <span className="corner-moved">
+          <Clock />
+        </span>
+        <span className="corner-extra">
+          <Copyright />
+        </span>
+      </div>
+      <div className="corner corner-br">
+        <span className="corner-extra">
+          <SayHello />
+        </span>
+        <span className="corner-moved">
+          <ThemeToggle theme={theme} onChange={choose} />
+        </span>
+      </div>
+    </div>,
+    document.body,
+  )
+}

@@ -157,7 +157,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
   return (
     <div className="stage-panel flex w-full flex-col">
 
-      <div className="flex min-h-0 flex-1 items-stretch gap-3 pt-2 pb-4 sm:gap-8 sm:pt-5 sm:pb-7">
+      <div className="flex min-h-0 flex-1 items-stretch gap-3 pt-2 pb-4 sm:gap-8 sm:pt-5 sm:pb-1">
         {wide && (
           <div className="flex flex-col justify-center">
             <Rail index={index} onPick={pick} />
@@ -222,7 +222,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
 
       {/* The caption, centred under the project. Keyed by project, so each
           change fades the new words in. */}
-      <div key={project.id} className="view-in flex justify-center px-3 text-center sm:px-0 sm:pb-10">
+      <div key={project.id} className="stage-caption view-in flex justify-center px-3 text-center sm:px-0 sm:pb-10">
         <a href={project.href} onClick={(e) => onOpen(e, project.href)} className="project-caption block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
           <h2 className="project-title">
             <span className="relative whitespace-nowrap">

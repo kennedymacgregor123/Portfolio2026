@@ -17,15 +17,15 @@ const FONT = "font-['Inter_Variable',Inter,sans-serif]"
 
 export function ArtifactsHero() {
   return (
-    <div inert aria-hidden className="case-media relative overflow-hidden">
+    <div inert aria-hidden className="case-media artifacts-hero relative overflow-hidden">
       <Scaled width={STAGE_W}>
         <div className="relative" style={{ height: STAGE_H }}>
           {/* The report, running off the panel's foot. */}
           <div
-            className={`artifact-hero-in absolute inset-x-0 top-[46px] mx-auto w-[640px] rounded-[14px] border bg-[#fbfbfa] px-[44px] pt-[36px] pb-[60px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_18px_40px_-16px_rgba(15,15,15,0.16)] ${FONT}`}
+            className={`artifact-hero-in absolute inset-x-0 top-[46px] mx-auto w-[640px] rounded-[14px] border bg-[var(--rh-sheet,#fbfbfa)] px-[44px] pt-[36px] pb-[60px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_18px_40px_-16px_rgba(15,15,15,0.16)] ${FONT}`}
             style={{ borderColor: LINE, color: INK, animationDelay: "120ms" }}
           >
-            <div className="text-[11.5px]" style={{ color: "#4b5160" }}>
+            <div className="text-[11.5px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>
               Vasco
             </div>
             <div className="mt-[8px] text-[28px] leading-none font-semibold tracking-[-0.3px]">ICP Analysis</div>
@@ -34,7 +34,7 @@ export function ArtifactsHero() {
               <Meta label="Overall score" value="6.4/10" />
               <Meta label="Bottleneck" value="Demand Generation" />
             </div>
-            <p className="mt-[18px] text-[14px] leading-[1.45]" style={{ color: "#3b4150" }}>
+            <p className="mt-[18px] text-[14px] leading-[1.45]" style={{ color: "var(--rh-ink-1, #3b4150)" }}>
               Trailing trend across Q1–Q4 FY2026. Numbers reconciled against the Metric Engine; recommendations
               weigh the trade-offs for FY27 planning.
             </p>

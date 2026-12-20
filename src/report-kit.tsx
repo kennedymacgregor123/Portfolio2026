@@ -9,13 +9,13 @@ import { useEffect, useRef, useState } from "react"
  */
 
 const FONT = "font-['Inter_Variable',Inter,sans-serif]"
-const INK = "rgb(31,37,45)"
-const MUTED = "rgba(31,37,45,0.72)"
-const CARD_BORDER = "rgba(31,37,45,0.08)"
-const HAIRLINE = "#ecedee"
-const BORDER = "#dadde2"
+const INK = "var(--fig-ink, rgb(31,37,45))"
+const MUTED = "var(--rh-ink-2, rgba(31,37,45,0.72))"
+const CARD_BORDER = "var(--fig-line, rgba(31,37,45,0.08))"
+const HAIRLINE = "var(--fig-line, #ecedee)"
+const BORDER = "var(--fig-line, #dadde2)"
 const CHART = "#0371fe"
-const TICK = "#1f252db8"
+const TICK = "var(--rh-muted, #1f252db8)"
 /** A forecast's dotted stroke: round dots with a gap, in the chart and its key alike. */
 const DOTS = "0.01 4"
 

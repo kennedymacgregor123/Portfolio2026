@@ -1,4 +1,5 @@
 import { useEffect, useLayoutEffect, useRef, useState } from "react"
+import type React from "react"
 import { ArrowUpRight, Brush, CircleAlert, Eye, Globe, Handshake, LayoutTemplate, PackageCheck, RotateCcw, SlidersHorizontal, Store, TrendingUp, UserCheck } from "lucide-react"
 
 import type { CaseStudy } from "./case-study"
@@ -168,8 +169,8 @@ function BadgeFan({ compact = false }: { compact?: boolean }) {
       <LanyardBadge turn={turn} front={front} back={back} face={face} />
       {/* The brief it was drafted from, marked as AI. */}
       <div
-        className={`artifact-hero-in absolute ${compact ? "top-[392px] left-[600px]" : "top-[214px] left-[690px]"} flex items-center gap-2 rounded-full border bg-white px-3.5 py-2 text-[13px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_10px_24px_-12px_rgba(15,15,15,0.18)] ${FONT}`}
-        style={{ borderColor: "#ebebe9", color: "#1d1d1b", animationDelay: "1400ms" }}
+        className={`artifact-hero-in absolute ${compact ? "top-[392px] left-[600px]" : "top-[214px] left-[690px]"} flex items-center gap-2 rounded-full border bg-[var(--pb-chip,#fff)] px-3.5 py-2 text-[13px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_10px_24px_-12px_rgba(15,15,15,0.18)] ${FONT}`}
+        style={{ borderColor: "var(--pb-chip-edge, #ebebe9)", color: "var(--pb-chip-ink, #1d1d1b)", animationDelay: "1400ms" }}
       >
         <AiLabel />
         {/* One phrase, with an ordinary word space between the style and its source. */}
@@ -177,7 +178,7 @@ function BadgeFan({ compact = false }: { compact?: boolean }) {
           <span key={showing.id} className="view-in inline-block">
             {showing.name}
           </span>{" "}
-          <span className="text-[#8a8a86]">drafted before you asked</span>
+          <span className="text-[var(--pb-chip-muted,#8a8a86)]">drafted before you asked</span>
         </span>
       </div>
     </div>
@@ -238,7 +239,7 @@ export function PlannedHero() {
 /** The prototype page, drawn at its own width and scaled to the panel. */
 function PageFigure({ ai, known = true }: { ai: boolean; known?: boolean }) {
   return (
-    <div className="w-full overflow-hidden rounded-[12px] border border-white shadow-[0_1px_2px_rgba(15,15,15,0.04),0_18px_40px_-20px_rgba(15,15,15,0.2)]">
+    <div className="light-island w-full overflow-hidden rounded-[12px] border border-white shadow-[0_1px_2px_rgba(15,15,15,0.04),0_18px_40px_-20px_rgba(15,15,15,0.2)]">
       <Scaled width={1240}>
         <PlannedBadge embedded ai={ai} known={known} />
       </Scaled>
@@ -247,6 +248,24 @@ function PageFigure({ ai, known = true }: { ai: boolean; known?: boolean }) {
 }
 
 /** What I assumed going in, and how I'd check each one. None are tested yet. */
+/* Each glyph tile's tint, light and dark: the same hue as a pastel in
+   light, and as a deep tone with the glyph in a light shade of it in dark. */
+const GLYPH_DARK: Record<string, [string, string]> = {
+  "linear-gradient(135deg, #d6ece9, #c2e0e1)": ["linear-gradient(135deg, #21403d, #1b3537)", "#93d8cf"],
+  "linear-gradient(135deg, #f4eccf, #f3dcae)": ["linear-gradient(135deg, #413920, #42331a)", "#ecd291"],
+  "linear-gradient(135deg, #dce8f1, #c9dceb)": ["linear-gradient(135deg, #213245, #1c2c3f)", "#a2c8ea"],
+  "linear-gradient(135deg, #e3eee0, #cfe4d6)": ["linear-gradient(135deg, #273a25, #1f3728)", "#a8dab2"],
+  "linear-gradient(135deg, #f1e6d6, #ead6bd)": ["linear-gradient(135deg, #3f3326, #3f2f1f)", "#e8c7a0"],
+  "linear-gradient(135deg, #e6e9ec, #d6dce1)": ["linear-gradient(135deg, #2c3137, #272d33)", "#bdc7d1"],
+}
+const glyphStyle = (tint: string) =>
+  ({
+    "--gl-bg": tint,
+    "--gl-bg-dark": GLYPH_DARK[tint]?.[0] ?? tint,
+    "--gl-ink-dark": GLYPH_DARK[tint]?.[1] ?? "#e9e9e6",
+    boxShadow: "inset 0 0 0 1px var(--gl-edge, rgba(255,255,255,0.6))",
+  }) as React.CSSProperties
+
 const ASSUMPTIONS: { area: string; icon: typeof Store; tint: string; text: string; check: string }[] = [
   {
     area: "Product",
@@ -299,12 +318,12 @@ function AssumptionsFigure() {
       {ASSUMPTIONS.map((a, k) => {
         const Icon = a.icon
         return (
-          <li key={a.area} className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "#ebebe9" }}>
+          <li key={a.area} className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "var(--fig-line, #ebebe9)" }}>
             <div className="flex items-center gap-3">
               {/* A soft tile in Planned's palette, one per kind of assumption. */}
               <span
-                className="flex size-[38px] shrink-0 items-center justify-center rounded-[11px] text-[#21333A]"
-                style={{ background: a.tint, boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.6)" }}
+                className="glyph-tile flex size-[38px] shrink-0 items-center justify-center rounded-[11px] text-[#21333A]"
+                style={glyphStyle(a.tint)}
               >
                 <Icon className="size-[17px]" strokeWidth={1.7} />
               </span>
@@ -359,11 +378,11 @@ function PrinciplesFigure() {
       {PRINCIPLES.map((p, k) => {
         const Icon = p.icon
         return (
-          <li key={p.title} className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "#ebebe9" }}>
+          <li key={p.title} className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "var(--fig-line, #ebebe9)" }}>
             <div className="flex items-center gap-3">
               <span
-                className="flex size-[38px] shrink-0 items-center justify-center rounded-[11px] text-[#21333A]"
-                style={{ background: ["linear-gradient(135deg, #d6ece9, #c2e0e1)", "linear-gradient(135deg, #f4eccf, #f3dcae)", "linear-gradient(135deg, #dce8f1, #c9dceb)", "linear-gradient(135deg, #e3eee0, #cfe4d6)"][k], boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.6)" }}
+                className="glyph-tile flex size-[38px] shrink-0 items-center justify-center rounded-[11px] text-[#21333A]"
+                style={glyphStyle(TINTS[k % TINTS.length]!)}
               >
                 <Icon className="size-[17px]" strokeWidth={1.7} />
               </span>
@@ -401,21 +420,21 @@ function ManualVsAgent() {
   const agent = ["Three on-brand drafts are waiting", "Pick one, or ask for a change"]
   return (
     <div className={`grid w-full gap-3 sm:grid-cols-2 ${FONT}`}>
-      <div className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "#ebebe9" }}>
+      <div className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "var(--fig-line, #ebebe9)" }}>
         <div className="flex items-baseline justify-between">
           <span className="text-[13px] font-medium text-[#1d1d1b]">By hand</span>
           <span className="text-[11.5px] text-[#9a9a96]">{manual.length} steps</span>
         </div>
         <ol className="mt-3 flex flex-col gap-1.5">
           {manual.map((m, k) => (
-            <li key={m} className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-[6px] text-[12.5px] text-[#4a4a48]" style={{ background: "#f6f6f4" }}>
+            <li key={m} className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-[6px] text-[12.5px] text-[#4a4a48]" style={{ background: "var(--fig-panel, #f6f6f4)" }}>
               <span className="w-[14px] font-mono text-[10.5px] text-[#a3a3a0]">{k + 1}</span>
               {m}
             </li>
           ))}
         </ol>
       </div>
-      <div className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "#ebebe9" }}>
+      <div className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "var(--fig-line, #ebebe9)" }}>
         <div className="flex items-baseline justify-between">
           <span className="flex items-center gap-1.5 text-[13px] font-medium text-[#1d1d1b]">
             <AiLabel size={12} />
@@ -429,7 +448,7 @@ function ManualVsAgent() {
             <li
               key={m}
               className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-[6px] text-[12.5px] text-[#1d1d1b]"
-              style={{ background: "linear-gradient(120deg, #FDEFF5 0%, #F6F1FC 50%, #EEF4FE 100%)", boxShadow: "inset 0 0 0 1px rgba(196, 170, 226, 0.25)" }}
+              style={{ background: "var(--pl-candy, linear-gradient(120deg, #FDEFF5 0%, #F6F1FC 50%, #EEF4FE 100%))", boxShadow: "inset 0 0 0 1px var(--pl-candy-edge, rgba(196, 170, 226, 0.25))" }}
             >
               <span className="w-[14px] font-mono text-[10.5px] text-[#B386C4]">{k + 1}</span>
               {m}
@@ -460,10 +479,10 @@ function InfoCards({ items, noteLabel }: { items: { icon: typeof Eye; title: str
       {items.map((it, k) => {
         const Icon = it.icon
         return (
-          <li key={it.title} className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "#ebebe9" }}>
+          <li key={it.title} className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "var(--fig-line, #ebebe9)" }}>
             <span
-              className="flex size-[38px] items-center justify-center rounded-[11px] text-[#21333A]"
-              style={{ background: TINTS[k % TINTS.length], boxShadow: "inset 0 0 0 1px rgba(255,255,255,0.6)" }}
+              className="glyph-tile flex size-[38px] items-center justify-center rounded-[11px] text-[#21333A]"
+              style={glyphStyle(TINTS[k % TINTS.length]!)}
             >
               <Icon className="size-[17px]" strokeWidth={1.7} />
             </span>
@@ -493,7 +512,7 @@ function Timeline({ steps }: { steps: { when: string; text: string; tag?: string
               // The site's own style: the step to start with in ink, the rest as rings.
               st.loud
                 ? { background: "#1d1d1b", boxShadow: "inset 0 0 0 4px #fff, 0 0 0 1.5px #1d1d1b, 0 0 0 4px #fff" }
-                : { background: "#fff", boxShadow: "inset 0 0 0 1.5px #c9c9c6, 0 0 0 3px #fff" }
+                : { background: "var(--fig-card, #fff)", boxShadow: "inset 0 0 0 1.5px #c9c9c6, 0 0 0 3px #fff" }
             }
           />
           <div className="min-w-0 flex-1">
@@ -502,7 +521,7 @@ function Timeline({ steps }: { steps: { when: string; text: string; tag?: string
               {st.tag && (
                 <span
                   className="rounded-full px-2 py-[1px] text-[11px]"
-                  style={st.loud ? { background: "#ebebe9", color: "#1d1d1b" } : { background: "#f1f1ee", color: "#6b6b68" }}
+                  style={st.loud ? { background: "var(--fig-raised, #ebebe9)", color: "var(--fig-ink, #1d1d1b)" } : { background: "var(--fig-panel, #f1f1ee)", color: "var(--rh-ink-2, #6b6b68)" }}
                 >
                   {st.tag}
                 </span>

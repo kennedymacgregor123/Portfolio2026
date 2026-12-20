@@ -19,9 +19,9 @@ const WIN_W = 1377
 const WIN_H = 820
 /** Where the report sheet's middle sits across the window, for narrow heroes. */
 
-export const INK = "#2d3340"
-export const MUTED = "#6b7280"
-export const LINE = "#ebebe9"
+export const INK = "var(--rh-ink, #2d3340)"
+export const MUTED = "var(--rh-muted, #6b7280)"
+export const LINE = "var(--rh-line, #ebebe9)"
 
 /* ---------- The build ---------- */
 
@@ -195,15 +195,15 @@ function Chat() {
   return (
     <div className="flex w-[460px] shrink-0 flex-col border-r" style={{ borderColor: LINE, color: INK }}>
       {/* Header: home and new chat, the session's time, close and collapse. */}
-      <div className="flex h-[50px] items-center justify-between px-[16px] text-[#4b5160]">
+      <div className="flex h-[50px] items-center justify-between px-[16px] text-[var(--rh-ink-2,#4b5160)]">
         <span className="flex items-center gap-[12px]">
           <House strokeWidth={2.25} aria-hidden className="size-[13px]" />
           <SquarePen strokeWidth={2.25} aria-hidden className="size-[13px]" />
         </span>
         <span className="flex items-center gap-[7px] text-[13.5px]" style={{ color: INK }}>
-          <MessageSquare strokeWidth={2.25} aria-hidden className="size-[12px] text-[#4b5160]" />
+          <MessageSquare strokeWidth={2.25} aria-hidden className="size-[12px] text-[var(--rh-ink-2,#4b5160)]" />
           Today 10:59 am
-          <ChevronDown strokeWidth={2.25} aria-hidden className="size-[8px] text-[#a3a7b0]" />
+          <ChevronDown strokeWidth={2.25} aria-hidden className="size-[8px] text-[var(--rh-faint,#a3a7b0)]" />
         </span>
         <span className="flex items-center gap-[14px]">
           <X strokeWidth={2.25} aria-hidden className="size-[13px]" />
@@ -213,7 +213,7 @@ function Chat() {
 
       <div className="flex flex-col gap-[14px] px-[12px] pt-[12px]">
         <Appear at={T.ask} className="ml-auto max-w-[344px]">
-          <div className={`rounded-[8px] bg-[#ececeb] px-[10px] py-[7px] text-right ${p}`}>
+          <div className={`rounded-[8px] bg-[var(--rh-bubble,#ececeb)] px-[10px] py-[7px] text-right ${p}`}>
             Q1: How would you like to proceed with the report?
             <br />
             A1: Please generate it for me.
@@ -232,7 +232,7 @@ function Chat() {
         />
 
         <Appear at={T.review}>
-          <div className="rounded-[8px] border bg-[#f5f5f4] px-[10px] pt-[9px] pb-[10px]" style={{ borderColor: LINE }}>
+          <div className="rounded-[8px] border bg-[var(--rh-soft,#f5f5f4)] px-[10px] pt-[9px] pb-[10px]" style={{ borderColor: LINE }}>
             <div className="flex items-center justify-between text-[12px]" style={{ color: MUTED }}>
               <span className="flex items-center gap-[6px]">
                 <Infinity_ className="h-[7px] w-[13px]" />
@@ -250,7 +250,7 @@ function Chat() {
         <Reply at={T.recap} className="-mt-[4px]" text="Here’s a recap of your report decisions." />
         <Reply at={T.finalize} className="-mt-[2px]" text="Let me finalize this for you." />
         <Appear at={T.skip} className="ml-auto">
-          <span className={`block rounded-[7px] bg-[#ececeb] px-[9px] py-[5px] ${p}`}>Skip this step.</span>
+          <span className={`block rounded-[7px] bg-[var(--rh-bubble,#ececeb)] px-[9px] py-[5px] ${p}`}>Skip this step.</span>
         </Appear>
 
         <Thought at={T.thought3} until={T.done} />
@@ -284,15 +284,15 @@ export function Kpi({
 }) {
   return (
     <Build at={at} radius={10} className="flex-1">
-      <div className="rounded-[10px] border bg-white px-[15px] pt-[14px] pb-[13px]" style={{ borderColor: "#e8e8e6" }}>
-        <div className="text-[12.5px]" style={{ color: "#4b5160" }}>{label}</div>
+      <div className="rounded-[10px] border bg-[var(--rh-card,#fff)] px-[15px] pt-[14px] pb-[13px]" style={{ borderColor: "var(--rh-line-2, #e8e8e6)" }}>
+        <div className="text-[12.5px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>{label}</div>
         <div className="mt-[6px] text-[21px] leading-none font-semibold tracking-[-0.2px]">
           <Typed text={value} at={at + 120} cps={28} />
         </div>
         <div className="mt-[8px] text-[12.5px]" style={{ color: MUTED }}>{note}</div>
         <span
           className="mt-[12px] inline-flex items-center gap-[5px] rounded-[5px] px-[6px] py-[2px] text-[11px] font-medium"
-          style={down ? { background: "#fbe9e9", color: "#c2453d" } : { background: "#e6f4ec", color: "#2f855a" }}
+          style={down ? { background: "var(--rh-down-bg, #fbe9e9)", color: "var(--rh-down, #c2453d)" } : { background: "var(--rh-up-bg, #e6f4ec)", color: "var(--rh-up, #2f855a)" }}
         >
           {down ? <TrendingDown strokeWidth={2.25} className="size-[10px]" aria-hidden /> : <TrendingUp strokeWidth={2.25} className="size-[10px]" aria-hidden />}
           {change}
@@ -358,19 +358,19 @@ export function WinRateChart() {
   const reported = smoothPath(REPORTED, w)
   return (
     <Build at={T.chart} radius={10} className="mt-[14px]">
-      <div className="rounded-[10px] border bg-white px-[16px] pt-[14px] pb-[12px]" style={{ borderColor: "#e8e8e6" }}>
-        <div className="flex items-center gap-[16px] text-[12px]" style={{ color: "#4b5160" }}>
+      <div className="rounded-[10px] border bg-[var(--rh-card,#fff)] px-[16px] pt-[14px] pb-[12px]" style={{ borderColor: "var(--rh-line-2, #e8e8e6)" }}>
+        <div className="flex items-center gap-[16px] text-[12px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>
           <span className="flex items-center gap-[6px]">
             <span className="size-[7px] rounded-full bg-[#3fae7a]" />
             Reported
           </span>
           <span className="flex items-center gap-[6px]">
-            <span className="size-[7px] rounded-full bg-[#6b7280]" />
+            <span className="size-[7px] rounded-full bg-[var(--rh-muted,#6b7280)]" />
             Forecasted
           </span>
         </div>
         <div className="relative mt-[12px] flex">
-          <div className="flex w-[34px] flex-col justify-between pb-[24px] text-[10px]" style={{ color: "#a3a7b0" }}>
+          <div className="flex w-[34px] flex-col justify-between pb-[24px] text-[10px]" style={{ color: "var(--rh-faint, #a3a7b0)" }}>
             <span>16%</span>
             <span>8%</span>
             <span>0%</span>
@@ -382,7 +382,7 @@ export function WinRateChart() {
             <div ref={plotRef} className="relative h-[124px]">
               <svg viewBox={`0 0 ${w} ${CHART_H}`} className="absolute inset-0 h-full w-full" aria-hidden>
                 {[6, 62, 118].map((y) => (
-                  <line key={y} x1="0" x2={w} y1={y} y2={y} stroke="#ececea" strokeDasharray="4 4" />
+                  <line key={y} x1="0" x2={w} y1={y} y2={y} style={{ stroke: "var(--rh-grid, #ececea)" }} strokeDasharray="4 4" />
                 ))}
               </svg>
               <svg
@@ -393,16 +393,16 @@ export function WinRateChart() {
               >
                 <defs>
                   <linearGradient id="winrate-fill" x1="0" x2="0" y1="0" y2="1">
-                    <stop offset="0" stopColor="#3fae7a" stopOpacity="0.14" />
+                    <stop offset="0" style={{ stopColor: "#3fae7a", stopOpacity: "var(--rh-area, 0.14)" }} />
                     <stop offset="1" stopColor="#3fae7a" stopOpacity="0" />
                   </linearGradient>
                 </defs>
                 <path d={`${reported} L ${w} ${CHART_H} L 0 ${CHART_H} Z`} fill="url(#winrate-fill)" />
-                <path d={smoothPath(FORECAST, w)} fill="none" stroke="#b8bcc4" strokeWidth="1.2" strokeDasharray="2 3" />
+                <path d={smoothPath(FORECAST, w)} fill="none" style={{ stroke: "var(--rh-forecast, #b8bcc4)" }} strokeWidth="1.2" strokeDasharray="2 3" />
                 <path d={reported} fill="none" stroke="#3fae7a" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" />
               </svg>
             </div>
-            <div className="mt-[8px] flex justify-between text-[10px]" style={{ color: "#a3a7b0" }}>
+            <div className="mt-[8px] flex justify-between text-[10px]" style={{ color: "var(--rh-faint, #a3a7b0)" }}>
               {["Wk1", "Wk2", "Wk3", "Wk4", "Wk5"].map((w, i) => (
                 <span key={w} className={i % 2 ? "@max-xs:invisible" : ""}>
                   {w}
@@ -418,8 +418,8 @@ export function WinRateChart() {
 
 export function Meta({ label, value, first }: { label: string; value: string; first?: boolean }) {
   return (
-    <div className={first ? "pr-[12px]" : "border-l px-[12px]"} style={{ borderColor: "#e2e2e0" }}>
-      <div className="text-[11.5px]" style={{ color: "#4b5160" }}>{label}</div>
+    <div className={first ? "pr-[12px]" : "border-l px-[12px]"} style={{ borderColor: "var(--rh-line-2, #e2e2e0)" }}>
+      <div className="text-[11.5px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>{label}</div>
       <div className="mt-[4px] text-[12.5px] font-semibold">{value}</div>
     </div>
   )
@@ -428,23 +428,23 @@ export function Meta({ label, value, first }: { label: string; value: string; fi
 function Report() {
   return (
     <div className="flex min-w-0 flex-1 flex-col" style={{ color: INK }}>
-      <div className="flex h-[52px] shrink-0 items-center justify-between border-b bg-white pr-[18px] pl-[18px]" style={{ borderColor: LINE }}>
+      <div className="flex h-[52px] shrink-0 items-center justify-between border-b bg-[var(--rh-bar,#fff)] pr-[18px] pl-[18px]" style={{ borderColor: LINE }}>
         <Appear at={T.sheet}>
           <span className="flex items-center gap-[8px] text-[13.5px] font-medium">
-            <FileText strokeWidth={2.25} aria-hidden className="size-[13px] text-[#4b5160]" />
+            <FileText strokeWidth={2.25} aria-hidden className="size-[13px] text-[var(--rh-ink-2,#4b5160)]" />
             ICP Analysis
           </span>
         </Appear>
-        <span className="flex size-[24px] items-center justify-center rounded-[6px] border" style={{ borderColor: "#e2e2e0" }}>
-          <Share strokeWidth={2.25} aria-hidden className="size-[11px] text-[#4b5160]" />
+        <span className="flex size-[24px] items-center justify-center rounded-[6px] border" style={{ borderColor: "var(--rh-line-2, #e2e2e0)" }}>
+          <Share strokeWidth={2.25} aria-hidden className="size-[11px] text-[var(--rh-ink-2,#4b5160)]" />
         </span>
       </div>
 
-      <div className="min-h-0 flex-1 bg-[#f3f3f2] px-[68px] pt-[33px]">
+      <div className="min-h-0 flex-1 bg-[var(--rh-canvas,#f3f3f2)] px-[68px] pt-[33px]">
         <Appear at={T.sheet}>
-          <div className="rounded-[10px] bg-[#fbfbfa] px-[58px] pt-[40px] pb-[40px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_10px_30px_-12px_rgba(15,15,15,0.08)]">
+          <div className="report-sheet rounded-[10px] bg-[var(--rh-sheet,#fbfbfa)] px-[58px] pt-[40px] pb-[40px] shadow-[0_1px_2px_rgba(15,15,15,0.04),0_10px_30px_-12px_rgba(15,15,15,0.08)]">
             <Build at={T.title} className="w-fit">
-              <div className="text-[11.5px]" style={{ color: "#4b5160" }}>Vasco</div>
+              <div className="text-[11.5px]" style={{ color: "var(--rh-ink-2, #4b5160)" }}>Vasco</div>
               <h3 className="mt-[8px] text-[28px] leading-none font-semibold tracking-[-0.3px]">
                 <Typed text="ICP Analysis" at={T.title} cps={30} />
               </h3>
@@ -457,7 +457,7 @@ function Report() {
               </div>
             </Build>
             <Build at={T.summary} className="mt-[20px]">
-              <p className="text-[14px] leading-[1.4]" style={{ color: "#3b4150" }}>
+              <p className="text-[14px] leading-[1.4]" style={{ color: "var(--rh-ink-1, #3b4150)" }}>
                 <Typed
                   text="Trailing trend across Q1–Q4 FY2026. Numbers reconciled against the Metric Engine; recommendations weigh the trade-offs for FY27 planning."
                   at={T.summary}
@@ -466,7 +466,7 @@ function Report() {
               </p>
             </Build>
             <Build at={T.tabs} className="mt-[20px]">
-              <div className="flex gap-[19px] border-b text-[12.5px]" style={{ borderColor: "#e8e8e6", color: "#4b5160" }}>
+              <div className="flex gap-[19px] border-b text-[12.5px]" style={{ borderColor: "var(--rh-line-2, #e8e8e6)", color: "var(--rh-ink-2, #4b5160)" }}>
                 <span className="-mb-px border-b-[1.5px] pb-[8px] font-medium" style={{ borderColor: INK, color: INK }}>
                   At a Glance
                 </span>
@@ -546,7 +546,7 @@ export function ReportUIHero() {
           }
         >
           <div
-            className="report-window pointer-events-none absolute flex overflow-hidden rounded-[30px] bg-[#f8f8f7] p-[16px] font-['Inter_Variable',Inter,sans-serif]"
+            className="report-window pointer-events-none absolute flex overflow-hidden rounded-[30px] bg-[var(--rh-window,#f8f8f7)] p-[16px] font-['Inter_Variable',Inter,sans-serif]"
             style={{
               width: WIN_W,
               height: WIN_H,
@@ -556,7 +556,7 @@ export function ReportUIHero() {
               transformOrigin: "top left",
             }}
           >
-            <div className="flex min-w-0 flex-1 overflow-hidden rounded-[14px] border bg-[#fbfbfa]" style={{ borderColor: LINE }}>
+            <div className="flex min-w-0 flex-1 overflow-hidden rounded-[14px] border bg-[var(--rh-panel,#fbfbfa)]" style={{ borderColor: LINE }}>
               <Chat />
               <Report />
             </div>

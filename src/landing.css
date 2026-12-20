@@ -1537,6 +1537,20 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
     height: auto;
   }
 }
+/* Each project is centred in its frame, so most leave empty room at the
+   foot. The caption moves up into that room by a share of the panel's
+   height, so it keeps step with the work as the window grows, and sits
+   above it. Moved by translate, so the frame keeps its size. */
+@media (min-width: 640px) {
+  .home-fit .stage-panel {
+    container-type: size;
+  }
+  .stage-caption {
+    position: relative;
+    z-index: 2;
+    translate: 0 -7.5cqh;
+  }
+}
 
 /* Row numbers and dates in the list: the figure captions' monospace. */
 .home-meta {
@@ -1781,7 +1795,7 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
    it grows and the page scrolls. */
 @media (min-width: 1024px) {
   .grid-fit {
-    min-height: max(28rem, calc(100svh - var(--header-h, 88px) - 28px - 4rem));
+    min-height: max(28rem, calc(100svh - var(--header-h, 88px) - 28px - 6.5rem));
   }
 }
 
@@ -1889,5 +1903,697 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
   .list-preview {
     transition: opacity 150ms ease;
     scale: 1;
+  }
+}
+
+/* ---------------------------------------------------------------------
+   The four corners: Montréal's time, light and dark, the copyright and a
+   way to say hello, floating in the header's glass at the window's corners.
+   --------------------------------------------------------------------- */
+.corners {
+  font-family: "Inter Display", "Inter Variable", sans-serif;
+  font-variation-settings: "opsz" 32;
+}
+.corner {
+  position: fixed;
+  z-index: 30;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  animation: view-in 500ms cubic-bezier(0.4, 0, 0.2, 1) 200ms both;
+}
+.corner-tl,
+.corner-tr {
+  top: 20px;
+  height: var(--bar-h, 58px);
+}
+.corner-tl { left: 20px; }
+.corner-tr { right: 20px; }
+.corner-bl,
+.corner-br {
+  bottom: max(20px, env(safe-area-inset-bottom));
+}
+.corner-bl { left: 20px; }
+.corner-br { right: 20px; }
+/* The wrappers that move pieces between corners add no box of their own. */
+.corner > :is(.corner-moved, .corner-extra) {
+  display: contents;
+}
+
+.corner-pill {
+  display: inline-flex;
+  height: 36px;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 0 14px;
+  font-size: 12.5px;
+  font-weight: 450;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  color: #4a4a4a;
+}
+.corner-dim {
+  color: #8a8a87;
+}
+.corner-time {
+  font-variant-numeric: tabular-nums;
+  color: #0f0f0f;
+}
+/* The mini clock: a solid dial on the glass, twelve marks, slim hands
+   that ease to each new minute, and a red seconds hand that ticks. */
+.corner-face {
+  width: 18px;
+  height: 18px;
+  margin-left: -4px;
+  flex-shrink: 0;
+  overflow: visible;
+  filter: drop-shadow(0 1px 1px rgb(15 15 15 / 0.12));
+}
+.corner-face-dial {
+  fill: #fff;
+  stroke: rgb(15 15 15 / 0.1);
+  stroke-width: 0.5;
+}
+.corner-hand {
+  stroke: #1d1d1b;
+  stroke-linecap: round;
+  transform-box: view-box;
+  transform-origin: 10px 10px;
+  transition: rotate 700ms cubic-bezier(0.3, 1.3, 0.5, 1);
+}
+.corner-hand-h { stroke-width: 1.3; }
+.corner-hand-m { stroke-width: 0.9; }
+.corner-hand-s {
+  stroke: #e0533d;
+  stroke-width: 0.45;
+  transition-duration: 220ms;
+  transition-timing-function: cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+.corner-face-mark {
+  stroke: #c9c9c6;
+  stroke-width: 0.6;
+  stroke-linecap: round;
+}
+.corner-face-mark.is-quarter {
+  stroke: #8a8a86;
+  stroke-width: 0.75;
+}
+.corner-face-pin {
+  fill: #e0533d;
+}
+html[data-theme="dark"] .corner-face-mark { stroke: #4f4f4c; }
+html[data-theme="dark"] .corner-face-mark.is-quarter { stroke: #8a8a86; }
+html[data-theme="dark"] .corner-face { filter: none; }
+html[data-theme="dark"] .corner-face-dial { fill: #2b2b2a; stroke: rgb(255 255 255 / 0.12); }
+html[data-theme="dark"] .corner-hand:not(.corner-hand-s) { stroke: var(--ink-1); }
+
+/* On hover the pill opens to the right to say where the time is. */
+.corner-city {
+  display: grid;
+  grid-template-columns: 0fr;
+  margin-left: -6px;
+  opacity: 0;
+  color: #8a8a87;
+  transition:
+    grid-template-columns 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    margin-left 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    opacity 250ms ease;
+}
+.corner-city > span {
+  overflow: hidden;
+  white-space: nowrap;
+}
+.corner-clock:hover .corner-city {
+  grid-template-columns: 1fr;
+  margin-left: 0;
+  opacity: 1;
+  transition-delay: 0ms, 0ms, 80ms;
+}
+html[data-theme="dark"] .corner-city { color: var(--ink-3); }
+@media (prefers-reduced-motion: reduce) {
+  .corner-hand,
+  .corner-city { transition: none; }
+}
+
+.corner-link {
+  text-decoration: none;
+  transition: color 200ms ease, background-color 200ms ease;
+}
+.corner-link:hover {
+  color: #0f0f0f;
+}
+.corner-arrow {
+  color: #8a8a87;
+  transition: translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms ease;
+}
+.corner-link:hover .corner-arrow {
+  translate: 2px -2px;
+  color: currentColor;
+}
+.corner-link:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: 2px;
+}
+
+/* Light and dark: the view switch's two-button pill, trimmed to the
+   corner pills' height. */
+.theme-switch {
+  padding: 3px;
+}
+.theme-switch .mode-option {
+  width: 28px;
+  height: 28px;
+}
+
+/* Desktop only. Wide windows have room beside the header for the top
+   pair, the clock open on hover included; between 1024 and 1359px they
+   move down beside the bottom pair. */
+.corner-moved { display: none !important; }
+@media (max-width: 1359px) {
+  .corner-tl,
+  .corner-tr { display: none; }
+  .corner-moved { display: contents !important; }
+}
+@media (max-width: 1023px) {
+  .corners { display: none; }
+}
+
+/* ---------------------------------------------------------------------
+   Dark mode. The page, the header and every control turn dark; the project
+   work itself (heroes, media, cards and their previews) stays as designed,
+   light, like screenshots laid on a dark table.
+   --------------------------------------------------------------------- */
+html {
+  color-scheme: light;
+  transition: background-color 300ms ease;
+}
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --page: #131313;
+  --bar: #1d1d1c;
+  --ink-1: #f1f1ef;
+  --ink-2: #b4b4b0;
+  --ink-3: #85857f;
+  --edge: rgb(255 255 255 / 0.08);
+  --hover: #2a2a29;
+  --foreground: rgb(236 236 234);
+  --muted-foreground: rgb(160 160 156);
+  --border: rgb(255 255 255 / 0.1);
+  --color-foreground: rgb(236 236 234);
+  --color-muted-foreground: rgb(160 160 156);
+  --color-border: rgb(255 255 255 / 0.1);
+}
+/* Anything marked .light-island keeps its light surfaces inside. Case
+   study figures and project heroes have dark versions of their own, set
+   further down. */
+html[data-theme="dark"] .light-island {
+  --fig-canvas: initial; --fig-panel: initial; --fig-card: initial; --fig-raised: initial;
+  --fig-bar: initial; --fig-bar-2: initial; --fig-line: initial; --fig-ink: initial;
+  --rh-ink: initial; --rh-ink-1: initial; --rh-ink-2: initial; --rh-muted: initial; --rh-faint: initial;
+  --accent: rgb(31 37 45 / 0.08);
+  border-color: #fff;
+  --page: #f1f1ef;
+  --bar: #f6f6f5;
+  --foreground: rgb(31 37 45);
+  --muted-foreground: rgb(90 100 116);
+  --border: rgb(218 221 226);
+  --color-foreground: rgb(31 37 45);
+  --color-muted-foreground: rgb(90 100 116);
+  --color-border: rgb(218 221 226);
+  color-scheme: light;
+  color: rgb(31 37 45);
+}
+html[data-theme="dark"] .case-media {
+  border-color: var(--edge-dark, rgb(255 255 255 / 0.06));
+  box-shadow: 0 10px 30px -12px rgb(0 0 0 / 0.6);
+}
+
+/* Glass: a darker tint and a faint edge. */
+html[data-theme="dark"] :is(.site-bar, .float-glass, .section-dial) {
+  border-color: var(--edge);
+  -webkit-backdrop-filter: blur(10px) saturate(160%) brightness(0.9);
+  backdrop-filter: blur(10px) saturate(160%) brightness(0.9);
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.3),
+    0 8px 24px -8px rgb(0 0 0 / 0.5);
+}
+html[data-theme="dark"] .site-bar {
+  border-color: var(--edge);
+}
+/* Glass laid over a light figure keeps the light glass. */
+html[data-theme="dark"] .light-island .float-glass {
+  --bar: #f6f6f5;
+  border-color: #fff;
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
+  box-shadow:
+    0 1px 2px rgba(15, 15, 15, 0.04),
+    0 8px 24px -8px rgba(15, 15, 15, 0.1);
+}
+
+/* Type outside the work. */
+html[data-theme="dark"] :is(.project-title, .about-strong, .case-title, .case-heading, .corner-time):not(:is(.light-island, .hero-slide) *) {
+  color: var(--ink-1);
+}
+html[data-theme="dark"] :is(.project-blurb, .about-text, .case-text, .corner-pill):not(:is(.light-island, .hero-slide) *) {
+  color: var(--ink-2);
+}
+html[data-theme="dark"] :is(.corner-dim, .corner-arrow) {
+  color: var(--ink-3);
+}
+html[data-theme="dark"] .corner-link:hover {
+  color: var(--ink-1);
+}
+
+/* The colour classes the pages use, outside the work. */
+html[data-theme="dark"] :is(.text-\[\#0f0f0f\], .text-\[\#1d1d1b\], .text-\[\#21333A\]):not(:is(.light-island, .hero-slide, .stage-thumb-frame) *) {
+  color: var(--ink-1);
+}
+html[data-theme="dark"] :is(.text-\[\#4a4a4a\], .text-\[\#4a4a48\], .text-\[\#62625f\], .text-\[\#6b6b68\]):not(:is(.light-island, .hero-slide, .stage-thumb-frame) *) {
+  color: var(--ink-2);
+}
+html[data-theme="dark"] :is(.text-\[\#7a7a77\], .text-\[\#82827f\], .text-\[\#898889\], .text-\[\#8a8a86\], .text-\[\#9a9a96\], .text-\[\#a3a3a0\], .text-\[\#c4c4c4\]):not(:is(.light-island, .hero-slide, .stage-thumb-frame) *) {
+  color: var(--ink-3);
+}
+html[data-theme="dark"] :is(.bg-\[\#e6e6e3\], .bg-\[\#dcdcd9\], .bg-\[\#e3e3e0\], .hover\:bg-\[\#e6e6e3\]:hover, .focus-visible\:bg-\[\#e6e6e3\]:focus-visible):not(:is(.light-island, .hero-slide) *) {
+  background-color: var(--hover);
+}
+html[data-theme="dark"] .border-\[\#ededed\] {
+  border-color: var(--edge);
+}
+html[data-theme="dark"] .outline-\[\#0f0f0f\] {
+  outline-color: var(--ink-1);
+}
+
+/* The controls. */
+html[data-theme="dark"] :is(.mode-option, .stage-step) {
+  color: var(--ink-3);
+}
+html[data-theme="dark"] :is(.mode-option:hover, .stage-step:hover) {
+  color: var(--ink-1);
+}
+html[data-theme="dark"] .mode-option.is-active,
+html[data-theme="dark"] .stage-step:hover {
+  background: var(--hover);
+  color: var(--ink-1);
+}
+html[data-theme="dark"] :is(.mode-option, .stage-step, .stage-thumb-hit, .corner-link):focus-visible {
+  outline-color: var(--ink-1);
+}
+html[data-theme="dark"] .stage-thumb-frame {
+  border-color: var(--edge);
+}
+html[data-theme="dark"] .stage-thumb.is-active .stage-thumb-frame {
+  box-shadow:
+    0 0 0 1.5px var(--ink-1),
+    0 6px 14px -6px rgb(0 0 0 / 0.6);
+}
+html[data-theme="dark"] .stage-thumb::before {
+  border-left-color: var(--ink-1);
+}
+html[data-theme="dark"] .stage-thumb.is-horizontal::before {
+  border-left-color: transparent;
+  border-bottom-color: var(--ink-1);
+}
+html[data-theme="dark"] :is(.project-list, .project-list li) {
+  border-color: rgb(255 255 255 / 0.09);
+}
+html[data-theme="dark"] .project-row:hover .row-arrow {
+  color: var(--ink-1);
+}
+html[data-theme="dark"] .home-meta {
+  color: var(--ink-3);
+}
+html[data-theme="dark"] .case-media.border-dashed {
+  border-color: rgb(255 255 255 / 0.15);
+}
+/* Colours the pages force with !important, and a few more surfaces. */
+/* Inside the utilities layer: an !important there outranks any unlayered one. */
+@layer utilities {
+  html[data-theme="dark"] .\!text-\[\#0f0f0f\]:not(:is(.light-island, .hero-slide) *) {
+    color: var(--ink-1) !important;
+  }
+  html[data-theme="dark"] .\!text-\[\#898889\]:not(:is(.light-island, .hero-slide) *) {
+    color: var(--ink-3) !important;
+  }
+}
+html[data-theme="dark"] .case-caption:not(.light-island *) {
+  color: var(--ink-3);
+}
+html[data-theme="dark"] .case-fig:not(.light-island *) {
+  color: var(--ink-2);
+}
+html[data-theme="dark"] .feed-card {
+  border-color: var(--edge);
+}
+
+/* ---------------------------------------------------------------------
+   The project heroes, dark. Each hero draws with colour variables that
+   default to its light values; here, inside the places the heroes appear,
+   they take dark ones.
+   --------------------------------------------------------------------- */
+html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) {
+  /* Artifacts: the app window, its chat and the report. Neutral greys
+     in the same order as the light design, raised surfaces lighter: the
+     frame, then the panels inside it, the header bar and cards brightest,
+     and only the report's canvas sunk. Fine light edges stand in for the
+     shadows a dark page swallows. */
+  --rh-window: #1a1a1a;
+  --rh-panel: #1f1f1f;
+  --rh-bar: #242424;
+  --rh-canvas: #161616;
+  --rh-sheet: #1f1f1f;
+  --rh-card: #272727;
+  --rh-bubble: #2e2e2e;
+  --rh-soft: #252525;
+  --rh-line: rgb(255 255 255 / 0.07);
+  --rh-line-2: rgb(255 255 255 / 0.08);
+  --rh-grid: rgb(255 255 255 / 0.07);
+  --rh-ink: #f2f2f2;
+  --rh-ink-1: #cfcfcf;
+  --rh-ink-2: #a8a8a8;
+  --rh-muted: #8c8c8c;
+  --rh-faint: #626262;
+  --rh-forecast: #5a5a5a;
+  --rh-area: 0.28;
+  --rh-up-bg: rgb(74 222 128 / 0.12);
+  --rh-up: #6ee7a0;
+  --rh-down-bg: rgb(248 113 113 / 0.12);
+  --rh-down: #fb8a8a;
+  /* Citations: the citation card. */
+  --ct-card: #252524;
+  --ct-ink: #ececea;
+  --ct-ink-hover: #d6d6d3;
+  --ct-on-ink: #1a1a19;
+  --ct-muted: #a3a8b1;
+  --ct-subtle: #767b85;
+  --ct-glyph: rgb(236 236 234 / 0.72);
+  --ct-faint: rgb(236 236 234 / 0.5);
+  --ct-hairline: #333331;
+  --ct-border: #3d3d3b;
+  --ct-edge: rgb(255 255 255 / 0.08);
+  --ct-highlight: #2f3033;
+  --ct-hover: #2f2f2e;
+  --ct-dash: rgb(255 255 255 / 0.2);
+  --ct-empty: rgb(255 255 255 / 0.03);
+  --ct-shadow: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 30px -10px rgb(0 0 0 / 0.6);
+  /* Planned Badges: the badge is a printed object and keeps its own
+     colours; the chip beside it turns dark. */
+  --pb-chip: #252524;
+  --pb-chip-edge: rgb(255 255 255 / 0.08);
+  --pb-chip-ink: #ececea;
+  --pb-chip-muted: #8f8f8b;
+  /* The Artifacts case hero's component tiles. */
+  --kt-card: #272727;
+  --kt-edge: rgb(255 255 255 / 0.08);
+  --kt-ink-2: #a8a8a8;
+  --kt-well: #1c1c1c;
+  --kt-well-edge: rgb(255 255 255 / 0.05);
+  --kt-subtle: #7d7d7d;
+  --kt-rule: rgb(255 255 255 / 0.08);
+  --kt-green-soft: rgb(63 174 122 / 0.16);
+  --kt-callout: rgb(63 174 122 / 0.12);
+  --kt-callout-edge: rgb(63 174 122 / 0.25);
+  --kt-callout-ink: #6fd19f;
+  color: var(--rh-ink);
+}
+html[data-theme="dark"] .case-hero .kit-grid {
+  background-image:
+    linear-gradient(#2a2a28 1px, transparent 1px),
+    linear-gradient(90deg, #2a2a28 1px, transparent 1px);
+}
+html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) .report-window {
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.08),
+    inset 0 0 0 1px rgb(255 255 255 / 0.05),
+    0 0 0 1px rgb(0 0 0 / 0.6),
+    0 30px 60px -24px rgb(0 0 0 / 0.7);
+}
+html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) .report-sheet {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.06),
+    0 12px 32px -14px rgb(0 0 0 / 0.8);
+}
+html[data-theme="dark"] .next-tile .report-window {
+  box-shadow:
+    inset 0 0 0 3px rgb(255 255 255 / 0.06),
+    0 0 0 3px rgb(0 0 0 / 0.5),
+    0 70px 150px -40px rgb(0 0 0 / 0.6);
+}
+html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) .rb-skel {
+  background-image: linear-gradient(100deg, #222 35%, #2e2e2e 50%, #222 65%);
+}
+html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) .rb-thinking {
+  background-image: linear-gradient(90deg, #6d717a 35%, #c9ccd2 50%, #6d717a 65%);
+}
+html[data-theme="dark"] :is(.project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero .case-media) {
+  background: var(--bar);
+  border-color: rgb(255 255 255 / 0.07);
+}
+html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) .hero-card {
+  filter: drop-shadow(0 18px 40px rgb(0 0 0 / 0.5));
+}
+/* The Artifacts case hero's panel is the report's canvas, sunk low so
+   every layer above can stay dark and still rise in order: panel, sheet,
+   floating cards, then each card's well. */
+html[data-theme="dark"] .case-hero .artifacts-hero {
+  background: #0f0f0f;
+  --rh-sheet: #1a1a1a;
+}
+/* Its two floating tiles stand clearly above the sheet, as the white
+   cards do in light, with a deep shadow. Flat inside: a dark card, a well
+   for the specimen a touch lighter, and the specimen itself clearly the
+   brightest thing on it. */
+html[data-theme="dark"] .case-hero .artifacts-hero {
+  --kt-card: #212121;
+  --kt-edge: rgb(255 255 255 / 0.09);
+  --kt-well: #2a2a2a;
+  --kt-well-edge: rgb(255 255 255 / 0.06);
+  --kt-line: #5ee39a;
+  --kt-halo: rgb(94 227 154 / 0.18);
+  --kt-area: 0.2;
+  --kt-callout: rgb(94 227 154 / 0.13);
+  --kt-callout-edge: rgb(94 227 154 / 0.32);
+  --kt-callout-ink: #8ef0b8;
+  --kt-callout-body: #dbeee2;
+}
+html[data-theme="dark"] .case-hero .artifacts-hero .kit-card {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06);
+}
+html[data-theme="dark"] .case-hero .artifacts-hero .artifact-hero-in.z-10 {
+  box-shadow:
+    0 0 0 1px rgb(0 0 0 / 0.35),
+    0 2px 6px rgb(0 0 0 / 0.18),
+    0 18px 36px -16px rgb(0 0 0 / 0.5);
+}
+html[data-theme="dark"] .case-hero .artifacts-hero .kit-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+}
+html[data-theme="dark"] .case-hero .artifacts-hero .kit-callout {
+  box-shadow: none;
+}
+
+/* ---------- Case study figures, dark ----------
+   The figures' own light surfaces, written as Tailwind colour classes,
+   step down to a dark ramp: canvas, panel, card, raised, then the greys
+   used for bars and handles. Inline colours are set per figure with
+   CSS variables in their components. */
+html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) {
+  --fig-canvas: #171717;
+  --fig-panel: #1c1c1c;
+  --fig-card: #232323;
+  --fig-raised: #2c2c2c;
+  --fig-bar: #3a3a3a;
+  --fig-bar-2: #4a4a48;
+  --fig-line: rgb(255 255 255 / 0.08);
+  --fig-ink: #ececea;
+}
+html[data-theme="dark"] .case-fig-panel {
+  background: #141414;
+}
+@layer utilities {
+  html[data-theme="dark"] .case-fig-panel :is(.bg-white, .bg-white\/90):not(.light-island, .light-island *) { background-color: var(--fig-card); }
+  html[data-theme="dark"] .case-fig-panel :is(.bg-\[\#fafaf9\], .bg-\[\#fbfbfa\], .bg-\[\#fafaf8\], .bg-\[\#f3f3f2\]):not(.light-island, .light-island *) { background-color: var(--fig-panel); }
+  html[data-theme="dark"] .case-fig-panel :is(.bg-\[\#f4f4f2\], .bg-\[\#f1f1ee\]):not(.light-island, .light-island *) { background-color: var(--fig-canvas); }
+  html[data-theme="dark"] .case-fig-panel :is(.bg-\[\#ebebe9\], .bg-\[\#e6e6e3\], .bg-\[\#e6e6e4\], .bg-\[\#e3e3e0\]):not(.light-island, .light-island *) { background-color: var(--fig-raised); }
+  html[data-theme="dark"] .case-fig-panel :is(.bg-\[\#d4d4d1\], .bg-\[\#cfcfcb\]):not(.light-island, .light-island *) { background-color: var(--fig-bar); }
+  html[data-theme="dark"] .case-fig-panel .bg-\[\#b5b5b1\]:not(.light-island, .light-island *) { background-color: var(--fig-bar-2); }
+  html[data-theme="dark"] .case-fig-panel .border-\[\#ebebe9\]:not(.light-island, .light-island *) { border-color: var(--fig-line); }
+  html[data-theme="dark"] .case-fig-panel .border-\[\#b5b5b1\]:not(.light-island, .light-island *) { border-color: var(--fig-bar-2); }
+  html[data-theme="dark"] .case-fig-panel .border-white:not(.light-island, .light-island *) { border-color: var(--fig-line); }
+  html[data-theme="dark"] .case-fig-panel :is(.text-\[\#5d5d5a\], .text-\[\#8a8a87\], .text-\[\#8b93a3\]):not(.light-island, .light-island *) { color: var(--ink-3); }
+  html[data-theme="dark"] .case-fig-panel .bg-\[\#1d1d1b\]:not(.light-island, .light-island *) { background-color: var(--fig-ink); color: #161616; }
+  html[data-theme="dark"] .case-fig-panel :is(.bg-\[\#1d1d1b\] .text-white, .bg-\[\#1d1d1b\].text-white):not(.light-island, .light-island *) { color: #161616; }
+  html[data-theme="dark"] .case-fig-panel [class*="inset_0_1px_0_rgba(255,255,255,0.9)"]:not(.light-island, .light-island *) { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 20px -12px rgb(0 0 0 / 0.6); }
+}
+
+/* Citation marks and the before/after slider, dark. */
+html[data-theme="dark"] :is(.case-fig-panel, .case-hero) {
+  --accent: rgb(255 255 255 / 0.1);
+}
+html[data-theme="dark"] :is(.case-fig-panel, .case-hero) .cite-mark {
+  color: var(--fig-ink);
+}
+html[data-theme="dark"] :is(.case-fig-panel, .case-hero) .cite-quote {
+  background: var(--fig-card);
+  color: #7d7d79;
+}
+html[data-theme="dark"] :is(.case-fig-panel, .case-hero) :is(.cite-quote:hover, .cite-quote:focus-visible, .cite-quote.is-on) {
+  border-color: rgb(255 255 255 / 0.3);
+  color: var(--fig-ink);
+}
+html[data-theme="dark"] .case-fig-panel .after-layer {
+  background: var(--fig-card);
+}
+html[data-theme="dark"] .case-fig-panel .ba-line {
+  background: #4a4a48;
+}
+html[data-theme="dark"] .case-fig-panel .ba-grip {
+  background: #2e2e2e;
+  border-color: rgb(255 255 255 / 0.12);
+  color: #c9c9c6;
+  box-shadow: 0 4px 12px -4px rgb(0 0 0 / 0.6);
+}
+html[data-theme="dark"] .case-fig-panel .ba-handle:focus-visible .ba-grip {
+  outline-color: var(--fig-ink);
+}
+
+/* Planned's cotton-candy agent steps, as a dim tint of the same three hues. */
+html[data-theme="dark"] .case-fig-panel {
+  --pl-candy: linear-gradient(120deg, rgb(236 72 153 / 0.14) 0%, rgb(168 85 247 / 0.12) 50%, rgb(59 130 246 / 0.12) 100%);
+  --pl-candy-edge: rgb(196 170 226 / 0.18);
+}
+/* The figure's corner tag and Interactive badge: dark glass. */
+@layer utilities {
+  html[data-theme="dark"] .case-fig-panel > .absolute.top-4 :is(.bg-white\/70, .bg-white\/80, .bg-white\/60) {
+    background-color: rgb(40 40 39 / 0.7);
+    border-color: rgb(255 255 255 / 0.08);
+  }
+}
+
+/* Artifacts figures, dark: the same layering as the case hero's tiles. Each
+   card is the darkest step, its well a touch lighter, and whatever sits in
+   the well (a specimen, a template's sheet) lighter again, so the content
+   is what stands out. Grid lines you only just see. */
+html[data-theme="dark"] .case-fig-panel {
+  --bf-light: 0%;
+  --bf-insight: linear-gradient(120deg, rgb(168 85 247 / 0.16), rgb(99 102 241 / 0.14));
+  --kt-card: #1e1e1e;
+  --kt-edge: rgb(255 255 255 / 0.09);
+  --kt-well: #262626;
+  --kt-well-edge: rgb(255 255 255 / 0.05);
+  --kt-line: #5ee39a;
+  --kt-halo: rgb(94 227 154 / 0.18);
+  --kt-area: 0.2;
+  --kt-callout: rgb(94 227 154 / 0.13);
+  --kt-callout-edge: rgb(94 227 154 / 0.32);
+  --kt-callout-ink: #8ef0b8;
+  --kt-callout-body: #dbeee2;
+}
+html[data-theme="dark"] .case-fig-panel .kit-card {
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05);
+}
+html[data-theme="dark"] .case-fig-panel .kit-grid {
+  background-image:
+    linear-gradient(rgb(255 255 255 / 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(255 255 255 / 0.035) 1px, transparent 1px);
+}
+html[data-theme="dark"] .case-fig-panel .kit-callout {
+  box-shadow: none;
+}
+@layer utilities {
+  html[data-theme="dark"] .case-fig-panel .tpl-card {
+    background-color: #1e1e1e !important;
+    border-color: rgb(255 255 255 / 0.09) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 8px 20px -12px rgb(0 0 0 / 0.6);
+  }
+}
+html[data-theme="dark"] .case-fig-panel .tpl-well {
+  background: #262626 !important;
+  border-color: rgb(255 255 255 / 0.04) !important;
+}
+@layer utilities {
+  html[data-theme="dark"] .case-fig-panel .tpl-sheet {
+    background-color: #363636 !important;
+    border-color: rgb(255 255 255 / 0.1) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 12px 26px -12px rgb(0 0 0 / 0.75);
+    color: #f1f1ef;
+    --fig-raised: #4a4a48;
+    --fig-line: rgb(255 255 255 / 0.08);
+    --fig-bar-2: #5a5a57;
+  }
+}
+
+/* Grid card hover, dark: a deeper lift shadow, the caption pane lightening
+   a step rather than turning white, and the arrow brightening. */
+html[data-theme="dark"] .project-card:hover {
+  box-shadow:
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 18px 36px -14px rgb(0 0 0 / 0.7);
+}
+html[data-theme="dark"] .project-card:hover .grid-caption {
+  background: color-mix(in oklab, #2c2c2b 85%, transparent);
+}
+html[data-theme="dark"] .project-card:hover .grid-arrow {
+  color: var(--ink-1);
+}
+
+/* The kit's specimens (report header, KPI card, table) sit on their well as
+   the template sheets do: the lightest layer, with a soft shadow. */
+html[data-theme="dark"] .case-fig-panel {
+  --kt-sheet: #363636;
+}
+html[data-theme="dark"] .case-fig-panel .kit-sheet {
+  border-color: rgb(255 255 255 / 0.1) !important;
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.06), 0 10px 22px -12px rgb(0 0 0 / 0.75);
+  --fig-line: rgb(255 255 255 / 0.08);
+  --kt-edge: rgb(255 255 255 / 0.08);
+  --kt-rule: rgb(255 255 255 / 0.08);
+}
+/* The before reports: cards like the template cards, their inner rows a
+   step lighter. */
+@layer utilities {
+  html[data-theme="dark"] .case-fig-panel .bf-card {
+    background-color: #1e1e1e !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 28px -14px rgb(0 0 0 / 0.8) !important;
+  }
+}
+
+/* The week of reports: cards like the template cards, their KPI tiles a
+   step lighter rather than sunk, and the placeholder text lines light
+   enough to read as text. */
+@layer utilities {
+  html[data-theme="dark"] .case-fig-panel .fatigue-card {
+    background-color: #1e1e1e !important;
+    border-color: rgb(255 255 255 / 0.09) !important;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.05), 0 12px 26px -14px rgb(0 0 0 / 0.8) !important;
+  }
+  html[data-theme="dark"] .case-fig-panel .fatigue-card .bg-\[\#fafaf9\] {
+    background-color: #2a2a2a !important;
+    border-color: rgb(255 255 255 / 0.06) !important;
+  }
+  html[data-theme="dark"] .case-fig-panel .fatigue-card :is(.bg-\[\#ebebe9\], .bg-\[\#e6e6e4\]) {
+    background-color: #353535 !important;
+  }
+  html[data-theme="dark"] .case-fig-panel .fatigue-card .bg-\[\#d4d4d1\] {
+    background-color: #4a4a48 !important;
+  }
+}
+
+/* Planned's glyph tiles: each keeps its hue, as a pastel in light and a
+   deep tone in dark with the glyph in a light shade of the same hue. */
+.glyph-tile {
+  background: var(--gl-bg);
+}
+html[data-theme="dark"] .case-fig-panel .glyph-tile {
+  background: var(--gl-bg-dark);
+  --gl-edge: rgb(255 255 255 / 0.06);
+}
+@layer utilities {
+  html[data-theme="dark"] .case-fig-panel .glyph-tile {
+    color: var(--gl-ink-dark) !important;
   }
 }

@@ -65,7 +65,7 @@ export function DrillLink({ children }: { children: ReactNode }) {
   return (
     <button
       type="button"
-      className="shrink-0 cursor-pointer bg-transparent p-0 text-[11px] font-[450] leading-4 underline decoration-[#dadde2] underline-offset-2 transition-colors hover:decoration-current"
+      className="shrink-0 cursor-pointer bg-transparent p-0 text-[11px] font-[450] leading-4 underline decoration-[var(--ct-border,#dadde2)] underline-offset-2 transition-colors hover:decoration-current"
       style={{ color: INK, letterSpacing: "0.3px" }}
     >
       {children}
@@ -100,7 +100,7 @@ function Row({ first, children }: { first: boolean; children: ReactNode }) {
 function LogoTile({ domain, name }: { domain?: string; name: string }) {
   return (
     <span
-      className="inline-flex size-[18px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] border bg-white"
+      className="inline-flex size-[18px] shrink-0 items-center justify-center overflow-hidden rounded-[4px] border bg-[var(--ct-card,#fff)]"
       style={{ borderColor: BORDER }}
     >
       <Logo domain={domain} name={name} size={16} style={{ borderRadius: 3 }} />
@@ -257,7 +257,7 @@ export function Passage({
             onClick={() => setOwnOpen((v) => !v)}
             aria-expanded={open}
             aria-label={open ? "Close the transcript" : "Read the turns around this"}
-            className="inline-flex size-6 cursor-pointer items-center justify-center rounded-full border bg-white shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-colors hover:bg-[#f4f5f6]"
+            className="inline-flex size-6 cursor-pointer items-center justify-center rounded-full border bg-[var(--ct-card,#fff)] shadow-[0_1px_2px_rgba(0,0,0,0.12)] transition-colors hover:bg-[var(--ct-hover,#f4f5f6)]"
             style={{ borderColor: BORDER, color: MUTED }}
           >
             {open ? (
@@ -290,7 +290,7 @@ function SightingRow({ sighting, first }: { sighting: SignalSighting; first: boo
       />
       <span
         className="relative z-10 mt-[1px] inline-flex size-[17px] shrink-0 items-center justify-center rounded-full"
-        style={{ background: HAIRLINE, color: MUTED, boxShadow: "0 0 0 2px #fff" }}
+        style={{ background: HAIRLINE, color: MUTED, boxShadow: "0 0 0 2px var(--ct-card, #fff)" }}
         title={sighting.medium}
       >
         <Glyph size={9} strokeWidth={2.25} />

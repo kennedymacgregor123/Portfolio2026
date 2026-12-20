@@ -36,7 +36,7 @@ export function Logo({
         role="img"
         aria-label={label}
         title={label}
-        className={`inline-flex shrink-0 select-none items-center justify-center bg-[#ecedee] font-semibold text-[rgb(90,100,116)] ${className ?? ""}`}
+        className={`inline-flex shrink-0 select-none items-center justify-center bg-[var(--ct-hairline,#ecedee)] font-semibold text-[var(--ct-muted,rgb(90,100,116))] ${className ?? ""}`}
         style={{ ...box, fontSize: Math.max(6, Math.round(size * 0.55)), lineHeight: 1 }}
       >
         {label.trim().charAt(0).toUpperCase() || "?"}

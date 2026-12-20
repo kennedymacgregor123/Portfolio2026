@@ -2597,3 +2597,26 @@ html[data-theme="dark"] .case-fig-panel .glyph-tile {
     color: var(--gl-ink-dark) !important;
   }
 }
+
+/* Report-kit callouts in dark: the light tints (pale yellow, pale green)
+   become a faint wash of the tone with a hairline of it, the title and
+   icon a lifted version of the tone, and the body text a soft neutral so
+   it stays easy to read. Light islands keep the light callout. */
+html[data-theme="dark"] .rk-callout--caution:not(.light-island *) {
+  --co-bg: rgb(240 180 41 / 0.09);
+  --co-edge: rgb(240 180 41 / 0.24);
+  --co-ink: #f3c45a;
+  --co-body: #e6dfcf;
+}
+html[data-theme="dark"] .rk-callout--success:not(.light-island *) {
+  --co-bg: rgb(94 227 154 / 0.09);
+  --co-edge: rgb(94 227 154 / 0.24);
+  --co-ink: #8ef0b8;
+  --co-body: #d9ebe0;
+}
+html[data-theme="dark"] .rk-callout--neutral:not(.light-island *) {
+  --co-bg: rgb(255 255 255 / 0.04);
+  --co-edge: rgb(255 255 255 / 0.09);
+  --co-ink: #ececea;
+  --co-body: #c4c4c0;
+}

@@ -391,7 +391,16 @@ export function Callout({
 }) {
   const t = TONES[tone]
   return (
-    <div className={`${FONT} ${compact ? "rounded-[13px] p-[18px]" : "rounded-[16px] p-6"}`} style={{ background: t.bg, color: t.ink }}>
+    // Each colour reads a --co-* variable first, so dark mode (landing.css,
+    // .rk-callout--<tone>) can swap the tint, outline, ink and body text.
+    <div
+      className={`rk-callout rk-callout--${tone} ${FONT} ${compact ? "rounded-[13px] p-[18px]" : "rounded-[16px] p-6"}`}
+      style={{
+        background: `var(--co-bg, ${t.bg})`,
+        color: `var(--co-ink, ${t.ink})`,
+        boxShadow: "inset 0 0 0 1px var(--co-edge, transparent)",
+      }}
+    >
       <div className={`flex items-center ${compact ? "gap-2" : "gap-2.5"}`}>
         <svg
           viewBox="0 0 24 24"
@@ -409,7 +418,9 @@ export function Callout({
           {title}
         </span>
       </div>
-      <p className={compact ? "mt-1.5 text-[13.5px] leading-5" : "mt-2 text-[16px] leading-6"}>{children}</p>
+      <p className={compact ? "mt-1.5 text-[13.5px] leading-5" : "mt-2 text-[16px] leading-6"} style={{ color: "var(--co-body, inherit)" }}>
+        {children}
+      </p>
     </div>
   )
 }

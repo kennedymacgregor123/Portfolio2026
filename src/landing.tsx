@@ -1,22 +1,12 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react"
+import { useEffect, useLayoutEffect, useState } from "react"
 
 import { About } from "./about"
-import { ARTIFACTS_CASE } from "./artifacts-case"
-import { CaseStudyPage, type CaseStudy } from "./case-study"
-import { CITATIONS_CASE } from "./citations-case"
-import { CitationsHero } from "./citations-hero"
-import { PLANNED_CASE, PlannedHero } from "./planned-case"
-import { ReportUIHero } from "./reportui-hero"
+import { CaseStudyPage } from "./case-study"
+import { Home } from "./home"
+import { CASE_STUDIES, nextProject } from "./projects"
 import { ViewSwitch, type View } from "./view-switch"
 
-/** Projects with a page of their own, by the id their link points at. */
-const CASE_STUDIES: Record<string, CaseStudy> = {
-  citations: CITATIONS_CASE,
-  artifacts: ARTIFACTS_CASE,
-  "planned-badges": PLANNED_CASE,
-}
-
-/** What the URL hash shows: the home carousel, About, or a project's page. */
+/** What the URL hash shows: the home page, About, or a project's page. */
 type Page = { kind: "work" } | { kind: "about" } | { kind: "case"; id: string }
 
 function pageFromHash(): Page {
@@ -25,9 +15,6 @@ function pageFromHash(): Page {
   if (CASE_STUDIES[h]) return { kind: "case", id: h }
   return { kind: "work" }
 }
-
-/** How long one turn of the carousel takes. Matches `--arc-ms` in landing.css. */
-const ARC_MS = 650
 
 /** Shown top left. */
 const NAME = "Kennedy MacGregor"
@@ -72,140 +59,7 @@ function WavingHand() {
   )
 }
 
-type Project = {
-  id: string
-  title: string
-  blurb: string
-  /** Where clicking the hero goes. */
-  href: string
-  hero: React.ReactNode
-  /** The hero drawn small, for the next-project tile, where it differs. */
-  preview?: React.ReactNode
-}
-
-
-const PROJECTS: Project[] = [
-  {
-    id: "artifacts",
-    title: "Artifacts",
-    blurb:
-      "Made recurring reporting effortless by generating tailored, template-backed reports users can customize, share, and regenerate on demand.",
-    href: "#artifacts",
-    hero: <ReportUIHero />,
-  },
-  {
-    id: "citations",
-    title: "Citations",
-    blurb:
-      "Enabled transparent verification by adding citation cards to every number, quote, and derived figure.",
-    href: "#citations",
-    hero: <CitationsHero />,
-    preview: <CitationsHero compact />,
-  },
-  {
-    id: "planned-badges",
-    title: "Planned Badges",
-    blurb: "A concept for Planned: designing for an agentic world, where on-brand badges are drafted before you ask.",
-    href: "#planned-badges",
-    hero: <PlannedHero />,
-  },
-]
-
-/** The project after this one in the carousel's order, wrapping round: what
-    a case study's foot links on to. */
-function nextProject(id: string) {
-  const i = PROJECTS.findIndex((p) => p.id === id)
-  if (i < 0 || PROJECTS.length < 2) return undefined
-  const p = PROJECTS[(i + 1) % PROJECTS.length]!
-  return { title: p.title, blurb: p.blurb, href: p.href, preview: p.preview ?? p.hero }
-}
-
-function Arrow({
-  direction,
-  onClick,
-}: {
-  direction: "left" | "right"
-  onClick: () => void
-}) {
-  return (
-    <button
-      type="button"
-      onClick={onClick}
-      aria-label={direction === "left" ? "Previous project" : "Next project"}
-      className="relative z-10 flex size-9 shrink-0 sm:size-11 items-center justify-center rounded-full border border-white bg-[var(--bar)] text-muted-foreground shadow-[0_1px_2px_rgba(15,15,15,0.04),0_6px_16px_-8px_rgba(15,15,15,0.12)] transition-colors hover:bg-white hover:text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-foreground"
-    >
-      <svg
-        viewBox="0 0 16 16"
-        className="size-4"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.6"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden
-      >
-        {direction === "left" ? <path d="M10 3 5 8l5 5" /> : <path d="m6 3 5 5-5 5" />}
-      </svg>
-    </button>
-  )
-}
-
 export function Landing() {
-  /* The carousel turns like a wheel. `prev` is the slide swinging out while
-     the new one swings in, and `dir` says which way the wheel turns: 1 for
-     next (in from the right), -1 for previous (in from the left). */
-  /* `turned` is false until the first turn, so the opening slide doesn't
-     swing in on page load. */
-  const [{ index, prev, dir, turned }, setSlides] = useState<{
-    index: number
-    prev: number | null
-    dir: 1 | -1
-    turned: boolean
-  }>({ index: 0, prev: null, dir: 1, turned: false })
-  const count = PROJECTS.length
-  const clearPrev = useRef<number | undefined>(undefined)
-  const goTo = useCallback((next: number, direction: 1 | -1) => {
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
-    setSlides((s) =>
-      next === s.index
-        ? s
-        : { index: next, prev: reduced ? null : s.index, dir: direction, turned: !reduced },
-    )
-    /* The outgoing slide is removed when its swing ends (onAnimationEnd
-       below); this is only a fallback, set well past the swing so it can
-       never cut it short. */
-    window.clearTimeout(clearPrev.current)
-    clearPrev.current = window.setTimeout(
-      () => setSlides((s) => ({ ...s, prev: null })),
-      ARC_MS + 400,
-    )
-  }, [])
-  const step = useCallback(
-    (delta: 1 | -1) => goTo((index + delta + count) % count, delta),
-    [goTo, index, count],
-  )
-
-  /* A thumb swipe across the hero turns it, like the arrows: left for the
-     next project, right for the last. Only a mostly sideways stroke counts,
-     so scrolling the page up or down never turns it. */
-  const swipe = useRef<{ x: number; y: number } | null>(null)
-  const onTouchStart = (e: React.TouchEvent) => {
-    const t = e.touches[0]
-    swipe.current = e.touches.length === 1 && t ? { x: t.clientX, y: t.clientY } : null
-  }
-  const onTouchEnd = (e: React.TouchEvent) => {
-    const start = swipe.current
-    const t = e.changedTouches[0]
-    swipe.current = null
-    if (!start || !t) return
-    const dx = t.clientX - start.x
-    const dy = t.clientY - start.y
-    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy) * 1.5) return
-    // The stroke was a swipe, not a tap: don't let it open the project.
-    if (e.cancelable) e.preventDefault()
-    step(dx < 0 ? 1 : -1)
-  }
-
   /* Which page shows, kept in the URL hash so #about and #citations can be
      linked to and the browser's back button moves between them. */
   const [page, setPage] = useState<Page>(pageFromHash)
@@ -243,18 +97,6 @@ export function Landing() {
     setPage({ kind: "case", id })
     window.scrollTo(0, 0)
   }
-
-  useEffect(() => {
-    if (page.kind !== "work") return
-    const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowLeft") step(-1)
-      if (e.key === "ArrowRight") step(1)
-    }
-    window.addEventListener("keydown", onKey)
-    return () => window.removeEventListener("keydown", onKey)
-  }, [step, page.kind])
-
-  const project = PROJECTS[index]!
 
   return (
     <div className="flex min-h-screen flex-col overflow-x-clip bg-[var(--page)] font-sans text-foreground">
@@ -324,116 +166,7 @@ export function Landing() {
       ) : page.kind === "about" ? (
         <About />
       ) : (
-      <main className="view-in flex flex-1 flex-col items-center justify-center gap-10 px-5 pt-10 pb-6 sm:px-4">
-        {/* The row matches the header bar's width; the arrows sit at its ends and
-            the hero keeps its own maximum between them. */}
-        <div className="flex w-full max-w-[64rem] items-center justify-between gap-1.5 sm:gap-6">
-          <Arrow direction="left" onClick={() => step(-1)} />
-
-          {/* The stage holds the slide in place and, mid-turn, the one leaving.
-              Each swings around a pivot far below the hero, so both travel
-              the same arc in opposite halves. */}
-          <div
-            className={`arc-stage relative aspect-square min-w-0 max-w-[47.5rem] flex-1 sm:aspect-[16/10] ${
-              prev !== null ? "turning" : ""
-            }`}
-            style={{ touchAction: "pan-y" }}
-            onTouchStart={onTouchStart}
-            onTouchEnd={onTouchEnd}
-            onTouchCancel={() => (swipe.current = null)}
-          >
-            {/* Keyed by project, so the slide that was showing stays the same
-                element as it leaves and swings out exactly as it looked. */}
-            {(prev === null ? [index] : [prev, index]).map((i) => {
-              const p = PROJECTS[i]!
-              const leaving = i !== index
-              /* The showing slide keeps its swing-in class until the next
-                 turn: the animation holds its end state, so nothing changes
-                 when the leaving slide is removed. */
-              const motion = leaving
-                ? dir === 1
-                  ? "arc-out-left"
-                  : "arc-out-right"
-                : !turned
-                  ? ""
-                  : dir === 1
-                    ? "arc-in-right"
-                    : "arc-in-left"
-              return (
-                <div
-                  key={p.id}
-                  aria-hidden={leaving || undefined}
-                  inert={leaving || undefined}
-                  className={`arc-slide absolute inset-0 ${motion}`}
-                  onAnimationEnd={(e) => {
-                    if (leaving && e.target === e.currentTarget) {
-                      setSlides((s) => (s.prev === i ? { ...s, prev: null } : s))
-                    }
-                  }}
-                >
-                  {/* The hero holds its own links (the card's Studio button),
-                      so the project link is laid over it, not wrapped. */}
-                  <div className="hero-slide relative h-full w-full">
-                    {p.hero}
-                    <a
-                      href={p.href}
-                      onClick={(e) => openProject(e, p.href)}
-                      aria-label={`Open ${p.title}`}
-                      className="absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground"
-                    />
-                  </div>
-                </div>
-              )
-            })}
-          </div>
-
-          <Arrow direction="right" onClick={() => step(1)} />
-        </div>
-
-        <div className="flex flex-col items-center gap-3 px-3 text-center sm:px-0">
-          {/* The caption opens the project too. A chevron beside the title
-              appears whenever the project or its caption is hovered, to say
-              the whole thing is a link. It sits outside the title's box, so
-              the title stays centred. */}
-          <a href={project.href} onClick={(e) => openProject(e, project.href)} className="project-caption block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
-            <h1 className="project-title">
-              <span className="relative whitespace-nowrap">
-              {project.title}
-              <svg
-                viewBox="0 0 16 16"
-                className="title-chevron absolute top-1/2 left-full -mt-[5.5px] ml-1 size-3"
-                fill="none"
-                stroke="currentColor"
-                strokeWidth="1.8"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                aria-hidden
-              >
-                <path d="m6 3.5 4.5 4.5L6 12.5" />
-              </svg>
-              </span>
-            </h1>
-            <p className="project-blurb mx-auto mt-1 max-w-[34rem] text-balance">
-              {project.blurb}
-            </p>
-          </a>
-          <div className="flex gap-2" role="tablist" aria-label="Projects">
-            {PROJECTS.map((p, i) => (
-              <button
-                key={p.id}
-                type="button"
-                role="tab"
-                aria-selected={i === index}
-                aria-label={p.title}
-                onClick={() => goTo(i, i > index ? 1 : -1)}
-                className={`h-1.5 rounded-full transition-all ${
-                  i === index ? "w-5 bg-foreground" : "w-1.5 bg-border hover:bg-muted-foreground"
-                }`}
-              />
-            ))}
-          </div>
-        </div>
-      </main>
+        <Home onOpen={openProject} />
       )}
     </div>
   )

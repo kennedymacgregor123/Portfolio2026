@@ -250,6 +250,11 @@ function SectionDial({ sections, active }: { sections: Section[]; active: string
   // Rendered on the page body: the page fades in with a transform, and a
   // fixed element inside a transformed one is fixed to it, not the screen.
   return createPortal(
+    <>
+    {/* The page's foot, mirroring the header: solid page colour from the
+        dial's top edge to the bottom of the screen, so content scrolling
+        down is cut off there just as it is at the header bar. */}
+    <div className="dial-shelf lg:hidden" aria-hidden />
     <nav aria-label="Sections" className="section-dial case-legend lg:hidden">
       <ol
         ref={track}
@@ -284,7 +289,8 @@ function SectionDial({ sections, active }: { sections: Section[]; active: string
           )
         })}
       </ol>
-    </nav>,
+    </nav>
+    </>,
     document.body,
   )
 }

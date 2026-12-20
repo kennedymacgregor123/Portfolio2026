@@ -104,11 +104,12 @@ body {
   animation: blur-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(80ms + var(--i) * 3ms);
 }
-/* Behind the floating bar, the page colour fades out downward, so content
-   scrolling up passes under the bar cleanly instead of showing above it. */
-/* It stops above the bar, so the page shows through the glass. */
+/* The shelf behind the floating bar is solid page colour down to the
+   bar's bottom edge (the shelf's 12px bottom padding stays clear), so
+   content scrolling up is cut off at that line across the whole width and
+   never shows above or behind the bar. */
 .header-shelf {
-  background: linear-gradient(to bottom, var(--page) 6px, transparent 18px);
+  background: linear-gradient(to bottom, var(--page) calc(100% - 12px), transparent calc(100% - 12px));
 }
 
 /* The header bar: frosted glass. The page behind is blurred and brightened
@@ -211,6 +212,18 @@ body {
   box-shadow:
     0 1px 2px rgba(15, 15, 15, 0.04),
     0 10px 28px -10px rgba(15, 15, 15, 0.22);
+}
+/* Behind the dial: solid page colour from its top edge (47px tall, sitting
+   max(14px, safe area) above the bottom) to the foot of the screen, so the
+   page is cut off at the dial as it is at the header bar. */
+.dial-shelf {
+  position: fixed;
+  inset-inline: 0;
+  bottom: 0;
+  z-index: 29;
+  height: calc(47px + max(14px, env(safe-area-inset-bottom)));
+  background: var(--page);
+  pointer-events: none;
 }
 .section-dial-track {
   /* Half the dial's width either side, so the first and last sections can
@@ -1506,4 +1519,375 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
 }
 @media (prefers-reduced-motion: reduce) {
   .cool-ui .text-shimmer { color: #80868D; }
+}
+
+/* ───────────────────────── Home page ───────────────────────── */
+
+/* One frame holds the work, on the header bar's surface. As a carousel it
+   fills the screen below the header; grid and list let it grow. */
+.home-fit .stage-panel {
+  height: max(34rem, calc(100svh - var(--header-h, 88px) - 20px));
+}
+/* The step buttons sit on glass now, so their hover is a soft white. */
+.stage-step:hover {
+  background: rgb(255 255 255 / 0.85);
+}
+@media (max-width: 639px) {
+  .home-fit .stage-panel {
+    height: auto;
+  }
+}
+
+/* Row numbers and dates in the list: the figure captions' monospace. */
+.home-meta {
+  font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 12px;
+  letter-spacing: 0.02em;
+  color: #898889;
+}
+
+/* The right edge's fixed controls: in the carousel the view switch ends
+   just above the middle of the window and up and down start just below
+   it; elsewhere the switch is centred. */
+.side-dock {
+  position: fixed;
+  z-index: 30;
+  top: calc(50% - 6px);
+  right: 20px;
+  translate: 0 -100%;
+  transition:
+    top 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    translate 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+/* With no up and down below it (grid and list), it sits dead centre. */
+.side-dock.is-centered {
+  top: 50%;
+  translate: 0 -50%;
+}
+.side-steps {
+  position: fixed;
+  z-index: 30;
+  top: calc(50% + 6px);
+  right: 20px;
+}
+/* On phones: across, at the foot of the screen. */
+.mode-dock {
+  position: fixed;
+  z-index: 30;
+  bottom: max(20px, env(safe-area-inset-bottom));
+  left: 50%;
+  translate: -50% 0;
+}
+
+/* The switch's options: round buttons like up and down, the current one
+   on the header switch's grey. */
+.mode-option {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #62625f;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.mode-option:hover {
+  color: #0f0f0f;
+}
+.mode-option.is-active {
+  background: #e6e6e3;
+  color: #0f0f0f;
+}
+.mode-option:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: 1px;
+}
+
+/* The controls around the work float on the page in the header bar's
+   frosted glass: the view switch, the rail, and up and down. */
+.float-glass {
+  background: color-mix(in oklab, var(--bar) 50%, transparent);
+  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
+  backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
+  border: 1px solid #fff;
+  box-shadow:
+    0 1px 2px rgba(15, 15, 15, 0.04),
+    0 8px 24px -8px rgba(15, 15, 15, 0.1);
+}
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  .float-glass {
+    background: var(--bar);
+  }
+}
+@media (prefers-reduced-transparency: reduce) {
+  .float-glass {
+    background: var(--bar);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+/* The rail: small live miniatures of each hero. The current one is full
+   strength with a dark edge and a marker beside it; the rest are quiet. */
+.stage-rail {
+  --thumb: 46px;
+  border-radius: 18px;
+  padding: 9px;
+}
+.stage-thumb {
+  position: relative;
+  display: block;
+  border-radius: 10px;
+  transition: translate 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stage-thumb-frame {
+  position: relative;
+  display: block;
+  width: var(--thumb);
+  height: var(--thumb);
+  overflow: hidden;
+  border-radius: 10px;
+  border: 1px solid #fff;
+  background: var(--page);
+  box-shadow: 0 1px 2px rgba(15, 15, 15, 0.06);
+  opacity: 0.55;
+  filter: saturate(0.6);
+  transition:
+    opacity 250ms ease,
+    filter 250ms ease,
+    box-shadow 250ms ease,
+    scale 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stage-thumb-inner {
+  position: absolute;
+  left: 0;
+  top: 0;
+  transform-origin: 0 0;
+  pointer-events: none;
+}
+.stage-thumb:hover .stage-thumb-frame {
+  opacity: 0.9;
+  filter: none;
+}
+.stage-thumb.is-active .stage-thumb-frame {
+  opacity: 1;
+  filter: none;
+  scale: 1.06;
+  box-shadow:
+    0 0 0 1.5px #1d1d1b,
+    0 6px 14px -6px rgba(15, 15, 15, 0.3);
+}
+/* The marker: a small dark triangle pointing at the current project. */
+.stage-thumb::before {
+  content: "";
+  position: absolute;
+  left: -16px;
+  top: 50%;
+  margin-top: -4px;
+  border-block: 4px solid transparent;
+  border-left: 5px solid #1d1d1b;
+  opacity: 0;
+  translate: -3px 0;
+  transition:
+    opacity 200ms ease,
+    translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stage-thumb.is-active::before {
+  opacity: 1;
+  translate: 0 0;
+}
+.stage-thumb.is-horizontal::before {
+  left: 50%;
+  top: auto;
+  bottom: -15px;
+  margin: 0 0 0 -4px;
+  border-inline: 4px solid transparent;
+  border-block: 0;
+  border-bottom: 5px solid #1d1d1b;
+  translate: 0 3px;
+}
+.stage-thumb.is-horizontal.is-active::before {
+  translate: 0 0;
+}
+.stage-thumb-hit {
+  position: absolute;
+  inset: 0;
+  border-radius: 10px;
+  cursor: pointer;
+}
+.stage-thumb-hit:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: 3px;
+}
+
+/* Up and down: two round buttons sharing one pill. */
+.stage-steps {
+  border-radius: 999px;
+  padding: 4px;
+  gap: 2px;
+}
+.stage-step {
+  display: flex;
+  width: 30px;
+  height: 30px;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  color: #62625f;
+  transition:
+    background-color 200ms ease,
+    color 200ms ease;
+}
+.stage-step:hover {
+  background: #fff;
+  color: #0f0f0f;
+}
+.stage-step:focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: 1px;
+}
+
+/* Moving between projects: the new hero rises in from below (or drops in
+   from above going back) as the old one leaves the other way. */
+:root {
+  --stage-ms: 550ms;
+  --stage-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@keyframes stage-in-up {
+  from { opacity: 0; translate: 0 56px; scale: 0.97; }
+}
+@keyframes stage-in-down {
+  from { opacity: 0; translate: 0 -56px; scale: 0.97; }
+}
+@keyframes stage-out-up {
+  to { opacity: 0; translate: 0 -56px; scale: 0.97; }
+}
+@keyframes stage-out-down {
+  to { opacity: 0; translate: 0 56px; scale: 0.97; }
+}
+.stage-in-up { animation: stage-in-up var(--stage-ms) var(--stage-ease) both; }
+.stage-in-down { animation: stage-in-down var(--stage-ms) var(--stage-ease) both; }
+.stage-out-up { animation: stage-out-up var(--stage-ms) var(--stage-ease) both; }
+.stage-out-down { animation: stage-out-down var(--stage-ms) var(--stage-ease) both; }
+.stage-hero {
+  overflow: clip;
+  overflow-clip-margin: 24px;
+}
+
+/* On wide screens the bento nearly fills the window below the header,
+   centred with a little air above and below; with more projects than fit,
+   it grows and the page scrolls. */
+@media (min-width: 1024px) {
+  .grid-fit {
+    min-height: max(28rem, calc(100svh - var(--header-h, 88px) - 28px - 4rem));
+  }
+}
+
+/* Grid cards: each rises in turn and lifts on hover, its caption pane
+   brightening and its arrow nudging out. */
+.project-card {
+  animation: view-in 450ms cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms) both;
+  transition:
+    translate 400ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 400ms ease;
+}
+.project-card:hover {
+  translate: 0 -4px;
+  box-shadow:
+    0 1px 2px rgba(15, 15, 15, 0.04),
+    0 18px 36px -14px rgba(15, 15, 15, 0.2);
+}
+.project-card:hover .hero-slide .card-lift {
+  --lift-x: 4px;
+  --lift-y: -8px;
+}
+.grid-caption {
+  transition: background-color 300ms ease;
+}
+.project-card:hover .grid-caption {
+  background: color-mix(in oklab, #fff 75%, transparent);
+}
+.grid-arrow {
+  transition:
+    translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1),
+    color 200ms ease;
+}
+.project-card:hover .grid-arrow {
+  translate: 2px -2px;
+  color: #0f0f0f;
+}
+
+/* The list: hairlines between rows; hovering one dims the others and
+   nudges its arrow along. */
+.project-list {
+  border-top: 1px solid #e2e2df;
+}
+.project-list li {
+  border-bottom: 1px solid #e2e2df;
+  animation: view-in 400ms cubic-bezier(0.4, 0, 0.2, 1) both;
+}
+.project-list li:nth-child(2) { animation-delay: 60ms; }
+.project-list li:nth-child(3) { animation-delay: 120ms; }
+.project-list li:nth-child(4) { animation-delay: 180ms; }
+.project-row {
+  transition: opacity 250ms ease, padding 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (hover: hover) {
+  .project-list:hover .project-row:not(:hover) {
+    opacity: 0.4;
+  }
+  .project-row:hover {
+    padding-left: 6px;
+  }
+}
+.row-arrow {
+  transition: translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms ease;
+}
+.project-row:hover .row-arrow {
+  translate: 4px 0;
+  color: #0f0f0f;
+}
+
+/* The preview that follows the cursor over the list, positioned by
+   `translate` from home.tsx. */
+.list-preview {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 40;
+  width: 360px;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  pointer-events: none;
+  opacity: 0;
+  scale: 0.85;
+  transition:
+    opacity 220ms ease,
+    scale 300ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.list-preview.is-on {
+  opacity: 1;
+  scale: 1;
+}
+.list-preview-slide {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  transition: opacity 250ms ease;
+}
+.list-preview-slide.is-active {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .project-card,
+  .project-list li {
+    animation: none;
+  }
+  .list-preview {
+    transition: opacity 150ms ease;
+    scale: 1;
+  }
 }

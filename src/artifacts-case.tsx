@@ -1249,9 +1249,11 @@ function PromptToReport() {
           </p>
           <div className="mt-2 flex items-center justify-end">
             <span
-              className="flex size-8 items-center justify-center rounded-full text-white transition-[scale,background-color] duration-150"
+              className="flex size-8 items-center justify-center rounded-full transition-[scale,background-color,color] duration-150"
               style={{
-                background: typed.length === PROMPT.length ? "#1d1d1b" : "#c9c9c6",
+                // Dark-theme colours are set in landing.css (--send-*).
+                background: typed.length === PROMPT.length ? "var(--send-on, #1d1d1b)" : "var(--send-off, #c9c9c6)",
+                color: typed.length === PROMPT.length ? "var(--send-on-ink, #fff)" : "var(--send-off-ink, #fff)",
                 scale: pressed ? "0.86" : "1",
               }}
               aria-hidden

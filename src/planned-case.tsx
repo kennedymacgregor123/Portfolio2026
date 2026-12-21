@@ -216,8 +216,9 @@ export function PlannedHero() {
         setFit({ scale, left: w / 2 - 580 * scale, top: (h - tall * scale) / 2 - crop * scale })
         return
       }
-      // Capped, so in the big carousel frame the badge doesn't loom.
-      const scale = Math.min(w / 760, h / (HERO_H - crop - 40), 1) * 0.95
+      // Capped by width, so in the big carousel frame the badge doesn't
+      // loom, while still growing with the frame on larger screens.
+      const scale = Math.min((w / 760) * 0.96, (h / (HERO_H - crop - 40)) * 0.96, w / 1010)
       // Any height left over once capped is split above and below.
       const spare = Math.max(0, h - (HERO_H - crop - 40) * scale)
       setFit({ scale, left: w / 2 - (HERO_W / 2) * scale, top: -crop * scale + spare / 2 })

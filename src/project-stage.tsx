@@ -166,7 +166,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
 
         <div
           ref={heroRef}
-          className={`stage-hero relative aspect-[4/3] min-w-0 flex-1 sm:mx-auto sm:aspect-auto sm:max-w-[60rem] ${prev !== null ? "is-moving" : ""}`}
+          className={`stage-hero relative aspect-[4/3] min-w-0 flex-1 sm:mx-auto sm:aspect-auto sm:max-w-[60rem] xl:max-w-[70rem] 2xl:max-w-[82rem] ${prev !== null ? "is-moving" : ""}`}
           style={{ touchAction: "pan-y" }}
           onTouchStart={onTouchStart}
           onTouchEnd={onTouchEnd}
@@ -181,7 +181,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
                 key={p.id}
                 aria-hidden={leaving || undefined}
                 inert={leaving || undefined}
-                className={`absolute inset-0 ${motion}`}
+                className={`absolute inset-0 xl:inset-[3%] ${motion}`}
                 onAnimationEnd={(e) => {
                   if (leaving && e.target === e.currentTarget) setSlides((s) => (s.prev === i ? { ...s, prev: null } : s))
                 }}

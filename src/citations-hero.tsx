@@ -125,7 +125,7 @@ export function CitationsHero({
       const scale = compact
         ? Math.min(0.62, (f.width * 0.5) / card.offsetWidth, (f.height * 0.82) / card.offsetHeight)
         : f.width >= 600
-          ? Math.min(0.8, Math.max(0.75, f.width / 1000))
+          ? Math.min(0.8, Math.max(0.75, f.width / 1000)) * Math.max(1, f.width / 960)
           : Math.min(0.62, (f.width * 0.62) / card.offsetWidth, (f.height * 0.62) / card.offsetHeight)
       const width = card.offsetWidth * scale
       const height = card.offsetHeight * scale
@@ -178,7 +178,8 @@ export function CitationsHero({
     }
   }, [])
 
-  const prose = "text-[9.5px] leading-[1.75] sm:text-[11px]"
+  // Past a 960px frame the writing grows with it (.citations-prose), as the card does.
+  const prose = "citations-prose text-[9.5px] leading-[1.75] sm:text-[11px]"
 
   // The writing order runs straight down the report, the figure included.
   const next = counter()
@@ -194,7 +195,7 @@ export function CitationsHero({
   const cardAt = markAt
 
   return (
-    <div ref={frameRef} className="relative h-full w-full">
+    <div ref={frameRef} className="relative h-full w-full [container-type:inline-size]">
       {/* The text overruns the frame on every side, so the fade cuts into it
           rather than ending in empty space. */}
       <div className="fade-edges absolute inset-0 flex items-center justify-center overflow-hidden">

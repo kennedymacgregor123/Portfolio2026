@@ -1552,6 +1552,14 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
   }
 }
 
+/* The Citations hero's writing grows with a carousel frame wider than
+   960px, so on big screens the scene scales up rather than just widening. */
+@media (min-width: 640px) {
+  .citations-prose {
+    font-size: max(11px, 1.1458cqw);
+  }
+}
+
 /* Row numbers and dates in the list: the figure captions' monospace. */
 .home-meta {
   font-family: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, monospace;
@@ -2413,6 +2421,14 @@ html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-til
 }
 html[data-theme="dark"] .case-fig-panel {
   background: #141414;
+}
+/* The prompt's send button: light on dark once there's something to send,
+   a quiet raised grey before. */
+html[data-theme="dark"] .case-fig-panel {
+  --send-on: #ececea;
+  --send-on-ink: #161616;
+  --send-off: #333332;
+  --send-off-ink: #6f6f6c;
 }
 @layer utilities {
   html[data-theme="dark"] .case-fig-panel :is(.bg-white, .bg-white\/90):not(.light-island, .light-island *) { background-color: var(--fig-card); }

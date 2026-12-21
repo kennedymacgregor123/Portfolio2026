@@ -2289,23 +2289,30 @@ html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-til
   --rh-up: #6ee7a0;
   --rh-down-bg: rgb(248 113 113 / 0.12);
   --rh-down: #fb8a8a;
-  /* Citations: the citation card. */
-  --ct-card: #252524;
-  --ct-ink: #ececea;
+  /* Citations: the citation card. A raised surface a step above the
+     page, its edge drawn in light (a bright rim along the top, a faint
+     ring round the rest) and a deep shadow lifting it off the writing.
+     Inside, rules and outlines are thin white washes rather than greys,
+     so they sit back. */
+  --ct-card: #2a2a29;
+  --ct-ink: #f0f0ee;
   --ct-ink-hover: #d6d6d3;
   --ct-on-ink: #1a1a19;
-  --ct-muted: #a3a8b1;
-  --ct-subtle: #767b85;
-  --ct-glyph: rgb(236 236 234 / 0.72);
-  --ct-faint: rgb(236 236 234 / 0.5);
-  --ct-hairline: #333331;
-  --ct-border: #3d3d3b;
-  --ct-edge: rgb(255 255 255 / 0.08);
-  --ct-highlight: #2f3033;
-  --ct-hover: #2f2f2e;
+  --ct-muted: #a9adb4;
+  --ct-subtle: #7a7e86;
+  --ct-glyph: rgb(240 240 238 / 0.7);
+  --ct-faint: rgb(240 240 238 / 0.5);
+  --ct-hairline: rgb(255 255 255 / 0.07);
+  --ct-border: rgb(255 255 255 / 0.1);
+  --ct-edge: rgb(255 255 255 / 0.1);
+  --ct-highlight: rgb(255 255 255 / 0.05);
+  --ct-hover: rgb(255 255 255 / 0.06);
   --ct-dash: rgb(255 255 255 / 0.2);
   --ct-empty: rgb(255 255 255 / 0.03);
-  --ct-shadow: 0 0 0 1px rgb(255 255 255 / 0.04), 0 10px 30px -10px rgb(0 0 0 / 0.6);
+  --ct-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.07),
+    0 1px 2px rgb(0 0 0 / 0.4),
+    0 24px 48px -16px rgb(0 0 0 / 0.75);
   /* Planned Badges: the badge is a printed object and keeps its own
      colours; the chip beside it turns dark. */
   --pb-chip: #252524;

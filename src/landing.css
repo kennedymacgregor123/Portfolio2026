@@ -2643,3 +2643,16 @@ html[data-theme="dark"] .rk-callout--neutral:not(.light-island *) {
   --co-ink: #ececea;
   --co-body: #c4c4c0;
 }
+
+/* ---------- Montréal's weather, over the whole window ----------
+   Drawn by src/weather-sky.tsx while the clock is hovered. Above the page
+   and header, below the corner controls. */
+.weather-sky {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  z-index: 25;
+  pointer-events: none;
+  transition: opacity 700ms ease;
+}

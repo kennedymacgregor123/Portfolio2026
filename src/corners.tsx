@@ -3,6 +3,8 @@ import { createPortal } from "react-dom"
 import { ArrowUpRight, Moon, Sun } from "lucide-react"
 
 import { EMAIL } from "./about"
+import { formatTemp, useWeather, type Weather } from "./weather"
+import { WeatherSky } from "./weather-sky"
 
 type Theme = "light" | "dark"
 
@@ -107,17 +109,29 @@ function ClockFace({ seconds }: { seconds: number }) {
   )
 }
 
-/** The time, and on hover the pill opens to say where. */
-function Clock() {
+/** The time, and on hover the pill opens to say where, and the weather there. */
+function Clock({ weather, onHover }: { weather: Weather | null; onHover: (on: boolean) => void }) {
   const { seconds, hm, iso } = useMontreal()
   return (
-    <span className="corner-pill corner-clock float-glass">
+    <span
+      className="corner-pill corner-clock float-glass"
+      onPointerEnter={() => onHover(true)}
+      onPointerLeave={() => onHover(false)}
+    >
       <ClockFace seconds={seconds} />
       <time dateTime={iso} className="corner-time" aria-label={`${hm} in Montréal`}>
         {hm}
       </time>
       <span className="corner-city" aria-hidden>
-        <span>Montréal</span>
+        <span>
+          Montréal
+          {weather && (
+            <span className="corner-weather">
+              {" "}
+              {formatTemp(weather.tempC)} {weather.label.toLowerCase()}
+            </span>
+          )}
+        </span>
       </span>
     </span>
   )
@@ -193,17 +207,20 @@ function SayHello() {
  */
 export function Corners() {
   const [theme, choose] = useTheme()
+  const weather = useWeather()
+  const [sky, setSky] = useState(false)
   return createPortal(
     <div className="corners">
+      <WeatherSky weather={weather} on={sky} theme={theme} />
       <div className="corner corner-tl">
-        <Clock />
+        <Clock weather={weather} onHover={setSky} />
       </div>
       <div className="corner corner-tr">
         <ThemeToggle theme={theme} onChange={choose} />
       </div>
       <div className="corner corner-bl">
         <span className="corner-moved">
-          <Clock />
+          <Clock weather={weather} onHover={setSky} />
         </span>
         <span className="corner-extra">
           <Copyright />

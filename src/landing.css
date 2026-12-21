@@ -2270,9 +2270,9 @@ html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-til
   --rh-window: #1a1a1a;
   --rh-panel: #1f1f1f;
   --rh-bar: #242424;
-  --rh-canvas: #161616;
-  --rh-sheet: #1f1f1f;
-  --rh-card: #272727;
+  --rh-canvas: #1a1a1a;
+  --rh-sheet: #222222;
+  --rh-card: #292929;
   --rh-bubble: #2e2e2e;
   --rh-soft: #252525;
   --rh-line: rgb(255 255 255 / 0.07);

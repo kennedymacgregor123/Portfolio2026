@@ -159,7 +159,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
 
       <div className="flex min-h-0 flex-1 items-stretch gap-3 pt-2 pb-4 sm:gap-8 sm:pt-5 sm:pb-1">
         {wide && (
-          <div className="flex flex-col justify-center">
+          <div className="flex w-[4.25rem] shrink-0 flex-col justify-center">
             <Rail index={index} onPick={pick} />
           </div>
         )}
@@ -204,7 +204,9 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
         {/* Room for the controls fixed on the right edge: the view switch
             (from the home page) and, just below it, up and down. Those are
             portalled to the body so they hold the same spot in every view. */}
-        <div className="hidden w-10 shrink-0 sm:block" aria-hidden />
+        {/* As wide as the rail's column, so the hero sits on the window's
+            centre line, under the header. */}
+        <div className="hidden w-[4.25rem] shrink-0 sm:block" aria-hidden />
         {createPortal(
           <div className="side-steps stage-steps float-glass hidden flex-col sm:flex">
             <StepButton dir="up" onClick={() => step(-1)} />

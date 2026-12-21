@@ -476,6 +476,17 @@ body {
 .signature {
   mix-blend-mode: multiply;
 }
+/* In dark mode the ink turns light: inverted, the white ground goes black
+   and screen drops it into the page, leaving soft off-white ink. */
+html[data-theme="dark"] .signature {
+  filter: invert(1);
+  mix-blend-mode: screen;
+  opacity: 0.82;
+}
+/* The hairline above it, quiet against the dark page. */
+html[data-theme="dark"] {
+  --about-rule: #343432;
+}
 .about-foot {
   background: var(--page);
 }

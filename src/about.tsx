@@ -159,7 +159,7 @@ export function About() {
         <BlurInText runs={BIO} start={length(HEADLINE)} className="about-text mt-3" />
 
         <svg className="about-rule mt-8 h-px w-full" preserveAspectRatio="none" viewBox="0 0 100 1" aria-hidden>
-          <line x1="0" y1="0.5" x2="100" y2="0.5" stroke="#d9d9d6" strokeWidth="1" vectorEffect="non-scaling-stroke" />
+          <line x1="0" y1="0.5" x2="100" y2="0.5" stroke="var(--about-rule, #d9d9d6)" strokeWidth="1" vectorEffect="non-scaling-stroke" />
         </svg>
 
         <div className="about-foot mt-8 flex items-center justify-between">

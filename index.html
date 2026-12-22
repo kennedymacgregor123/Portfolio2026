@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Kennedy MacGregor — Design</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <meta name="theme-color" content="#f1f1ef" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#131313" media="(prefers-color-scheme: dark)" />
+    <!-- Caveat, for the handwritten note on the case study's "before" image. -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;600&family=Geist:wght@400;500;600;700&display=swap"
+    />
+    <!-- The loader: drawn here, before any script or stylesheet, so it shows
+         the moment the page opens. Three grey dots ride a tilted ring, as if
+         seen from slightly above: each grows and darkens as it swings round
+         the front, and shrinks and fades as it passes behind. Below, the word
+         Loading, its three trailing dots fading in turn. -->
+    <style>
+      html, body { margin: 0; background: #f1f1ef; }
+      #loader {
+        position: fixed; inset: 0; z-index: 100;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+        background: #f1f1ef;
+        transition: opacity 450ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s linear 450ms;
+      }
+      #loader.done { opacity: 0; visibility: hidden; }
+      #loader .loader-ring { position: relative; width: 48px; height: 28px; }
+      #loader .dot {
+        position: absolute; left: 50%; top: 50%;
+        width: 9px; height: 9px; margin: -4.5px 0 0 -4.5px;
+        border-radius: 50%; background: #2a2a28;
+        animation: ring 1.8s linear infinite;
+      }
+      #loader .dot:nth-child(2) { animation-delay: -0.6s; }
+      #loader .dot:nth-child(3) { animation-delay: -1.2s; }
+      @keyframes ring {
+        0.00% { translate: 18.00px 0.00px; scale: 1.000; opacity: 0.725; z-index: 1; }
+        8.33% { translate: 15.59px 3.50px; scale: 1.160; opacity: 0.863; z-index: 3; }
+        16.67% { translate: 9.00px 6.06px; scale: 1.277; opacity: 0.963; z-index: 3; }
+        25.00% { translate: 0.00px 7.00px; scale: 1.320; opacity: 1.000; z-index: 3; }
+        33.33% { translate: -9.00px 6.06px; scale: 1.277; opacity: 0.963; z-index: 3; }
+        41.67% { translate: -15.59px 3.50px; scale: 1.160; opacity: 0.863; z-index: 3; }
+        50.00% { translate: -18.00px 0.00px; scale: 1.000; opacity: 0.725; z-index: 1; }
+        58.33% { translate: -15.59px -3.50px; scale: 0.840; opacity: 0.588; z-index: 1; }
+        66.67% { translate: -9.00px -6.06px; scale: 0.723; opacity: 0.487; z-index: 1; }
+        75.00% { translate: -0.00px -7.00px; scale: 0.680; opacity: 0.450; z-index: 1; }
+        83.33% { translate: 9.00px -6.06px; scale: 0.723; opacity: 0.487; z-index: 1; }
+        91.67% { translate: 15.59px -3.50px; scale: 0.840; opacity: 0.587; z-index: 1; }
+        100.00% { translate: 18.00px -0.00px; scale: 1.000; opacity: 0.725; z-index: 1; }
+      }
+      #loader .label {
+        font: 500 12.5px/1 "Inter Variable", Inter, system-ui, -apple-system, sans-serif;
+        letter-spacing: 0.3px; color: #8a8a87;
+      }
+      #loader .label i {
+        font-style: normal; opacity: 0;
+        animation: ellipsis 1.4s infinite;
+      }
+      #loader .label i:nth-child(2) { animation-delay: 0.2s; }
+      #loader .label i:nth-child(3) { animation-delay: 0.4s; }
+      @keyframes ellipsis {
+        0%, 15% { opacity: 0; }
+        35%, 70% { opacity: 1; }
+        90%, 100% { opacity: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #loader .dot, #loader .label i { animation: none; }
+        #loader .label i { opacity: 1; }
+        #loader .dot:nth-child(1) { translate: -14px 0; }
+        #loader .dot:nth-child(3) { translate: 14px 0; }
+      }
+    </style>
+    <!-- Dark or light before anything paints: the saved choice, else the system's. -->
+    <script>
+      try {
+        var t = localStorage.getItem("theme")
+        if (t !== "light" && t !== "dark") t = matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+        document.documentElement.dataset.theme = t
+      } catch (e) {}
+    </script>
+    <style>
+      html[data-theme="dark"], html[data-theme="dark"] body, html[data-theme="dark"] #loader { background: #131313; }
+      html[data-theme="dark"] #loader .dot { background: #d8d8d5; }
+    </style>
+    <script type="module" crossorigin src="/assets/index-BHTeqFcO.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CMICPkw4.css">
+  </head>
+  <body>
+    <div id="loader" role="status" aria-label="Loading">
+      <div class="loader-ring">
+        <span class="dot"></span>
+        <span class="dot"></span>
+        <span class="dot"></span>
+      </div>
+      <span class="label" aria-hidden="true">Loading<i>.</i><i>.</i><i>.</i></span>
+    </div>
+    <div id="root"></div>
+  </body>
+</html>

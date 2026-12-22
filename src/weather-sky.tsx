@@ -7,7 +7,7 @@ import type { Weather } from "./weather"
  * Montréal's weather, drawn over the whole window while the clock is hovered:
  * snow drifting down in depth, rain streaking at the wind's angle and
  * splashing at the foot, lightning in a storm, fog rolling across, cloud
- * shadows passing, sun and dust motes on a clear day, stars on a clear night.
+ * shadows passing, sun on a clear day, stars on a clear night.
  * The window takes the sky's light too, a cool tint under rain and snow.
  *
  * One canvas, pointer-events none, fading in and out. It only draws while
@@ -38,7 +38,6 @@ type Drop = { x: number; y: number; len: number; z: number; v: number }
 type Bit = { x: number; y: number; vx: number; vy: number; life: number }
 type Blob = { x: number; y: number; r: number; v: number; a: number }
 type Star = { x: number; y: number; r: number; tw: number; ph: number }
-type Mote = { x: number; y: number; r: number; vx: number; vy: number; ph: number }
 
 const FADE_MS = 700
 
@@ -202,10 +201,9 @@ export function WeatherSky({ weather, on, theme }: { weather: Weather | null; on
     const fog: Blob[] = []
     const clouds: Blob[] = []
     const stars: Star[] = []
-    const motes: Mote[] = []
 
     const populate = () => {
-      flakes.length = drops.length = fog.length = clouds.length = stars.length = motes.length = 0
+      flakes.length = drops.length = fog.length = clouds.length = stars.length = 0
       if (sky === "snow") for (let i = 0; i < 260 * amount * area(); i++) flakes.push(newFlake(false))
       if (sky === "rain" || sky === "storm" || sky === "drizzle") {
         const n = (sky === "drizzle" ? 180 : sky === "storm" ? 520 : 340) * amount * area()
@@ -216,8 +214,6 @@ export function WeatherSky({ weather, on, theme }: { weather: Weather | null; on
         for (let i = 0; i < (sky === "partly" ? 3 : 6); i++) clouds.push({ x: rnd(-0.3, 1.3) * w, y: rnd(-0.1, 1.1) * h, r: rnd(0.3, 0.55) * Math.max(w, h), v: 10 + Math.abs(windPx) * 0.15, a: rnd(0.6, 1) })
       if ((sky === "clear" || sky === "partly") && !isDay)
         for (let i = 0; i < 200 * area(); i++) stars.push({ x: rnd(0, w), y: h * 0.8 * Math.random() ** 1.6, r: rnd(0.4, 1.3), tw: rnd(0.6, 2.2), ph: rnd(0, 6.3) })
-      if ((sky === "clear" || sky === "partly") && isDay)
-        for (let i = 0; i < 46 * area(); i++) motes.push({ x: rnd(0.35, 1) * w, y: rnd(0, 0.75) * h, r: rnd(0.6, 1.8), vx: rnd(-6, 6), vy: rnd(-4, 5), ph: rnd(0, 6.3) })
     }
 
     // ---- Rain on the glass. The window is a pane between you and the rain:
@@ -518,24 +514,6 @@ export function WeatherSky({ weather, on, theme }: { weather: Weather | null; on
         g.addColorStop(1, "rgba(255,200,130,0)")
         ctx.fillStyle = g
         ctx.fillRect(0, 0, w, h)
-        // Dust motes caught in the light, glinting as they turn.
-        for (const m of motes) {
-          if (!reduced) {
-            m.x += (m.vx + Math.sin(t * 0.3 + m.ph) * 4) * dt
-            m.y += (m.vy + Math.cos(t * 0.25 + m.ph) * 3) * dt
-            if (m.x < w * 0.25) m.x = w
-            if (m.x > w + 10) m.x = w * 0.3
-            if (m.y < -10) m.y = h * 0.75
-            if (m.y > h * 0.8) m.y = 0
-          }
-          const near = Math.hypot(m.x - w * 0.88, m.y + h * 0.12) / R
-          const glint = 0.5 + 0.5 * Math.sin(t * 1.7 + m.ph * 3)
-          const a2 = Math.max(0, 1 - near) * (0.25 + 0.55 * glint) * (dark ? 0.8 : 1)
-          ctx.fillStyle = dark ? `rgba(255,236,200,${a2})` : `rgba(255,250,235,${a2})`
-          ctx.beginPath()
-          ctx.arc(m.x, m.y, m.r, 0, Math.PI * 2)
-          ctx.fill()
-        }
       }
 
       // ---- Stars, twinkling.

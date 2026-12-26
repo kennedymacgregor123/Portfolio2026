@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import { ArrowRight, ArrowUpRight, GalleryHorizontalEnd, LayoutGrid, List } from "lucide-react"
 
@@ -8,10 +8,10 @@ import { fact, PROJECTS, type OpenProject, type Project } from "./projects"
 /*
  * The home page: one frame holding the work. As a carousel it fits the
  * screen, one project at a time; as a grid or a list it grows to hold them
- * all. The switch on the right edge picks, and is remembered.
+ * all. The switch in the top row picks, and is remembered.
  */
 
-type Mode = "carousel" | "grid" | "list"
+export type Mode = "carousel" | "grid" | "list"
 const MODES: { value: Mode; label: string; icon: typeof List }[] = [
   { value: "carousel", label: "Carousel", icon: GalleryHorizontalEnd },
   { value: "grid", label: "Grid", icon: LayoutGrid },
@@ -28,18 +28,37 @@ function savedMode(): Mode {
   }
 }
 
+/* The chosen view is a small shared store, so the top row can hold the switch. */
+let current: Mode = savedMode()
+const listeners = new Set<() => void>()
+function subscribe(fn: () => void) {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+function changeMode(m: Mode) {
+  current = m
+  try {
+    localStorage.setItem(MODE_KEY, m)
+  } catch {
+    /* Private mode: the choice just won't be remembered. */
+  }
+  listeners.forEach((fn) => fn())
+}
+export function useMode() {
+  return [useSyncExternalStore(subscribe, () => current), changeMode] as const
+}
+
 /**
- * Carousel, Grid or List. Upright and icon-only on the right edge, in the
- * same round pill as the up and down buttons; across, at the foot of the
- * screen, on phones. Arrow keys move between the options.
+ * Carousel, Grid or List, icon-only, in the top row. Arrow keys move
+ * between the options.
  */
-function ModeSwitch({ mode, onChange, vertical = false }: { mode: Mode; onChange: (m: Mode) => void; vertical?: boolean }) {
+export function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode) => void }) {
   return (
     <div
       role="radiogroup"
       aria-label="Show projects as"
-      aria-orientation={vertical ? "vertical" : "horizontal"}
-      className={`mode-switch float-glass flex gap-0.5 rounded-full p-1 ${vertical ? "flex-col" : ""}`}
+      aria-orientation="horizontal"
+      className="mode-switch float-glass flex gap-0.5 rounded-full p-1"
     >
       {MODES.map((m, i) => {
         const active = m.value === mode
@@ -201,15 +220,7 @@ function ProjectList({ onOpen }: { onOpen: OpenProject }) {
 }
 
 export function Home({ onOpen }: { onOpen: OpenProject }) {
-  const [mode, setMode] = useState<Mode>(savedMode)
-  const changeMode = (m: Mode) => {
-    setMode(m)
-    try {
-      localStorage.setItem(MODE_KEY, m)
-    } catch {
-      /* Private mode: the choice just won't be remembered. */
-    }
-  }
+  const [mode] = useMode()
 
   return (
     <main
@@ -229,23 +240,6 @@ export function Home({ onOpen }: { onOpen: OpenProject }) {
           </div>
         )}
       </div>
-      {/* The switch stays put on the right edge however far the page
-          scrolls: centred in grid and list, and just above the middle in the
-          carousel, where up and down sit below it; on phones it floats
-          at the foot of the screen. Portalled to the body and outside the
-          keyed view, so it never moves or replays its entrance when the
-          view changes. */}
-      {createPortal(
-        <>
-          <div className={`side-dock hidden sm:flex ${mode === "carousel" ? "" : "is-centered"}`}>
-            <ModeSwitch mode={mode} onChange={changeMode} vertical />
-          </div>
-          <div className="mode-dock sm:hidden">
-            <ModeSwitch mode={mode} onChange={changeMode} />
-          </div>
-        </>,
-        document.body,
-      )}
     </main>
   )
 }

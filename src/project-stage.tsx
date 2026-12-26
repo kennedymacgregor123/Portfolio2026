@@ -1,5 +1,4 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { createPortal } from "react-dom"
 import { ChevronDown, ChevronUp } from "lucide-react"
 
 import { PROJECTS, type OpenProject, type Project } from "./projects"
@@ -47,19 +46,10 @@ function Rail({ index, onPick, horizontal = false }: { index: number; onPick: (i
   )
 }
 
-function StepButton({ dir, onClick }: { dir: "up" | "down"; onClick: () => void }) {
-  const Icon = dir === "up" ? ChevronUp : ChevronDown
-  return (
-    <button type="button" onClick={onClick} aria-label={dir === "up" ? "Previous project" : "Next project"} className="stage-step">
-      <Icon className="size-4" strokeWidth={1.8} aria-hidden />
-    </button>
-  )
-}
-
 /**
  * The projects one at a time, in a single frame that fits the screen. The
- * rail, the up and down buttons, the arrow keys, the scroll wheel over the
- * hero and a sideways swipe all move between them.
+ * rail, the arrow keys, the scroll wheel over the hero and a sideways swipe
+ * all move between them.
  */
 export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
   /* `prev` is the slide leaving while the new one arrives; `dir` is 1 when
@@ -201,19 +191,9 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
           })}
         </div>
 
-        {/* Room for the controls fixed on the right edge: the view switch
-            (from the home page) and, just below it, up and down. Those are
-            portalled to the body so they hold the same spot in every view. */}
         {/* As wide as the rail's column, so the hero sits on the window's
-            centre line, under the header. */}
+            centre line, under the tabs. */}
         <div className="hidden w-[4.25rem] shrink-0 sm:block" aria-hidden />
-        {createPortal(
-          <div className="side-steps stage-steps float-glass hidden flex-col sm:flex">
-            <StepButton dir="up" onClick={() => step(-1)} />
-            <StepButton dir="down" onClick={() => step(1)} />
-          </div>,
-          document.body,
-        )}
       </div>
 
       {!wide && (

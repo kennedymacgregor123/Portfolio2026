@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import { ArrowUpRight, Moon, Sun } from "lucide-react"
 
@@ -18,16 +18,38 @@ function startTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
 }
 
-function useTheme() {
-  const [theme, setTheme] = useState<Theme>(startTheme)
+/* The theme and the weather sky are small shared stores, so the
+   home page's top row and a project page's corners can both hold the
+   toggle and the clock. */
+let theme: Theme = startTheme()
+let sky = false
+const listeners = new Set<() => void>()
+function subscribe(fn: () => void) {
+  listeners.add(fn)
+  return () => listeners.delete(fn)
+}
+const notify = () => listeners.forEach((fn) => fn())
+
+export function useTheme() {
+  const current = useSyncExternalStore(subscribe, () => theme)
   useEffect(() => {
-    document.documentElement.dataset.theme = theme
-  }, [theme])
+    document.documentElement.dataset.theme = current
+  }, [current])
   const choose = (next: Theme) => {
     localStorage.setItem(THEME_KEY, next)
-    setTheme(next)
+    theme = next
+    notify()
   }
-  return [theme, choose] as const
+  return [current, choose] as const
+}
+
+/** Lights the sky behind the page while the clock is hovered. */
+export function setSky(on: boolean) {
+  sky = on
+  notify()
+}
+function useSky() {
+  return useSyncExternalStore(subscribe, () => sky)
 }
 
 let BASE: number | undefined
@@ -109,14 +131,37 @@ function ClockFace({ seconds }: { seconds: number }) {
   )
 }
 
-/** The time, and on hover the pill opens to say where, and the weather there. */
-function Clock({ weather, onHover }: { weather: Weather | null; onHover: (on: boolean) => void }) {
+/**
+ * The time, and on hover the pill opens to say where, and the weather there.
+ * On a touch screen a tap opens it, and a tap anywhere closes it.
+ */
+export function Clock({ weather, onHover }: { weather: Weather | null; onHover: (on: boolean) => void }) {
   const { seconds, hm, iso } = useMontreal()
+  const [open, setOpen] = useState(false)
+  const show = (on: boolean) => {
+    setOpen(on)
+    onHover(on)
+  }
+  const ref = useRef<HTMLSpanElement>(null)
+  // Leaving the page with it open shouldn't leave the weather behind.
+  useEffect(() => () => setSky(false), [])
+  useEffect(() => {
+    if (!open) return
+    const away = (e: PointerEvent) => {
+      if (e.pointerType === "mouse" || ref.current?.contains(e.target as Node)) return
+      setOpen(false)
+      setSky(false)
+    }
+    document.addEventListener("pointerdown", away)
+    return () => document.removeEventListener("pointerdown", away)
+  }, [open])
   return (
     <span
-      className="corner-pill corner-clock float-glass"
-      onPointerEnter={() => onHover(true)}
-      onPointerLeave={() => onHover(false)}
+      ref={ref}
+      className={`corner-pill corner-clock float-glass ${open ? "is-open" : ""}`}
+      onPointerEnter={(e) => e.pointerType === "mouse" && show(true)}
+      onPointerLeave={(e) => e.pointerType === "mouse" && show(false)}
+      onPointerUp={(e) => e.pointerType !== "mouse" && show(!open)}
     >
       <ClockFace seconds={seconds} />
       <time dateTime={iso} className="corner-time" aria-label={`${hm} in Montréal`}>
@@ -124,7 +169,7 @@ function Clock({ weather, onHover }: { weather: Weather | null; onHover: (on: bo
       </time>
       <span className="corner-city" aria-hidden>
         <span>
-          Montréal
+          <span className="corner-place">Montréal</span>
           {weather && (
             <span className="corner-weather">
               {" "}
@@ -138,7 +183,7 @@ function Clock({ weather, onHover }: { weather: Weather | null; onHover: (on: bo
 }
 
 /** Light and dark side by side, the current one filled, like the view switch. */
-function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) {
+export function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) {
   const options = [
     { id: "light", label: "Light mode", Icon: Sun },
     { id: "dark", label: "Dark mode", Icon: Moon },
@@ -197,8 +242,15 @@ function SayHello() {
   )
 }
 
+/** The weather alone, over the whole window, for pages with the top row. */
+export function WeatherLayer() {
+  const [theme] = useTheme()
+  const weather = useWeather()
+  return createPortal(<WeatherSky weather={weather} on={useSky()} theme={theme} />, document.body)
+}
+
 /**
- * Four small things floating in the window's corners, in the header's glass:
+ * On a project page, four small things floating in the window's corners, in the header's glass:
  * Montréal's time top left, light and dark top right, the copyright bottom
  * left and a way to say hello bottom right, on desktop only. Where the
  * window is too narrow to leave room beside the header, the top two drop
@@ -208,7 +260,7 @@ function SayHello() {
 export function Corners() {
   const [theme, choose] = useTheme()
   const weather = useWeather()
-  const [sky, setSky] = useState(false)
+  const sky = useSky()
   return createPortal(
     <div className="corners">
       <WeatherSky weather={weather} on={sky} theme={theme} />

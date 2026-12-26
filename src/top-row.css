@@ -1,0 +1,264 @@
+/* The top row and the panel under it, on Work, About and Articles. Scoped
+   to html[data-layout="panel"], which those pages set, so project pages
+   keep their own header. */
+html[data-layout="panel"] {
+  --row-h: 56px;      /* the top row: 32px pills, 12px above and below */
+  --gutter: 12px;     /* the row's inset from the window's sides */
+  --page: #f9f9f7;    /* behind the row: near white, so the panel reads as grey */
+  --page-panel: #ecece9;   /* the panel: a light warm grey */
+}
+html[data-layout="panel"][data-theme="dark"] {
+  --page: #131313;
+  --page-panel: #232322;   /* the same warm grey, lifted off the page */
+}
+
+/* The row: one line of pills, all 32px tall on a shared centre line. The
+   tabs sit on the window's centre; the ends take what's left. */
+html[data-layout="panel"] .top-row {
+  position: sticky;
+  z-index: 30;
+  top: 0;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: 12px;
+  height: var(--row-h);
+  padding: 0 calc(var(--gutter) + 8px);
+  background: var(--page);
+  font-family: "Inter Display", "Inter Variable", sans-serif;
+  font-variation-settings: "opsz" 32;
+}
+html[data-layout="panel"] .top-row-start,
+html[data-layout="panel"] .top-row-end {
+  display: flex;
+  min-width: 0;
+  align-items: center;
+  gap: 6px;
+}
+html[data-layout="panel"] .top-row-end { justify-content: flex-end; }
+
+/* Every pill: 32px, 12.5px type, 14px icons. */
+html[data-layout="panel"] :is(.top-row, .top-clock) :is(.top-name, .corner-pill, .top-tabs, .mode-switch) {
+  height: 32px;
+  border-radius: 999px;
+}
+html[data-layout="panel"] .top-name {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 13px;
+  font-size: 12.5px;
+  font-weight: 500;
+  letter-spacing: 0.2px;
+  white-space: nowrap;
+  color: #0f0f0f;
+  text-decoration: none;
+}
+html[data-layout="panel"] :is(.top-row, .top-clock) .corner-pill {
+  gap: 5px;
+  padding: 0 11px;
+  font-size: 12px;
+}
+html[data-layout="panel"] :is(.top-row, .top-clock) .corner-face { width: 14px; height: 14px; margin-left: -2px; }
+html[data-layout="panel"] .top-tabs {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  padding: 3px;
+}
+html[data-layout="panel"] .top-tabs button {
+  height: 24px;
+  padding: 0 11px;
+  border-radius: 999px;
+  font-size: 12.5px;
+  letter-spacing: 0.2px;
+  color: #62625f;
+  transition: color 300ms cubic-bezier(0.4, 0, 0.2, 1), background-color 300ms cubic-bezier(0.4, 0, 0.2, 1);
+}
+html[data-layout="panel"] .top-tabs button:hover { color: #0f0f0f; }
+html[data-layout="panel"] .top-tabs button.is-on { background: #e6e6e3; color: #0f0f0f; font-weight: 500; }
+html[data-layout="panel"] .top-row :is(.top-name, .top-tabs button):focus-visible {
+  outline: 2px solid #0f0f0f;
+  outline-offset: 1px;
+}
+html[data-layout="panel"] .top-row .mode-switch { padding: 3px; gap: 1px; }
+html[data-layout="panel"] .top-row .mode-option { width: 24px; height: 24px; }
+html[data-layout="panel"] .top-row .mode-option svg { width: 14px; height: 14px; }
+/* Away from Work the view switch keeps its place, unseen. */
+html[data-layout="panel"] .top-modes { transition: opacity 250ms ease; }
+html[data-layout="panel"] .top-modes.is-away { visibility: hidden; opacity: 0; }
+
+html[data-layout="panel"][data-theme="dark"] .top-name { color: var(--ink-1); }
+html[data-layout="panel"][data-theme="dark"] .top-tabs button { color: var(--ink-3); }
+html[data-layout="panel"][data-theme="dark"] .top-tabs button:hover { color: var(--ink-1); }
+html[data-layout="panel"][data-theme="dark"] .top-tabs button.is-on { background: var(--hover); color: var(--ink-1); }
+html[data-layout="panel"][data-theme="dark"] .top-row :is(.top-name, .top-tabs button):focus-visible { outline-color: var(--ink-1); }
+
+/* The clock's own layer, over the weather; the weather covers the rest. */
+html[data-layout="panel"] .weather-sky { z-index: 35; }
+html[data-layout="panel"] .top-clock {
+  position: fixed;
+  z-index: 40;
+  top: 12px;
+  left: calc(var(--gutter) + 8px);
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  pointer-events: none;
+  font-family: "Inter Display", "Inter Variable", sans-serif;
+  font-variation-settings: "opsz" 32;
+}
+html[data-layout="panel"] .top-clock .top-name { visibility: hidden; height: 32px; }
+/* Solid, in the colour the glass shows at rest, so the weather passing
+   underneath doesn't tint it: the pill looks the same hovered or not. */
+html[data-layout="panel"] .top-clock .corner-pill {
+  pointer-events: auto;
+  background: color-mix(in oklab, var(--bar) 50%, var(--page));
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
+/* The panel: one grey surface from under the row to the window's other
+   three edges, very round at the top, square at the bottom. */
+html[data-layout="panel"] .panel-surface {
+  border-radius: 48px 48px 0 0;
+  background: var(--page-panel);
+  min-height: calc(100svh - var(--row-h));
+  /* Inside, the panel is the page: anything painted in page colour to
+     blend in (About's signature strip) blends with the panel. */
+  --page: var(--page-panel);
+}
+/* The carousel fills it: the row, the panel's top padding, and its foot. */
+html[data-layout="panel"] .home-fit { padding: 20px 24px 0; }
+@media (min-width: 640px) {
+  html[data-layout="panel"] .home-fit .stage-panel {
+    height: max(34rem, calc(100svh - var(--row-h) - 20px));
+  }
+}
+/* The thumbnails, arrow keys, wheel and swipe move between projects. */
+html[data-layout="panel"] .stage-rail { --thumb: 38px; }
+/* The grid and the list sit in the panel with room at the top. */
+html[data-layout="panel"] .panel-surface > main:not(.home-fit) { padding-top: 32px; padding-bottom: 48px; }
+html[data-layout="panel"] .panel-surface .grid-fit { max-width: 72rem; }
+
+/* Narrower windows: the weather goes first, then the time, leaving the
+   clock's face (the time shows on hover, and the sky still fills), so the
+   ends keep clear of the centred tabs. */
+@media (max-width: 899px) {
+  html[data-layout="panel"] .top-row { gap: 8px; padding: 0 calc(var(--gutter) + 4px); }
+  html[data-layout="panel"] .top-clock { left: calc(var(--gutter) + 4px); }
+  html[data-layout="panel"] :is(.top-row, .top-clock) .corner-city { display: none; }
+  html[data-layout="panel"] :is(.top-row, .top-clock) .corner-clock:not(.is-open) .corner-time { display: none; }
+  html[data-layout="panel"] :is(.top-row, .top-clock) .corner-clock:not(.is-open) { padding: 0 9px; }
+  html[data-layout="panel"] .panel-surface { border-radius: 36px 36px 0 0; }
+}
+
+/* The hand waves from under the name, clear of the clock beside it. */
+html[data-layout="panel"] .top-name { position: relative; }
+html[data-layout="panel"] .top-name .name-hand {
+  top: calc(100% + 5px);
+  bottom: auto;
+  left: 14px;
+  margin: 0;
+}
+html[data-layout="panel"][data-theme="dark"] .name-hand g { stroke: var(--ink-1); }
+
+/* The phone's menu, only there on phones. */
+.top-menu { display: none; }
+
+/* Phones: one line. The name and clock on the left, the menu on the right. */
+@media (max-width: 639px) {
+  html[data-layout="panel"] { --row-h: 60px; }
+  html[data-layout="panel"] .top-row {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+    padding: 0 var(--gutter);
+  }
+  html[data-layout="panel"] :is(.top-tabs, .top-row-end) { display: none; }
+  html[data-layout="panel"] :is(.top-row, .top-clock) :is(.top-name, .corner-pill) { height: 36px; }
+  html[data-layout="panel"] .top-clock { left: var(--gutter); }
+  /* A tap has no hover to wave the hand for. */
+  html[data-layout="panel"] .top-name .name-hand { display: none; }
+  /* The time at rest; when tapped, the weather takes its place, without
+     the city's name, so the pill stays clear of the menu button. */
+  html[data-layout="panel"] .top-clock .corner-clock.corner-pill:not(.is-open) .corner-time { display: inline; }
+  html[data-layout="panel"] .top-clock .corner-clock.is-open .corner-time { display: none; }
+  html[data-layout="panel"] .top-clock .corner-city { display: grid; }
+  html[data-layout="panel"] .top-clock .corner-place { display: none; }
+  html[data-layout="panel"] .panel-surface { border-radius: 28px 28px 0 0; }
+  html[data-layout="panel"] .home-fit { padding: 12px 16px 32px; }
+  /* The project sits in the middle of a tall phone, not up against the top. */
+  html[data-layout="panel"] .home-fit > div { justify-content: center; }
+
+  .top-menu { display: block; position: relative; }
+  .top-menu-away { position: fixed; inset: 0; }
+  /* Two lines that cross into an X. The button is 36px to look at, 44 to tap. */
+  .top-menu-button {
+    position: relative;
+    display: flex;
+    width: 36px;
+    height: 36px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    border-radius: 999px;
+    color: #0f0f0f;
+  }
+  .top-menu-button::after { content: ""; position: absolute; inset: -5px; }
+  .top-menu-button > span {
+    width: 14px;
+    height: 1.5px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1), rotate 250ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .top-menu.is-open .top-menu-button > span:nth-child(1) { translate: 0 3.25px; rotate: 45deg; }
+  .top-menu.is-open .top-menu-button > span:nth-child(2) { translate: 0 -3.25px; rotate: -45deg; }
+
+  .top-menu-sheet {
+    position: absolute;
+    top: calc(100% + 8px);
+    right: 0;
+    width: min(16rem, calc(100vw - 2 * var(--gutter)));
+    padding: 8px;
+    border: 1px solid #fff;
+    border-radius: 24px;
+    background: color-mix(in oklab, var(--bar) 88%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    box-shadow: 0 18px 50px -12px rgb(15 15 15 / 0.28);
+    transform-origin: calc(100% - 18px) 0;
+    transition: opacity 180ms ease, scale 260ms cubic-bezier(0.2, 0.8, 0.2, 1), visibility 0s;
+  }
+  .top-menu:not(.is-open) .top-menu-sheet {
+    visibility: hidden;
+    opacity: 0;
+    scale: 0.94;
+    transition-delay: 0s, 0s, 180ms;
+  }
+  .top-menu-sheet nav { display: flex; flex-direction: column; gap: 2px; }
+  .top-menu-sheet nav button {
+    height: 44px;
+    padding: 0 14px;
+    border-radius: 16px;
+    text-align: left;
+    font-size: 16px;
+    color: #62625f;
+  }
+  .top-menu-sheet nav button.is-on { background: #e6e6e3; color: #0f0f0f; font-weight: 500; }
+  .top-menu :is(.top-menu-button, nav button):focus-visible { outline: 2px solid #0f0f0f; outline-offset: 1px; }
+  /* The switches: the view on the left, the theme on the right. */
+  .top-menu-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
+  .top-menu-foot .theme-switch { margin-left: auto; }
+  html[data-layout="panel"] .top-row .top-menu-foot .mode-switch { height: 44px; box-shadow: none; }
+  html[data-layout="panel"] .top-row .top-menu-foot .mode-option { width: 38px; height: 36px; }
+  html[data-layout="panel"] .top-row .top-menu-foot .mode-option svg { width: 16px; height: 16px; }
+
+  html[data-theme="dark"] .top-menu-button { color: var(--ink-1); }
+  html[data-theme="dark"] .top-menu-sheet { border-color: var(--edge); box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.7); }
+  html[data-theme="dark"] .top-menu-sheet nav button { color: var(--ink-2); }
+  html[data-theme="dark"] .top-menu-sheet nav button.is-on { background: var(--hover); color: var(--ink-1); }
+  html[data-theme="dark"] .top-menu :is(.top-menu-button, nav button):focus-visible { outline-color: var(--ink-1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .top-menu-sheet, .top-menu-button > span { transition: none; }
+}

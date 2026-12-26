@@ -1539,10 +1539,6 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
 .home-fit .stage-panel {
   height: max(34rem, calc(100svh - var(--header-h, 88px) - 20px));
 }
-/* The step buttons sit on glass now, so their hover is a soft white. */
-.stage-step:hover {
-  background: rgb(255 255 255 / 0.85);
-}
 @media (max-width: 639px) {
   .home-fit .stage-panel {
     height: auto;
@@ -1579,40 +1575,7 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
   color: #898889;
 }
 
-/* The right edge's fixed controls: in the carousel the view switch ends
-   just above the middle of the window and up and down start just below
-   it; elsewhere the switch is centred. */
-.side-dock {
-  position: fixed;
-  z-index: 30;
-  top: calc(50% - 6px);
-  right: 20px;
-  translate: 0 -100%;
-  transition:
-    top 350ms cubic-bezier(0.2, 0.8, 0.2, 1),
-    translate 350ms cubic-bezier(0.2, 0.8, 0.2, 1);
-}
-/* With no up and down below it (grid and list), it sits dead centre. */
-.side-dock.is-centered {
-  top: 50%;
-  translate: 0 -50%;
-}
-.side-steps {
-  position: fixed;
-  z-index: 30;
-  top: calc(50% + 6px);
-  right: 20px;
-}
-/* On phones: across, at the foot of the screen. */
-.mode-dock {
-  position: fixed;
-  z-index: 30;
-  bottom: max(20px, env(safe-area-inset-bottom));
-  left: 50%;
-  translate: -50% 0;
-}
-
-/* The switch's options: round buttons like up and down, the current one
+/* The switch's options: round buttons, the current one
    on the header switch's grey. */
 .mode-option {
   display: flex;
@@ -1753,33 +1716,6 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
 .stage-thumb-hit:focus-visible {
   outline: 2px solid #0f0f0f;
   outline-offset: 3px;
-}
-
-/* Up and down: two round buttons sharing one pill. */
-.stage-steps {
-  border-radius: 999px;
-  padding: 4px;
-  gap: 2px;
-}
-.stage-step {
-  display: flex;
-  width: 30px;
-  height: 30px;
-  align-items: center;
-  justify-content: center;
-  border-radius: 999px;
-  color: #62625f;
-  transition:
-    background-color 200ms ease,
-    color 200ms ease;
-}
-.stage-step:hover {
-  background: #fff;
-  color: #0f0f0f;
-}
-.stage-step:focus-visible {
-  outline: 2px solid #0f0f0f;
-  outline-offset: 1px;
 }
 
 /* Moving between projects: the new hero rises in from below (or drops in
@@ -2043,7 +1979,7 @@ html[data-theme="dark"] .corner-hand:not(.corner-hand-s) { stroke: var(--ink-1);
   overflow: hidden;
   white-space: nowrap;
 }
-.corner-clock:hover .corner-city {
+.corner-clock.is-open .corner-city {
   grid-template-columns: 1fr;
   margin-left: 0;
   opacity: 1;
@@ -2206,18 +2142,17 @@ html[data-theme="dark"] .outline-\[\#0f0f0f\] {
 }
 
 /* The controls. */
-html[data-theme="dark"] :is(.mode-option, .stage-step) {
+html[data-theme="dark"] .mode-option {
   color: var(--ink-3);
 }
-html[data-theme="dark"] :is(.mode-option:hover, .stage-step:hover) {
+html[data-theme="dark"] .mode-option:hover {
   color: var(--ink-1);
 }
-html[data-theme="dark"] .mode-option.is-active,
-html[data-theme="dark"] .stage-step:hover {
+html[data-theme="dark"] .mode-option.is-active {
   background: var(--hover);
   color: var(--ink-1);
 }
-html[data-theme="dark"] :is(.mode-option, .stage-step, .stage-thumb-hit, .corner-link):focus-visible {
+html[data-theme="dark"] :is(.mode-option, .stage-thumb-hit, .corner-link):focus-visible {
   outline-color: var(--ink-1);
 }
 html[data-theme="dark"] .stage-thumb-frame {

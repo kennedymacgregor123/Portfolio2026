@@ -132,7 +132,7 @@ function ClockFace({ seconds }: { seconds: number }) {
 }
 
 /**
- * The time, and on hover the pill opens to say where, and the weather there.
+ * The time, and on hover the pill opens to show the weather. It never says where.
  * On a touch screen a tap opens it, and a tap anywhere closes it.
  */
 export function Clock({ weather, onHover }: { weather: Weather | null; onHover: (on: boolean) => void }) {
@@ -164,15 +164,13 @@ export function Clock({ weather, onHover }: { weather: Weather | null; onHover: 
       onPointerUp={(e) => e.pointerType !== "mouse" && show(!open)}
     >
       <ClockFace seconds={seconds} />
-      <time dateTime={iso} className="corner-time" aria-label={`${hm} in Montréal`}>
+      <time dateTime={iso} className="corner-time">
         {hm}
       </time>
       <span className="corner-city" aria-hidden>
         <span>
-          <span className="corner-place">Montréal</span>
           {weather && (
             <span className="corner-weather">
-              {" "}
               {formatTemp(weather.tempC)} {weather.label.toLowerCase()}
             </span>
           )}

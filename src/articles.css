@@ -111,10 +111,11 @@ html[data-theme="dark"] .article-card {
 .article-ui .u-bars small { color: #8a8a86; }
 .article-ui .is-best small { color: #1d1d1b; font-weight: 600; }
 
-/* The divider: a light grey hairline between the two halves. */
+/* The divider: a light grey hairline between the two halves, see-through so
+   it stays quiet on the white card and on the dark ground alike. */
 .article-edge {
   position: absolute; top: 0; bottom: 0; left: var(--cut); width: 1px;
-  background: #dcdcda;
+  background: rgb(190 190 186 / 0.45);
 }
 
 .article-body { padding: 22px 24px 24px; }
@@ -129,6 +130,10 @@ html[data-theme="dark"] .article-card {
 }
 .article-title span { display: block; }
 html[data-theme="dark"] .article-title { color: var(--ink-1); }
+
+/* Digits all stand as tall as capitals, so at the same size the date looks
+   bigger than the name beside it. A step down makes the two look equal. */
+.article-body time { font-size: 0.93em; }
 
 @media (hover: hover) {
   .article-card:hover { translate: 0 -3px; }

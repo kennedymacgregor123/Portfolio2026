@@ -47,7 +47,7 @@ export function Articles() {
                     <ArrowOut />
                   </div>
                   <p className="about-text mt-2.5">{a.text}</p>
-                  <p className="project-blurb mt-4 flex justify-between gap-4">
+                  <p className="project-blurb mt-4 flex items-baseline justify-between gap-4">
                     <cite className="not-italic">{a.publication}</cite>
                     <time dateTime={a.date}>{a.date}</time>
                   </p>

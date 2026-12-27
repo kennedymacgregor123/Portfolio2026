@@ -55,6 +55,72 @@ function WavingHand() {
   )
 }
 
+/**
+ * The name, with a small card under it saying who this is. Hovering or
+ * tabbing to the name opens the card, and a click goes home to Work. On a
+ * phone or any touch screen a tap opens and closes the card instead: Work is
+ * in the menu there.
+ */
+function Name({ onHome }: { onHome: () => void }) {
+  const [open, setOpen] = useState(false)
+  const spot = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
+    const onDown = (e: PointerEvent) => {
+      if (!spot.current?.contains(e.target as Node)) setOpen(false)
+    }
+    document.addEventListener("keydown", onKey)
+    document.addEventListener("pointerdown", onDown)
+    return () => {
+      document.removeEventListener("keydown", onKey)
+      document.removeEventListener("pointerdown", onDown)
+    }
+  }, [open])
+  const phone = () => window.matchMedia("(max-width: 639px)").matches
+  const hovers = (e: React.PointerEvent) => e.pointerType === "mouse" && !phone()
+  return (
+    <div
+      ref={spot}
+      className={`name-spot ${open ? "is-open" : ""}`}
+      onPointerEnter={(e) => hovers(e) && setOpen(true)}
+      onPointerLeave={(e) => hovers(e) && setOpen(false)}
+    >
+      <a
+        href="#"
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
+        onBlur={() => setOpen(false)}
+        onClick={(e) => {
+          e.preventDefault()
+          // A key press has no pointer, and always goes home.
+          const pointer = (e.nativeEvent as PointerEvent).pointerType
+          if (pointer && (pointer === "touch" || phone())) setOpen(!open)
+          else onHome()
+        }}
+        className="top-name site-name float-glass"
+        aria-label={NAME}
+        aria-describedby="name-card-text"
+      >
+        {/* A little easter egg: on hover the letters hop in a wave, left to
+            right, and a hand in the card waves hello. */}
+        <span aria-hidden className="name-wave">
+          {[...NAME].map((ch, i) => (
+            <span key={i} className="name-ch" style={{ "--i": i } as React.CSSProperties}>
+              {ch === " " ? "\u00a0" : ch}
+            </span>
+          ))}
+        </span>
+      </a>
+      <div className="name-card">
+        <span aria-hidden className="name-card-hand">
+          <WavingHand />
+        </span>
+        <p id="name-card-text">Product designer based in Montréal.</p>
+      </div>
+    </div>
+  )
+}
+
 export type Tab = "work" | "about" | "writing"
 const TABS: { value: Tab; label: string }[] = [
   { value: "work", label: "Work" },
@@ -165,28 +231,7 @@ export function TopRow({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
     <>
       <header className="top-row">
         <div className="top-row-start">
-          <a
-            href="#"
-            onClick={(e) => {
-              e.preventDefault()
-              onTab("work")
-            }}
-            className="top-name site-name float-glass"
-            aria-label={NAME}
-          >
-            {/* A little easter egg: on hover the letters hop in a wave, left
-                to right, and a hand pops up under the name and waves hello. */}
-            <span aria-hidden className="name-wave">
-              {[...NAME].map((ch, i) => (
-                <span key={i} className="name-ch" style={{ "--i": i } as React.CSSProperties}>
-                  {ch === " " ? "\u00a0" : ch}
-                </span>
-              ))}
-            </span>
-            <span aria-hidden className="name-hand">
-              <WavingHand />
-            </span>
-          </a>
+          <Name onHome={() => onTab("work")} />
         </div>
         <Tabs tab={tab} onTab={onTab} />
         <div className="top-row-end">

@@ -109,8 +109,7 @@ html[data-theme="dark"] .article-card {
 
 .article-seam {
   position: absolute; top: 0; bottom: 0; left: var(--seam); width: 2px; margin-left: -1px;
-  /* The chart's green: the side it brings in, not the selection's blue. */
-  background: #55a57b;
+  background: #cfcfcd;
 }
 
 .article-body { padding: 22px 24px 24px; }

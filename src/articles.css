@@ -25,8 +25,8 @@ html[data-theme="dark"] .article-card {
 .article-card:focus-visible { outline: 2px solid var(--select); outline-offset: 3px; }
 
 .article-art {
-  /* Just right of the middle, so it falls between two of the chart's bars. */
-  --seam: calc(50% + 15px);
+  /* Dead centre: the middle bar is half drawn, half built. */
+  --seam: 50%;
   /* Where the cut is drawn: whole pixels only, so the hairline keeps its
      thickness as it moves and the code's edge stays right under it. */
   --cut: round(nearest, var(--seam), 1px);
@@ -46,7 +46,7 @@ html[data-theme="dark"] .article-card {
 /* A split editor: the styles on the left, uncovered as the seam moves across,
    and the markup on the right, the side that shows at rest. */
 .editor {
-  position: absolute; inset: 0; display: grid; grid-template-columns: calc(50% + 15px) 1fr;
+  position: absolute; inset: 0; display: grid; grid-template-columns: 50% 1fr;
   font: 11px/18px ui-monospace, "SF Mono", Menlo, monospace;
   color: #b9b8b2;
   /* Kept in the background: dimmed, and fading away towards the bottom and

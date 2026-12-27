@@ -149,7 +149,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
 
       <div className="flex min-h-0 flex-1 items-stretch gap-3 pt-2 pb-4 sm:gap-8 sm:pt-5 sm:pb-1">
         {wide && (
-          <div className="flex w-[4.25rem] shrink-0 flex-col justify-center">
+          <div className="flex w-[4.25rem] shrink-0 flex-col items-start justify-center">
             <Rail index={index} onPick={pick} />
           </div>
         )}

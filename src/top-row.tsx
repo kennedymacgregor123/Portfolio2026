@@ -1,8 +1,9 @@
 /*
  * The top row on Work, About and Articles: one slim line of small glass
  * pills. The name and Montréal's clock on the left, the tabs centred, the
- * view switch and the theme on the right. On phones the tabs and both
- * switches fold into a menu, leaving the name, the clock and its button.
+ * view switch and the theme on the right. On phones the tabs and the theme
+ * fold into a menu, the clock goes, and the view switch floats at the foot
+ * of the screen, in reach of a thumb.
  */
 import { useEffect, useRef, useState } from "react"
 
@@ -92,9 +93,9 @@ function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
 }
 
 /**
- * The phone's menu: the tabs as a list, then the view (on Work) and theme
- * switches. A tap outside, Escape or picking a page closes it; the switches
- * leave it open, so the change can be seen behind it.
+ * The phone's menu: the tabs as a list, then the theme. A tap outside,
+ * Escape or picking a page closes it; the theme leaves it open, so the
+ * change can be seen behind it.
  */
 function PhoneMenu({ tab, onTab, children }: { tab: Tab; onTab: (t: Tab) => void; children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
@@ -196,10 +197,15 @@ export function TopRow({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
           <ThemeToggle theme={theme} onChange={chooseTheme} />
         </div>
         <PhoneMenu tab={tab} onTab={onTab}>
-          {work && <ModeSwitch mode={mode} onChange={chooseMode} />}
-          <ThemeToggle theme={theme} onChange={chooseTheme} />
+          <ThemeToggle theme={theme} onChange={chooseTheme} named />
         </PhoneMenu>
       </header>
+      {/* On phones, Work's views float at the foot of the screen. */}
+      {work && (
+        <div className="view-dock">
+          <ModeSwitch mode={mode} onChange={chooseMode} />
+        </div>
+      )}
       {/* The clock floats in a layer of its own, above the weather, which
           covers the row and everything else. An unseen copy of the name holds
           its place beside the real one. */}

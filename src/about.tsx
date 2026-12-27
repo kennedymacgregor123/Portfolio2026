@@ -9,12 +9,18 @@ import { BlurInText, length, type Run } from "./blur-in-text"
  * LinkedIn and email on the right. The bio arrives letter by letter.
  */
 
-const HEADLINE: Run[] = [{ text: "Senior Product Designer at Vasco." }]
-
-const BIO: Run[] = [
-  {
-    text: "I shape dense data and layered user needs into experiences that feel clear and natural to move through, and I do all of that designing in code. I build a design system that agents can read and understand, which lets me prototype faster without giving up precision, usability, or craft.",
-  },
+/* The bio, a paragraph each. */
+const BIO: Run[][] = [
+  [
+    {
+      text: "Senior Product Designer specializing in shaping and building AI features that sit on top of dense, layered data.",
+    },
+  ],
+  [
+    {
+      text: "I design in code, which allows me to prototype early, test ideas under realistic conditions, and refine every detail with precision. My current focus is trust and reliability: designing products that people can understand, verify, and depend on.",
+    },
+  ],
 ]
 
 const LINKEDIN = "https://www.linkedin.com/in/kennedy-macgregor-2b8a251b9/"
@@ -152,11 +158,18 @@ export function About() {
   const [signed, setSigned] = useState(false)
 
   return (
-    <main className="flex flex-1 items-center justify-center px-7 pt-12 pb-[12vh] sm:px-6">
-      {/* Sits above centre: the extra space below lifts the column up. */}
+    <main className="about-page flex flex-1 justify-center px-7 sm:px-6">
+      {/* The bio starts partway down the panel (top-row.css), nearer the
+          middle of the screen, with the feed following below. */}
       <div className="about flex w-full max-w-[38rem] flex-col">
-        <BlurInText runs={HEADLINE} className="about-text" />
-        <BlurInText runs={BIO} start={length(HEADLINE)} className="about-text mt-3" />
+        {BIO.map((runs, i) => (
+          <BlurInText
+            key={i}
+            runs={runs}
+            start={BIO.slice(0, i).reduce((n, r) => n + length(r), 0)}
+            className={`about-text ${i ? "mt-3" : ""}`}
+          />
+        ))}
 
         <svg className="about-rule mt-8 h-px w-full" preserveAspectRatio="none" viewBox="0 0 100 1" aria-hidden>
           <line x1="0" y1="0.5" x2="100" y2="0.5" stroke="var(--about-rule, #d9d9d6)" strokeWidth="1" vectorEffect="non-scaling-stroke" />

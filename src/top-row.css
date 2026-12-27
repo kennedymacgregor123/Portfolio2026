@@ -138,6 +138,8 @@ html[data-layout="panel"] .stage-rail { --thumb: 38px; }
 /* The grid and the list sit in the panel with room at the top. */
 html[data-layout="panel"] .panel-surface > main:not(.home-fit) { padding-top: 32px; padding-bottom: 48px; }
 html[data-layout="panel"] .panel-surface .grid-fit { max-width: 72rem; }
+/* About's bio starts partway down, towards the middle of the first screen. */
+html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(56px, 21svh, 240px); padding-bottom: 12vh; }
 
 /* Narrower windows: the weather goes first, then the time, leaving the
    clock's face (the time shows on hover, and the sky still fills), so the
@@ -161,10 +163,10 @@ html[data-layout="panel"] .top-name .name-hand {
 }
 html[data-layout="panel"][data-theme="dark"] .name-hand g { stroke: var(--ink-1); }
 
-/* The phone's menu, only there on phones. */
-.top-menu { display: none; }
+/* The phone's menu and view switch, only there on phones. */
+.top-menu, .view-dock { display: none; }
 
-/* Phones: one line. The name and clock on the left, the menu on the right. */
+/* Phones: the name on the left, the menu on the right, the views below. */
 @media (max-width: 639px) {
   html[data-layout="panel"] { --row-h: 60px; }
   html[data-layout="panel"] .top-row {
@@ -172,19 +174,15 @@ html[data-layout="panel"][data-theme="dark"] .name-hand g { stroke: var(--ink-1)
     gap: 6px;
     padding: 0 var(--gutter);
   }
-  html[data-layout="panel"] :is(.top-tabs, .top-row-end) { display: none; }
-  html[data-layout="panel"] :is(.top-row, .top-clock) :is(.top-name, .corner-pill) { height: 36px; }
-  html[data-layout="panel"] .top-clock { left: var(--gutter); }
+  html[data-layout="panel"] :is(.top-tabs, .top-row-end, .top-clock) { display: none; }
+  html[data-layout="panel"] .top-row .top-name { height: 36px; }
   /* A tap has no hover to wave the hand for. */
   html[data-layout="panel"] .top-name .name-hand { display: none; }
-  /* The time at rest; when tapped, the weather takes its place, without
-     the city's name, so the pill stays clear of the menu button. */
-  html[data-layout="panel"] .top-clock .corner-clock.corner-pill:not(.is-open) .corner-time { display: inline; }
-  html[data-layout="panel"] .top-clock .corner-clock.is-open .corner-time { display: none; }
-  html[data-layout="panel"] .top-clock .corner-city { display: grid; }
-  html[data-layout="panel"] .top-clock .corner-place { display: none; }
   html[data-layout="panel"] .panel-surface { border-radius: 28px 28px 0 0; }
-  html[data-layout="panel"] .home-fit { padding: 12px 16px 32px; }
+  html[data-layout="panel"] .home-fit { padding: 12px 16px 96px; }
+  html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(40px, 13svh, 128px); }
+  /* The end of the grid and the list clears the view switch. */
+  html[data-layout="panel"]:has(.view-dock) .panel-surface > main:not(.home-fit) { padding-bottom: 112px; }
   /* The project sits in the middle of a tall phone, not up against the top. */
   html[data-layout="panel"] .home-fit > div { justify-content: center; }
 
@@ -246,19 +244,73 @@ html[data-layout="panel"][data-theme="dark"] .name-hand g { stroke: var(--ink-1)
   }
   .top-menu-sheet nav button.is-on { background: #e6e6e3; color: #0f0f0f; font-weight: 500; }
   .top-menu :is(.top-menu-button, nav button):focus-visible { outline: 2px solid #0f0f0f; outline-offset: 1px; }
-  /* The switches: the view on the left, the theme on the right. */
-  .top-menu-foot { display: flex; align-items: center; justify-content: space-between; margin-top: 8px; }
-  .top-menu-foot .theme-switch { margin-left: auto; }
-  html[data-layout="panel"] .top-row .top-menu-foot .mode-switch { height: 44px; box-shadow: none; }
-  html[data-layout="panel"] .top-row .top-menu-foot .mode-option { width: 38px; height: 36px; }
-  html[data-layout="panel"] .top-row .top-menu-foot .mode-option svg { width: 16px; height: 16px; }
+  /* The theme: a sunken track across the menu, halved, with a raised thumb
+     that slides under the current half. */
+  .top-menu-foot { margin-top: 8px; padding-top: 8px; border-top: 1px solid rgb(15 15 15 / 0.07); }
+  html[data-layout="panel"] .top-row .theme-switch.is-named {
+    position: relative;
+    height: 44px;
+    gap: 0;
+    padding: 4px;
+    border-radius: 16px;
+    background: #e6e6e3;
+  }
+  .theme-switch.is-named::before {
+    content: "";
+    position: absolute;
+    inset: 4px auto 4px 4px;
+    width: calc(50% - 4px);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 1px 2px rgb(15 15 15 / 0.08), 0 3px 8px -2px rgb(15 15 15 / 0.12);
+    transition: translate 320ms cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .theme-switch.is-named[data-value="dark"]::before { translate: 100% 0; }
+  html[data-layout="panel"] .top-row .theme-switch.is-named .mode-option {
+    position: relative;
+    flex: 1;
+    width: auto;
+    height: 36px;
+    gap: 7px;
+    border-radius: 12px;
+    background: none;
+    font-size: 14px;
+    letter-spacing: 0.2px;
+  }
+  html[data-layout="panel"] .top-row .theme-switch.is-named .mode-option.is-active { font-weight: 500; }
+  html[data-layout="panel"] .top-row .theme-switch.is-named .mode-option svg { width: 16px; height: 16px; }
+
+  /* The view switch, at the foot of the screen: 46px buttons for a thumb.
+     Under the menu, so an open menu's tap-away covers it too. */
+  .view-dock {
+    position: fixed;
+    z-index: 25;
+    right: 0;
+    bottom: calc(20px + env(safe-area-inset-bottom, 0px));
+    left: 0;
+    display: flex;
+    justify-content: center;
+    pointer-events: none;
+  }
+  .view-dock .mode-switch { gap: 4px; padding: 5px; pointer-events: auto; }
+  .view-dock .mode-option { width: 46px; height: 46px; }
+  .view-dock .mode-option svg { width: 20px; height: 20px; }
+  /* Projects scroll beneath it, so its glass is thicker than the row's. */
+  .view-dock .float-glass {
+    background: color-mix(in oklab, var(--bar) 78%, transparent);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+  }
 
   html[data-theme="dark"] .top-menu-button { color: var(--ink-1); }
   html[data-theme="dark"] .top-menu-sheet { border-color: var(--edge); box-shadow: 0 18px 50px -12px rgb(0 0 0 / 0.7); }
   html[data-theme="dark"] .top-menu-sheet nav button { color: var(--ink-2); }
   html[data-theme="dark"] .top-menu-sheet nav button.is-on { background: var(--hover); color: var(--ink-1); }
+  html[data-theme="dark"] .top-menu-foot { border-top-color: rgb(255 255 255 / 0.07); }
+  html[data-layout="panel"][data-theme="dark"] .top-row .theme-switch.is-named { background: #161616; }
+  html[data-theme="dark"] .theme-switch.is-named::before { background: #343432; box-shadow: 0 1px 3px rgb(0 0 0 / 0.4); }
   html[data-theme="dark"] .top-menu :is(.top-menu-button, nav button):focus-visible { outline-color: var(--ink-1); }
 }
 @media (prefers-reduced-motion: reduce) {
-  .top-menu-sheet, .top-menu-button > span { transition: none; }
+  .top-menu-sheet, .top-menu-button > span, .theme-switch.is-named::before { transition: none; }
 }

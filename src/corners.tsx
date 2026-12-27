@@ -182,17 +182,29 @@ export function Clock({ weather, onHover }: { weather: Weather | null; onHover: 
   )
 }
 
-/** Light and dark side by side, the current one filled, like the view switch. */
-export function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (t: Theme) => void }) {
+/**
+ * Light and dark side by side, the current one filled, like the view switch.
+ * With `named`, each half also says its name, for the phone's menu.
+ */
+export function ThemeToggle({
+  theme,
+  onChange,
+  named = false,
+}: {
+  theme: Theme
+  onChange: (t: Theme) => void
+  named?: boolean
+}) {
   const options = [
-    { id: "light", label: "Light mode", Icon: Sun },
-    { id: "dark", label: "Dark mode", Icon: Moon },
+    { id: "light", label: "Light mode", name: "Light", Icon: Sun },
+    { id: "dark", label: "Dark mode", name: "Dark", Icon: Moon },
   ] as const
   return (
     <div
       role="radiogroup"
       aria-label="Colour theme"
-      className="theme-switch mode-switch float-glass flex gap-0.5 rounded-full"
+      data-value={theme}
+      className={`theme-switch mode-switch flex gap-0.5 rounded-full ${named ? "is-named" : "float-glass"}`}
       onKeyDown={(e) => {
         if (!["ArrowLeft", "ArrowRight", "ArrowUp", "ArrowDown"].includes(e.key)) return
         e.preventDefault()
@@ -202,7 +214,7 @@ export function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (t: T
         ;(e.currentTarget.querySelector(`[data-theme-id="${next}"]`) as HTMLElement | null)?.focus()
       }}
     >
-      {options.map(({ id, label, Icon }) => {
+      {options.map(({ id, label, name, Icon }) => {
         const on = theme === id
         return (
           <button
@@ -218,6 +230,7 @@ export function ThemeToggle({ theme, onChange }: { theme: Theme; onChange: (t: T
             className={`mode-option ${on ? "is-active" : ""}`}
           >
             <Icon className="size-[15px]" strokeWidth={1.8} aria-hidden />
+            {named && <span>{name}</span>}
           </button>
         )
       })}

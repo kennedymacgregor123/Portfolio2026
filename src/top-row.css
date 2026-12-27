@@ -58,7 +58,12 @@ html[data-layout="panel"] :is(.top-row, .top-clock) .corner-pill {
   padding: 0 11px;
   font-size: 12px;
 }
-html[data-layout="panel"] :is(.top-row, .top-clock) .corner-face { width: 14px; height: 14px; margin-left: -2px; }
+html[data-layout="panel"] :is(.top-row, .top-clock) .corner-face { width: 15px; height: 15px; margin-left: -2px; }
+/* A touch more contrast than the larger face needs, for this size. */
+html[data-layout="panel"] .top-clock .corner-face-dial { stroke: rgb(15 15 15 / 0.26); stroke-width: 0.7; }
+html[data-layout="panel"] .top-clock .corner-hand-h { stroke-width: 1.5; }
+html[data-layout="panel"] .top-clock .corner-hand-m { stroke-width: 1.1; }
+html[data-layout="panel"][data-theme="dark"] .top-clock .corner-face-dial { fill: #323231; stroke: rgb(255 255 255 / 0.28); }
 html[data-layout="panel"] .top-tabs {
   display: flex;
   align-items: center;

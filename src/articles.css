@@ -2,13 +2,13 @@
    on a design canvas to the left of the seam, and running in code to the
    right. The seam sweeps in on arrival, and hovering finishes the job. */
 @property --seam {
-  syntax: "<percentage>";
+  syntax: "<length-percentage>";
   inherits: true;
   initial-value: 50%;
 }
 
 .article-card {
-  --canvas: #f4f4f4;
+  --canvas: #e8e8e6;
   --dot: rgba(15, 15, 15, 0.13);
   --select: #5b84c4;
   --code-bg: #242423;
@@ -25,7 +25,11 @@ html[data-theme="dark"] .article-card {
 .article-card:focus-visible { outline: 2px solid var(--select); outline-offset: 3px; }
 
 .article-art {
-  --seam: 50%;
+  /* Just right of the middle, so it falls between two of the chart's bars. */
+  --seam: calc(50% + 15px);
+  /* Where the cut is drawn: whole pixels only, so the hairline keeps its
+     thickness as it moves and the code's edge stays right under it. */
+  --cut: round(nearest, var(--seam), 1px);
   position: relative;
   height: clamp(232px, 44vw, 280px);
   overflow: hidden;
@@ -38,11 +42,11 @@ html[data-theme="dark"] .article-card {
 .article-canvas {
   background: radial-gradient(circle, var(--dot) 1px, transparent 1.3px) 50% 50% / 18px 18px var(--canvas);
 }
-.article-code { background: var(--code-bg); clip-path: inset(0 0 0 var(--seam)); }
+.article-code { background: var(--code-bg); clip-path: inset(0 0 0 var(--cut)); }
 /* A split editor: the styles on the left, uncovered as the seam moves across,
    and the markup on the right, the side that shows at rest. */
 .editor {
-  position: absolute; inset: 0; display: grid; grid-template-columns: 1fr 1fr;
+  position: absolute; inset: 0; display: grid; grid-template-columns: calc(50% + 15px) 1fr;
   font: 11px/18px ui-monospace, "SF Mono", Menlo, monospace;
   color: #b9b8b2;
   /* Kept in the background: dimmed, and fading away towards the bottom and
@@ -53,7 +57,6 @@ html[data-theme="dark"] .article-card {
   mask-composite: intersect;
 }
 .editor-pane { min-width: 0; overflow: hidden; }
-.editor-pane + .editor-pane { border-left: 1px solid rgba(255, 255, 255, 0.07); }
 .editor-lines { margin: 0; padding: 16px 0 0; list-style: none; counter-reset: line; }
 .editor-lines li { height: 18px; white-space: pre; counter-increment: line; }
 .editor-lines li::before {
@@ -90,9 +93,10 @@ html[data-theme="dark"] .article-card {
 .u-bars i { display: block; flex: 0 1 auto; border-radius: 4px; }
 .u-bars small { flex: none; margin-top: 4px; font-size: 10px; line-height: 12px; }
 
-.article-ui.is-drawn { background: #fff; outline: 1.5px solid var(--select); border: 1px solid #fff; }
-/* The drawing is the same card in black and white. */
-.is-drawn .u-trend, .is-drawn .u-bars i { filter: grayscale(1); }
+.article-ui.is-drawn { background: #f7f7f6; outline: 1.5px solid var(--select); border: 1px solid #f7f7f6; }
+/* The drawing is the same card in black and white, on a slightly grey ground
+   so the finished half is the brighter one. */
+.is-drawn .u-trend, .is-drawn .u-bars i { filter: grayscale(1) brightness(0.93); }
 .is-drawn .u-handle { width: 8px; height: 8px; background: #fff; border: 1.5px solid var(--select); }
 .is-drawn .u-size {
   left: 0; top: calc(100% + 10px); padding: 2px 7px; border-radius: 4px;
@@ -106,6 +110,12 @@ html[data-theme="dark"] .article-card {
 .article-ui .u-bars i { background: var(--shade); }
 .article-ui .u-bars small { color: #8a8a86; }
 .article-ui .is-best small { color: #1d1d1b; font-weight: 600; }
+
+/* The divider: a light grey hairline between the two halves. */
+.article-edge {
+  position: absolute; top: 0; bottom: 0; left: var(--cut); width: 1px;
+  background: #dcdcda;
+}
 
 .article-body { padding: 22px 24px 24px; }
 .article-title {

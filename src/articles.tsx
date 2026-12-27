@@ -197,6 +197,7 @@ function CanvasToCode() {
           <Parts />
         </div>
       </div>
+      <span className="article-edge" />
     </div>
   )
 }

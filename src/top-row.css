@@ -1,4 +1,4 @@
-/* The top row and the panel under it, on Work, About and Articles. Scoped
+/* The top row and the panel under it, on Work, About and Writing. Scoped
    to html[data-layout="panel"], which those pages set, so project pages
    keep their own header. */
 html[data-layout="panel"] {
@@ -138,6 +138,9 @@ html[data-layout="panel"] .stage-rail { --thumb: 38px; }
 /* The grid and the list sit in the panel with room at the top. */
 html[data-layout="panel"] .panel-surface > main:not(.home-fit) { padding-top: 32px; padding-bottom: 48px; }
 html[data-layout="panel"] .panel-surface .grid-fit { max-width: 72rem; }
+/* The signature video lands between pixels, and its half-covered outer row
+   shows as a dark line once inverted: trim it. The ink sits well inside. */
+html[data-layout="panel"] .signature { clip-path: inset(2px); }
 /* About's bio starts partway down, towards the middle of the first screen. */
 html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(56px, 21svh, 240px); padding-bottom: 12vh; }
 

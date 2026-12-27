@@ -8,11 +8,8 @@
 }
 
 .article-card {
-  --canvas: #f0efec;
+  --canvas: #f4f4f4;
   --dot: rgba(15, 15, 15, 0.13);
-  --wire: #b9b8b3;
-  --wire-fill: #d9d8d3;
-  --wire-card: #f8f7f5;
   --select: #5b84c4;
   --code-bg: #242423;
   display: block;
@@ -20,11 +17,8 @@
   transition: translate 300ms cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 300ms ease;
 }
 html[data-theme="dark"] .article-card {
-  --canvas: #2d2d2b;
+  --canvas: #2a2a2a;
   --dot: rgba(255, 255, 255, 0.11);
-  --wire: #6a6a66;
-  --wire-fill: #50504c;
-  --wire-card: #353533;
   --select: #7d9fd3;
   --code-bg: #1a1a19;
 }
@@ -96,9 +90,9 @@ html[data-theme="dark"] .article-card {
 .u-bars i { display: block; flex: 0 1 auto; border-radius: 4px; }
 .u-bars small { flex: none; margin-top: 4px; font-size: 10px; line-height: 12px; }
 
-.article-ui.is-drawn { background: var(--wire-card); outline: 1.5px solid var(--select); border: 1px solid var(--wire); }
-.is-drawn { color: #8f8e89; }
-.is-drawn .u-trend, .is-drawn .u-bars i { background: var(--wire-fill); }
+.article-ui.is-drawn { background: #fff; outline: 1.5px solid var(--select); border: 1px solid #fff; }
+/* The drawing is the same card in black and white. */
+.is-drawn .u-trend, .is-drawn .u-bars i { filter: grayscale(1); }
 .is-drawn .u-handle { width: 8px; height: 8px; background: #fff; border: 1.5px solid var(--select); }
 .is-drawn .u-size {
   left: 0; top: calc(100% + 10px); padding: 2px 7px; border-radius: 4px;
@@ -106,16 +100,17 @@ html[data-theme="dark"] .article-card {
 }
 
 .article-ui.is-live { background: #fff; border: 1px solid #fff; box-shadow: 0 18px 44px -12px rgba(0, 0, 0, 0.6); }
-.is-live .u-label { color: #6b6b68; }
-.is-live .u-total { color: #1d1d1b; }
-.is-live .u-trend { background: #e4f1e8; color: #2f7550; }
-.is-live .u-bars i { background: var(--shade); }
-.is-live .u-bars small { color: #8a8a86; }
-.is-live .is-best small { color: #1d1d1b; font-weight: 600; }
+.article-ui .u-label { color: #6b6b68; }
+.article-ui .u-total { color: #1d1d1b; }
+.article-ui .u-trend { background: #e4f1e8; color: #2f7550; }
+.article-ui .u-bars i { background: var(--shade); }
+.article-ui .u-bars small { color: #8a8a86; }
+.article-ui .is-best small { color: #1d1d1b; font-weight: 600; }
 
 .article-seam {
   position: absolute; top: 0; bottom: 0; left: var(--seam); width: 2px; margin-left: -1px;
-  background: var(--select);
+  /* The chart's green: the side it brings in, not the selection's blue. */
+  background: #55a57b;
 }
 
 .article-body { padding: 22px 24px 24px; }

@@ -9,13 +9,14 @@ import { CASE_STUDIES, nextProject } from "./projects"
 import { TopRow, type Tab } from "./top-row"
 import { ViewSwitch, type View } from "./view-switch"
 
-/** What the URL hash shows: the home page, About, Articles, or a project's page. */
-type Page = { kind: "work" } | { kind: "about" } | { kind: "articles" } | { kind: "case"; id: string }
+/** What the URL hash shows: the home page, About, Writing, or a project's page. */
+type Page = { kind: "work" } | { kind: "about" } | { kind: "writing" } | { kind: "case"; id: string }
 
 function pageFromHash(): Page {
   const h = window.location.hash.slice(1)
   if (h === "about") return { kind: "about" }
-  if (h === "articles") return { kind: "articles" }
+  // Writing was first published as #articles; links to that still work.
+  if (h === "writing" || h === "articles") return { kind: "writing" }
   if (CASE_STUDIES[h]) return { kind: "case", id: h }
   return { kind: "work" }
 }
@@ -58,7 +59,7 @@ export function Landing() {
     window.scrollTo(0, 0)
   }
 
-  /* Work, About and Articles share a slim row of small pills over one
+  /* Work, About and Writing share a slim row of small pills over one
      rounded grey panel. Project pages have a header of their own; the
      panel's CSS keys off data-layout so it never reaches them. */
   const panel = page.kind !== "case"
@@ -76,7 +77,7 @@ export function Landing() {
       <div className="flex min-h-screen flex-col overflow-x-clip bg-[var(--page)] font-sans text-foreground">
         <TopRow tab={page.kind} onTab={changeTab} />
         <div className="panel-surface flex flex-1 flex-col">
-          {page.kind === "about" ? <About /> : page.kind === "articles" ? <Articles /> : <Home onOpen={openProject} />}
+          {page.kind === "about" ? <About /> : page.kind === "writing" ? <Articles /> : <Home onOpen={openProject} />}
         </div>
         <WeatherLayer />
       </div>

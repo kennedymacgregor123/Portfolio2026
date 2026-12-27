@@ -1,5 +1,5 @@
 /*
- * The top row on Work, About and Articles: one slim line of small glass
+ * The top row on Work, About and Writing: one slim line of small glass
  * pills. The name and Montréal's clock on the left, the tabs centred, the
  * view switch and the theme on the right. On phones the tabs and the theme
  * fold into a menu, the clock goes, and the view switch floats at the foot
@@ -55,11 +55,11 @@ function WavingHand() {
   )
 }
 
-export type Tab = "work" | "about" | "articles"
+export type Tab = "work" | "about" | "writing"
 const TABS: { value: Tab; label: string }[] = [
   { value: "work", label: "Work" },
   { value: "about", label: "About" },
-  { value: "articles", label: "Articles" },
+  { value: "writing", label: "Writing" },
 ]
 
 function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {

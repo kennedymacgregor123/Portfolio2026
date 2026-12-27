@@ -1,7 +1,7 @@
 import "./articles.css"
 
 /**
- * Articles: writing about the work, one card per piece. Each card has a
+ * The Writing tab: articles about the work, one card per piece. Each card has a
  * picture of what the piece is about and links out to where it was published.
  */
 type Article = {
@@ -31,7 +31,7 @@ export function Articles() {
   return (
     <main className="about-page view-in flex flex-1 justify-center px-7 sm:px-6">
       <div className="w-full max-w-[38rem]">
-        <h1 className="sr-only">Articles</h1>
+        <h1 className="sr-only">Writing</h1>
         <ul className="flex flex-col gap-5">
           {ARTICLES.map((a) => (
             <li key={a.href}>

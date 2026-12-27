@@ -107,11 +107,6 @@ html[data-theme="dark"] .article-card {
 .article-ui .u-bars small { color: #8a8a86; }
 .article-ui .is-best small { color: #1d1d1b; font-weight: 600; }
 
-.article-seam {
-  position: absolute; top: 0; bottom: 0; left: var(--seam); width: 2px; margin-left: -1px;
-  background: #cfcfcd;
-}
-
 .article-body { padding: 22px 24px 24px; }
 .article-title {
   font-family: "Inter Display", "Inter Variable", sans-serif;

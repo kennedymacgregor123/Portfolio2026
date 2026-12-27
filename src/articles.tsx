@@ -197,7 +197,6 @@ function CanvasToCode() {
           <Parts />
         </div>
       </div>
-      <span className="article-seam" />
     </div>
   )
 }

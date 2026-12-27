@@ -227,7 +227,15 @@ export function ThemeToggle({
             onClick={() => onChange(id)}
             className={`mode-option ${on ? "is-active" : ""}`}
           >
-            <Icon className="size-[15px]" strokeWidth={1.8} aria-hidden />
+            <Icon className="size-[15px]" strokeWidth={1.8} aria-hidden>
+              {/* Two stars that come out beside the moon on hover. */}
+              {id === "dark" && (
+                <>
+                  <path className="theme-star" d="M16.6 2.8 17.6 5.8 20.6 6.8 17.6 7.8 16.6 10.8 15.6 7.8 12.6 6.8 15.6 5.8Z" />
+                  <circle className="theme-star" cx="21.6" cy="2.4" r="1.2" />
+                </>
+              )}
+            </Icon>
             {named && <span>{name}</span>}
           </button>
         )

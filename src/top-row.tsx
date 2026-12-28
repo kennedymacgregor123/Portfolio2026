@@ -55,14 +55,38 @@ function WavingHand() {
   )
 }
 
+/* The card opens by itself once per visit to the home page: after the loader
+   has lifted, and for long enough to read. */
+const GREET_AFTER_MS = 700
+const GREET_FOR_MS = 5000
+let greeted = false
+
 /**
  * The name, with a small card under it saying who this is. Hovering or
  * tabbing to the name opens the card, and a click goes home to Work. On a
  * phone or any touch screen a tap opens and closes the card instead: Work is
- * in the menu there.
+ * in the menu there. On arriving at the home page (`greet`) the card is
+ * already open, and goes after a few seconds unless it's being hovered.
  */
-function Name({ onHome }: { onHome: () => void }) {
+function Name({ greet, onHome }: { greet: boolean; onHome: () => void }) {
   const [open, setOpen] = useState(false)
+  const leaveTimer = useRef<number | undefined>(undefined)
+  useEffect(() => {
+    if (!greet || greeted) return
+    const arrive = window.setTimeout(() => {
+      greeted = true
+      setOpen(true)
+      leaveTimer.current = window.setTimeout(() => setOpen(false), GREET_FOR_MS)
+    }, GREET_AFTER_MS)
+    return () => window.clearTimeout(arrive)
+  }, [greet])
+  /* Once the visitor hovers, tabs to or taps the name, the card is theirs to
+     open and close. */
+  const takeOver = () => {
+    greeted = true
+    window.clearTimeout(leaveTimer.current)
+  }
+  useEffect(() => () => window.clearTimeout(leaveTimer.current), [])
   const spot = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -83,12 +107,21 @@ function Name({ onHome }: { onHome: () => void }) {
     <div
       ref={spot}
       className={`name-spot ${open ? "is-open" : ""}`}
-      onPointerEnter={(e) => hovers(e) && setOpen(true)}
+      onPointerDown={takeOver}
+      onPointerEnter={(e) => {
+        if (!hovers(e)) return
+        takeOver()
+        setOpen(true)
+      }}
       onPointerLeave={(e) => hovers(e) && setOpen(false)}
     >
       <a
         href="#"
-        onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
+        onFocus={(e) => {
+          if (!e.currentTarget.matches(":focus-visible")) return
+          takeOver()
+          setOpen(true)
+        }}
         onBlur={() => setOpen(false)}
         onClick={(e) => {
           e.preventDefault()
@@ -231,7 +264,7 @@ export function TopRow({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
     <>
       <header className="top-row">
         <div className="top-row-start">
-          <Name onHome={() => onTab("work")} />
+          <Name greet={work} onHome={() => onTab("work")} />
         </div>
         <Tabs tab={tab} onTab={onTab} />
         <div className="top-row-end">

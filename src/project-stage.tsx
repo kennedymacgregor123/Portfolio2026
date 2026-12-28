@@ -1,5 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react"
-import { ChevronDown, ChevronUp } from "lucide-react"
+import { ChevronLeft, ChevronRight } from "lucide-react"
+
+import "./project-stage.css"
 
 import { PROJECTS, type OpenProject, type Project } from "./projects"
 
@@ -46,9 +48,25 @@ function Rail({ index, onPick, horizontal = false }: { index: number; onPick: (i
   )
 }
 
+/** Steps to the project before or after. */
+function Arrow({ dir, onStep }: { dir: 1 | -1; onStep: (d: 1 | -1) => void }) {
+  const next = dir === 1
+  const Icon = next ? ChevronRight : ChevronLeft
+  return (
+    <button
+      type="button"
+      aria-label={next ? "Next project" : "Previous project"}
+      onClick={() => onStep(dir)}
+      className={`stage-arrow float-glass ${next ? "is-next" : "is-prev"}`}
+    >
+      <Icon strokeWidth={1.8} aria-hidden />
+    </button>
+  )
+}
+
 /**
  * The projects one at a time, in a single frame that fits the screen. The
- * rail, the arrow keys, the scroll wheel over the hero and a sideways swipe
+ * rail, the arrows, the arrow keys, the scroll wheel over the hero and a sideways swipe
  * all move between them.
  */
 export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
@@ -197,14 +215,23 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
       </div>
 
       {!wide && (
-        <div className="flex justify-center pb-5">
+        <div className="flex items-center justify-center gap-4 pb-5">
+          <Arrow dir={-1} onStep={step} />
           <Rail index={index} onPick={pick} horizontal />
+          <Arrow dir={1} onStep={step} />
         </div>
       )}
 
       {/* The caption, centred under the project. Keyed by project, so each
-          change fades the new words in. */}
-      <div key={project.id} className="stage-caption view-in flex justify-center px-3 text-center sm:px-0 sm:pb-10">
+          change fades the new words in; the arrows stay put outside it. */}
+      <div className="stage-caption">
+      {wide && (
+        <>
+          <Arrow dir={-1} onStep={step} />
+          <Arrow dir={1} onStep={step} />
+        </>
+      )}
+      <div key={project.id} className="view-in flex justify-center px-3 text-center sm:px-0 sm:pb-10">
         <a href={project.href} onClick={(e) => onOpen(e, project.href)} className="project-caption block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground">
           <h2 className="project-title">
             <span className="relative whitespace-nowrap">
@@ -216,6 +243,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
           </h2>
           <p className="project-blurb mx-auto mt-1 max-w-[34rem] text-balance">{project.blurb}</p>
         </a>
+      </div>
       </div>
     </div>
   )

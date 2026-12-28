@@ -1,0 +1,46 @@
+/* The carousel's arrows: small glass buttons, either side of the project's
+   title on wide screens and of the thumbnails on phones. */
+.stage-arrow {
+  display: grid;
+  flex: none;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border-radius: 999px;
+  color: #7a7a77;
+  cursor: pointer;
+  transition: color 200ms ease;
+}
+.stage-arrow svg {
+  width: 13px;
+  height: 13px;
+  transition: translate 200ms cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.stage-arrow:focus-visible { outline: 2px solid #0f0f0f; outline-offset: 2px; }
+html[data-theme="dark"] .stage-arrow { color: #92928c; }
+html[data-theme="dark"] .stage-arrow:focus-visible { outline-color: var(--ink-1); }
+@media (hover: hover) {
+  .stage-arrow:hover { color: #0f0f0f; }
+  html[data-theme="dark"] .stage-arrow:hover { color: var(--ink-1); }
+  .stage-arrow.is-prev:hover svg { translate: -1px 0; }
+  .stage-arrow.is-next:hover svg { translate: 1px 0; }
+}
+
+/* By the title they hold still whatever its length, clear of the longest
+   one and its chevron, on the line of the title. */
+@media (min-width: 640px) {
+  .stage-caption .stage-arrow { position: absolute; z-index: 1; top: -2px; left: 50%; }
+  .stage-caption .stage-arrow.is-prev { margin-left: -124px; }
+  .stage-caption .stage-arrow.is-next { margin-left: 96px; }
+  .stage-caption .project-blurb { margin-top: 8px; }
+}
+
+/* On phones: 36px to look at, 44 to tap. */
+@media (max-width: 639px) {
+  .stage-arrow { position: relative; width: 36px; height: 36px; }
+  .stage-arrow::after { content: ""; position: absolute; inset: -5px; }
+  .stage-arrow svg { width: 15px; height: 15px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .stage-arrow svg { transition: none; }
+}

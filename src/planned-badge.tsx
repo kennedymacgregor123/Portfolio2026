@@ -989,7 +989,7 @@ function Radio({ on }: { on: boolean }) {
 /** What each kind of added context is called in the prototype. */
 const EXTRA_NAMES = {
   link: ["planned.com/live/speakers", "planned.com/live/venue", "Sponsor site"],
-  images: ["Venue photos (8)", "Speaker headshots (12)", "Last year's event (24)"],
+  images: ["Venue photos (8)", "Speaker headshots (12)", "Last year’s event (24)"],
   file: ["Brand guidelines.pdf", "Sponsor logos.pdf", "Signage spec.pdf"],
 } as const
 type ExtraKind = keyof typeof EXTRA_NAMES
@@ -1507,9 +1507,9 @@ export function PlannedBadge({
                   <span className="text-[11.5px]" style={{ color: MUTED }}>Waiting for your brand</span>
                 </div>
                 <div className="mt-3 rounded-[10px] px-3.5 py-3" style={{ background: PANEL }}>
-                  <div className="text-[13px] font-medium">I don&apos;t know this event&apos;s brand yet</div>
+                  <div className="text-[13px] font-medium">I don’t know this event’s brand yet</div>
                   <p className="mt-0.5 text-[12px] leading-snug" style={{ color: MUTED }}>
-                    Point me to your website or add a logo, and I&apos;ll have three styles ready. I&apos;ll also pick it up on my own once your event site is live.
+                    Point me to your website or add a logo, and I’ll have three styles ready. I’ll also pick it up on my own once your event site is live.
                   </p>
                   <div className="mt-2.5 flex flex-wrap gap-2">
                     <button
@@ -1929,7 +1929,7 @@ export function PlannedBadge({
                             "The soft, airy light",
                             <span key="i" className="size-[18px] rounded-[4px]" style={{ background: "linear-gradient(135deg,#9FB3B6,#E6DDB2 55%,#AFDBD0)" }} />,
                           ],
-                          ["type", "Geist", "The brand's type, for names", <span key="i" className="text-[11px] font-semibold">Aa</span>],
+                          ["type", "Geist", "The brand’s type, for names", <span key="i" className="text-[11px] font-semibold">Aa</span>],
                         ] as const
                       ).filter(([k]) => !removed.includes(k)).map(([k, name, took, icon]) => (
                         <div key={k} className="flex items-center gap-3 px-3 py-2.5">
@@ -2241,7 +2241,7 @@ export function PlannedBadge({
 
             <Card className="flex flex-col gap-3 p-4">
               <div className="text-[13px]" style={{ color: MUTED }}>Badge content</div>
-              <Toggle on={showName} onClick={() => setShowName((v) => !v)} label="Guest's full name" />
+              <Toggle on={showName} onClick={() => setShowName((v) => !v)} label="Guest’s full name" />
               <Toggle on={showCompany} onClick={() => setShowCompany((v) => !v)} label="Company" />
             </Card>
 

@@ -339,7 +339,7 @@ export function CitedReport({
             <QuoteClaim kind="quote" {...shared}>
               told us they rebuild the pipeline number by hand every single month.
             </QuoteClaim>{" "}
-            It's part of a wider pattern:{" "}
+            It’s part of a wider pattern:{" "}
             <Mark kind="count" figure {...shared}>
               12 accounts
             </Mark>{" "}

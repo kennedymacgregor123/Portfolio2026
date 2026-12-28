@@ -37,12 +37,12 @@ const POSTS: Post[] = [
         Watched <em>The Odyssey</em>
       </>
     ),
-    text: "Odysseus's long, monster-filled journey home after the Trojan War, back across the sea to Ithaca.",
+    text: "Odysseus’s long, monster-filled journey home after the Trojan War, back across the sea to Ithaca.",
     icon: <PosterIcon />,
   },
   {
     title: "Furnishing my new apartment",
-    text: "Current state: the second room is where all the boxes I haven't unpacked are living. The complicated furniture, at least, is all built.",
+    text: "Current state: the second room is where all the boxes I haven’t unpacked are living. The complicated furniture, at least, is all built.",
     icon: <ChairIcon />,
   },
   {
@@ -82,7 +82,7 @@ export function AboutFeed({ start }: { start: boolean }) {
   return (
     <ul
       ref={listRef}
-      aria-label="What I'm up to"
+      aria-label="What I’m up to"
       className={`about-feed mt-16 flex flex-col gap-3 ${start ? "feed-deck feed-go" : "opacity-0"}`}
       style={{ animationDelay: `${delay}ms` }}
     >

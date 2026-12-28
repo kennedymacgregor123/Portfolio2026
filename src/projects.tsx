@@ -28,7 +28,7 @@ export const PROJECTS: Project[] = [
     id: "artifacts",
     title: "Artifacts",
     blurb:
-      "Made recurring reporting effortless by generating tailored, template-backed reports users can customize, share, and regenerate on demand.",
+      "Recurring reports that keep the same shape every time, built from templates people can customize and share.",
     href: "#artifacts",
     hero: <ReportUIHero />,
   },
@@ -36,7 +36,7 @@ export const PROJECTS: Project[] = [
     id: "citations",
     title: "Citations",
     blurb:
-      "Enabled transparent verification by adding citation cards to every number, quote, and derived figure.",
+      "Citation cards that show where every number, quote, and derived figure in a report came from.",
     href: "#citations",
     hero: <CitationsHero />,
     preview: <CitationsHero compact />,
@@ -44,7 +44,7 @@ export const PROJECTS: Project[] = [
   {
     id: "planned-badges",
     title: "Planned Badges",
-    blurb: "A concept for Planned: designing for an agentic world, where on-brand badges are drafted before you ask.",
+    blurb: "A concept for Planned, where on-brand event badges are drafted before you ask.",
     href: "#planned-badges",
     hero: <PlannedHero />,
   },

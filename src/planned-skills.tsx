@@ -33,7 +33,7 @@ const SKILLS: Skill[] = [
     name: "Read the note",
     file: "read-note",
     icon: FileText,
-    runs: "When the organiser asks for a change.",
+    runs: "When the organizer asks for a change.",
     does: "Turns a short note into direction for the next round of drafts: the mood, how formal it is, and anything that has to stay.",
     found: [
       { label: "Note", value: "“Warmer, like a launch at golden hour.”" },
@@ -49,7 +49,7 @@ const SKILLS: Skill[] = [
     file: "comb-website",
     icon: Globe,
     runs: "As soon as the event has a website, before anyone opens Badges.",
-    does: "Reads a site's pages and styles to find its motifs, themes, colours, patterns and type, and how often each one appears.",
+    does: "Reads a site’s pages and styles to find its motifs, themes, colours, patterns and type, and how often each one appears.",
     found: [
       { label: "Motifs", value: "Hazy evening skies, soft grey cloud" },
       { label: "Patterns", value: "Feathered mint paint, heavy grain" },
@@ -65,7 +65,7 @@ const SKILLS: Skill[] = [
     file: "read-image",
     icon: ImageIcon,
     runs: "As event photos and brand images are added to Planned.",
-    does: "Looks at a picture for its palette, texture, composition and mood, so a photo or last year's badge can steer the look.",
+    does: "Looks at a picture for its palette, texture, composition and mood, so a photo or last year’s badge can steer the look.",
     found: [
       { label: "Picture", value: "last-years-badge.jpg" },
       { label: "Palette", swatches: ["#9CC6E0", "#C2E0E1", "#FFDBA6", "#F7C486"] },
@@ -85,7 +85,7 @@ const SKILLS: Skill[] = [
       { label: "One idea each", value: "One motif per badge, never all of them at once" },
       { label: "Person first", value: "Artwork sits behind the name, never over it" },
       { label: "Real choices", value: "Three distinct directions, not three tints of one" },
-      { label: "Restraint", value: "Cut anything that doesn't help the badge read" },
+      { label: "Restraint", value: "Cut anything that doesn’t help the badge read" },
     ],
   },
   {
@@ -94,7 +94,7 @@ const SKILLS: Skill[] = [
     name: "Accessibility",
     file: "check-accessibility",
     icon: ShieldCheck,
-    runs: "On every draft, before the organiser sees it.",
+    runs: "On every draft, before the organizer sees it.",
     does: "Checks each draft and sends back any that fail, so whatever is proposed stays readable for everyone, in the hall and in print.",
     found: [
       { label: "Golden hour", value: "Name 8.7:1, details 5.8:1 on the warmest part of the sky · AA and above" },

@@ -13,12 +13,17 @@ import { BlurInText, length, type Run } from "./blur-in-text"
 const BIO: Run[][] = [
   [
     {
-      text: "Senior Product Designer specializing in shaping and building AI features that sit on top of dense, layered data.",
+      text: "Senior product designer with a specialization in AI features for complex, data-heavy products.",
     },
   ],
   [
     {
-      text: "I design in code, which allows me to prototype early, test ideas under realistic conditions, and refine every detail with precision. My current focus is trust and reliability: designing products that people can understand, verify, and depend on.",
+      text: "My work explores how AI earns people’s trust, from the way it presents information to how much control it gives them.",
+    },
+  ],
+  [
+    {
+      text: "Recently I’ve shifted to designing in code, which lets me prototype early, test ideas under realistic conditions, and spend more time on the details.",
     },
   ],
 ]

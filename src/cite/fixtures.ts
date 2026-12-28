@@ -104,7 +104,7 @@ export const connectorNative: Citation = {
     live: { value: 8_613, on: "2026-09-17" },
     cited: { value: 8_420, on: "2026-09-12" },
   },
-  note: "Taken as-is from Amplitude's weekly active accounts chart. The metric engine never touches this number.",
+  note: "Taken as-is from Amplitude’s weekly active accounts chart. The metric engine never touches this number.",
   chips: [{ kind: "timeframe", label: "Week to 2026-09-12" }],
   sources: [AMPLITUDE],
 }

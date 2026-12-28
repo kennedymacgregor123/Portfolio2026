@@ -74,7 +74,7 @@ const BEFORE = [
 ]
 
 const AFTER = [
-  "The region's second half opened slower than the first, with July bookings soft across mid-market and two large renewals slipping into the following month. Both closed in August, and the team rebuilt coverage faster than the plan assumed. Partner-sourced deals made up a larger share than in any quarter this year, and most of them came through the two resellers onboarded in spring.",
+  "The region’s second half opened slower than the first, with July bookings soft across mid-market and two large renewals slipping into the following month. Both closed in August, and the team rebuilt coverage faster than the plan assumed. Partner-sourced deals made up a larger share than in any quarter this year, and most of them came through the two resellers onboarded in spring.",
   "Expansion carried more of the number than new logos did, so the forecast leans on renewals landing on time. Meetings booked rose for the third month in a row, and the gap between first call and proposal narrowed by almost a week. Sales cycles in the enterprise segment are still running long, mostly on security review.",
   "The risk sits in three late-stage deals that share a single procurement path, and the team has already started the reviews that held them up last year. If those land, the region enters the new year with the strongest coverage it has carried since the territory was split, and hiring for the second half can start on plan.",
 ]

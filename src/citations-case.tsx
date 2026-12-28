@@ -188,7 +188,7 @@ function DriftExample() {
         </ScribbleNote>
       )}
       <ScribbleNote target={null} className="bottom-0 left-0 !rotate-[-2deg] !text-[19px]">
-        The card is live. The report isn't.
+        The card is live. The report isn’t.
       </ScribbleNote>
     </div>
   )
@@ -204,7 +204,7 @@ function DriftExample() {
 export const CITATIONS_CASE: CaseStudy = {
   title: "Citations",
   summary:
-    "Enabled transparent verification by adding citation cards to every number, quote, and derived figure.",
+    "Citation cards that show where every number, quote, and derived figure in a report came from.",
   facts: [
     { label: "Company", value: "Vasco" },
     { label: "Role", value: "Senior Product Designer" },
@@ -218,8 +218,8 @@ export const CITATIONS_CASE: CaseStudy = {
       label: "Problem",
       title: "Plenty of numbers, no receipts",
       blurb: [
-        "Vasco generates reports for go-to-market teams: pipeline, win rates, what customers are saying. Before this work, every figure in them arrived on its own. There were no citations, so there was no way to see where a number came from, what it counted, or whether it was right.",
-        "That matters more with AI than without it. A language model can produce an answer that is fluent, specific and confidently wrong, and on the page it looks exactly like one that's right. Picture showing your CFO a report you generated, and being asked where a number came from. You have no answer. One unexplained number is enough to make them doubt the rest.",
+        "Vasco’s reports gave go-to-market teams their pipeline, their win rates and what customers were saying. Before this work, every figure in them arrived on its own. There were no citations, so there was no way to see where a number came from, what it counted, or whether it was right.",
+        "That matters more with AI than without it. A language model can produce an answer that is fluent, specific and confidently wrong, and on the page it looks exactly like one that’s right. Picture showing your CFO a report you generated, and being asked where a number came from. You have no answer. One unexplained number is enough to make them doubt the rest.",
       ],
       media: {
         kind: "demo",
@@ -233,7 +233,7 @@ export const CITATIONS_CASE: CaseStudy = {
       title: "From how a citation is generated to how it reads",
       blurb: [
         "I owned citations end to end, from how a citation is generated to the card a reader opens to check it, working alongside two engineers. I designed in code: a working prototype tested against real cases, with every decision and its reasoning written down.",
-        "The make-or-break moment was what a citation stores. Snapshotting everything behind every number was too heavy to store, and a live card would drift from the static report around it. Customer Success said they'd rather not ship citations at all than ship that. I pushed for a third option and worked it through with the engineers: a partial snapshot that keeps the accounts behind a number and their values, and links out to the full list.",
+        "The make-or-break moment was what a citation stores. Snapshotting everything behind every number was too heavy to store, and a live card would drift from the static report around it. Customer Success said they’d rather not ship citations at all than ship that. I pushed for a third option and worked it through with the engineers: a partial snapshot that keeps the accounts behind a number and their values, and links out to the full list.",
       ],
       media: {
         kind: "demo",
@@ -247,7 +247,7 @@ export const CITATIONS_CASE: CaseStudy = {
       title: "The card, slot by slot",
       blurb: [
         "Every citation renders the same seven slots, in the same order. A kind of citation fills a slot or leaves it empty; nothing is added and nothing is taken away. That is what lets one card serve a metric, a count, a named account, a quote and a signal.",
-        "The card below is a recreation of the prototype's, with each slot outlined and named, so an empty one is visible rather than missing.",
+        "The card below is a recreation of the prototype’s, with each slot outlined and named, so an empty one is visible rather than missing.",
       ],
       media: {
         kind: "demo",
@@ -277,7 +277,7 @@ export const CITATIONS_CASE: CaseStudy = {
       blurb: [
         "One card for every kind of citation. Rather than design a card per type, I designed a fixed list of seven slots: pager, source, header, description, chips, evidence and call to action. Each kind of citation fills a slot or leaves it empty.",
         "The card agrees with the report. Because each citation snapshots the accounts behind a number and their values, the figure on the card is the figure in the report, and the list underneath adds up to it. The full, detailed account list is one click away rather than stored in every citation.",
-        "Audience is a setting, not a second card. In the app and on a shared link it's the same card: a public reader loses the account names and the deep link, and gets a count instead.",
+        "Audience is a setting, not a second card. In the app and on a shared link it’s the same card: a public reader loses the account names and the deep link, and gets a count instead.",
       ],
       media: {
         kind: "demo",
@@ -293,7 +293,7 @@ export const CITATIONS_CASE: CaseStudy = {
       blurb: [
         "The feature survived its make-or-break moment. The partial snapshot answered the hardest open question, whether a card shows the number as the report cited it or as it is now, in a way Customer Success could stand behind and engineering could build. The prototype also settled what titles a card and what a group of adjacent citations opens, and extended the same seven slots to four new kinds of citation from the context graph (counts, named entities, quotes and signals) without adding a new card for any of them.",
         "The result is a single, documented anatomy, with every decision and its reasoning written down. Every number, quote and derived figure in a report can now point to where it came from, and a reader can check it before they repeat it.",
-        "Adoption was strong from launch. We track citations in Amplitude, both opens of the card and click-throughs to the detailed view, and the most telling signal is a curve that goes down: readers who have already used citations open them less and less over time. Early on, people checked the work. Once the evidence had held up, they stopped needing to. That's the outcome the feature was built for: trust that's earned once and carried forward, rather than re-checked on every number.",
+        "Adoption was strong from launch. We tracked citations in Amplitude, both opens of the card and click-throughs to the detailed view, and the most telling signal was a curve that went down: readers who had already used citations opened them less and less over time. Early on, people checked the work. Once the evidence had held up, they stopped needing to. That was the outcome the feature was built for: trust that’s earned once and carried forward, rather than re-checked on every number.",
       ],
       media: {
         kind: "demo",

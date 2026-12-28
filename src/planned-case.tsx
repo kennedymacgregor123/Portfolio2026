@@ -275,8 +275,8 @@ const ASSUMPTIONS: { area: string; icon: typeof Store; tint: string; text: strin
     area: "Product",
     icon: LayoutTemplate,
     tint: "linear-gradient(135deg, #d6ece9, #c2e0e1)",
-    text: "The badge page doesn't use AI yet, and Planned already holds each event's website, brand and photos.",
-    check: "Confirm with the team what's in flight, and what event data the badge page can reach.",
+    text: "The badge page doesn’t use AI yet, and Planned already holds each event’s website, brand and photos.",
+    check: "Confirm with the team what’s in flight, and what event data the badge page can reach.",
   },
   {
     area: "Business",
@@ -289,29 +289,29 @@ const ASSUMPTIONS: { area: string; icon: typeof Store; tint: string; text: strin
     area: "Behaviour",
     icon: ArrowUpRight,
     tint: "linear-gradient(135deg, #dce8f1, #c9dceb)",
-    text: "Organisers who want a more custom badge sometimes take it to an outside designer or print vendor.",
-    check: "Ask organisers where their last custom badge was made, and what it cost.",
+    text: "Organizers who want a more custom badge sometimes take it to an outside designer or print vendor.",
+    check: "Ask organizers where their last custom badge was made, and what it cost.",
   },
   {
     area: "User",
     icon: Brush,
     tint: "linear-gradient(135deg, #e3eee0, #cfe4d6)",
-    text: "The organiser is creative, but doesn't have the bandwidth to design the badge themselves.",
-    check: "Interview five organisers about who designs their badge, and how long it takes.",
+    text: "The organizer is creative, but doesn’t have the bandwidth to design the badge themselves.",
+    check: "Interview five organizers about who designs their badge, and how long it takes.",
   },
   {
     area: "Market",
     icon: Store,
     tint: "linear-gradient(135deg, #f1e6d6, #ead6bd)",
     text: "There are lots of badge options on the market, so keeping this inside Planned matters.",
-    check: "Map the badge tools and vendors organisers already use.",
+    check: "Map the badge tools and vendors organizers already use.",
   },
   {
     area: "Trust",
     icon: Handshake,
     tint: "linear-gradient(135deg, #e6e9ec, #d6dce1)",
-    text: "Organisers will welcome an agent that drafts before they ask, as long as they choose the final look.",
-    check: "Put ready-made drafts in front of organisers and watch which they keep, steer or reject.",
+    text: "Organizers will welcome an agent that drafts before they ask, as long as they choose the final look.",
+    check: "Put ready-made drafts in front of organizers and watch which they keep, steer or reject.",
   },
 ]
 
@@ -338,7 +338,7 @@ function AssumptionsFigure() {
             </div>
             <p className="mt-3.5 text-[14px] leading-[1.45] font-medium text-[#1d1d1b]">{a.text}</p>
             <p className="mt-auto pt-3 text-[12.5px] leading-[1.45] text-[#6b6b68]">
-              <span className="font-medium text-[#4a4a48]">How I&apos;d check: </span>
+              <span className="font-medium text-[#4a4a48]">How I’d check: </span>
               {a.check}
             </p>
           </li>
@@ -365,13 +365,13 @@ const PRINCIPLES: { icon: typeof Eye; title: string; text: string; where: string
   {
     icon: UserCheck,
     title: "Steer, undo, decide",
-    text: "Nothing is applied or ordered without the organiser. A change is one line away, and the standard badge one click away.",
+    text: "Nothing is applied or ordered without the organizer. A change is one line away, and the standard badge one click away.",
     where: "Ask for changes, and Review order",
   },
   {
     icon: SlidersHorizontal,
     title: "Speak up rarely",
-    text: "Work quietly in the background, and only nudge when something needs the organiser, like an approaching print deadline.",
+    text: "Work quietly in the background, and only nudge when something needs the organizer, like an approaching print deadline.",
     where: "No notifications; the drafts are simply there.",
   },
 ]
@@ -418,7 +418,7 @@ function ManualVsAgent() {
     "Choose a template",
     "Pick colours for each attendee type",
     "Lay out the name, role and company",
-    "Check it's readable",
+    "Check it’s readable",
     "Work out how many to print",
   ]
   const agent = ["Three on-brand drafts are waiting", "Pick one, or ask for a change"]
@@ -460,7 +460,7 @@ function ManualVsAgent() {
           ))}
         </ol>
         <p className="mt-auto pt-4 text-[12px] leading-[1.5] text-[#6b6b68]">
-          The legwork in between still happens. The agent does it ahead of time, using what the platform already knows, and leaves the organiser the one part that needs their judgement.
+          The legwork in between still happens. The agent does it ahead of time, using what the platform already knows, and leaves the organizer the one part that needs their judgement.
         </p>
       </div>
     </div>
@@ -544,7 +544,7 @@ function Timeline({ steps }: { steps: { when: string; text: string; tag?: string
 export const PLANNED_CASE: CaseStudy = {
   title: "Planned Badges",
   summary:
-    "A concept for Planned, and a case for interfaces that are ready for an agentic world: less manual work on repetitive tasks, and an agent that uses context to get there first. Here, on-brand badges are drafted before the organiser asks.",
+    "A concept for Planned that shows what an agent can do with the context it already has: on-brand event badges, drafted before the organizer asks.",
   facts: [
     { label: "Company", value: "Planned (concept)" },
     { label: "Role", value: "Product Designer" },
@@ -558,8 +558,8 @@ export const PLANNED_CASE: CaseStudy = {
       label: "Thesis",
       title: "Interfaces for an agentic world",
       blurb: [
-        "Software is starting to do more of the work, not just hold it. I think our interfaces need to be ready for that: less manual effort, especially on routine tasks, and an agent that uses the context it already has to be one step ahead of the person it's helping.",
-        "Event badges are a small, concrete place to show what that looks like. Designing one by hand takes a string of small, routine decisions. With the context a platform like Planned likely already has, an agent can make the first pass, so the organiser only makes the call that needs them.",
+        "Software is starting to do more of the work, not just hold it. I think our interfaces need to be ready for that: less manual effort, especially on routine tasks, and an agent that uses the context it already has to be one step ahead of the person it’s helping.",
+        "Event badges are a small, concrete place to show what that looks like. Designing one by hand takes a string of small, routine decisions. With the context a platform like Planned likely already has, an agent can make the first pass, so the organizer only makes the call that needs them.",
       ],
       media: {
         kind: "demo",
@@ -572,9 +572,9 @@ export const PLANNED_CASE: CaseStudy = {
       label: "Problem",
       title: "A strong foundation",
       blurb: [
-        "Planned's badge builder already gets the essentials right. Organisers choose a size, a template, a colour per attendee type and what each badge shows. From the outside, the templates seem to put legibility first, which is what a badge needs to do.",
-        "Badges also travel further than most of an event's brand. Having worked events, I've seen people wear them all day: at the sessions, at lunch, at the dinner afterwards. Yet in my experience the badge is often one of the last jobs on an organiser's list, and my guess is most don't have the time to brand it themselves.",
-        "Planned already calls itself the AI operating system for events, and I'm assuming it already holds most of what an agent would need to help: each event's website, brand and photos.",
+        "Planned’s badge builder already gets the essentials right. Organizers choose a size, a template, a colour per attendee type and what each badge shows. From the outside, the templates seem to put legibility first, which is what a badge needs to do.",
+        "Badges also travel further than most of an event’s brand. Having worked events, I’ve seen people wear them all day: at the sessions, at lunch, at the dinner afterwards. Yet in my experience the badge is often one of the last jobs on an organizer’s list, with little time left to brand it.",
+        "Planned already calls itself the AI operating system for events, and I’m assuming it already holds most of what an agent would need to help: each event’s website, brand and photos.",
       ],
       media: {
         kind: "demo",
@@ -587,28 +587,28 @@ export const PLANNED_CASE: CaseStudy = {
     {
       id: "assumptions",
       label: "Assumptions",
-      title: "What I'm assuming going in",
+      title: "What I’m assuming going in",
       blurb: [
-        "As a concept from outside the company, this rests on assumptions I haven't been able to test yet. I've written them down so they can be checked, not taken as given.",
+        "As a concept from outside the company, this rests on assumptions I haven’t been able to test yet. I’ve written them down so they can be checked, not taken as given.",
         "If any of them turn out to be wrong, the design should change with them.",
       ],
       media: {
         kind: "demo",
-        caption: "Six assumptions, none tested yet, and how I'd check each one.",
+        caption: "Six assumptions, none tested yet, and how I’d check each one.",
         node: <AssumptionsFigure />,
       },
     },
     {
       id: "approach",
       label: "Approach",
-      title: "A step ahead of the organiser",
+      title: "A step ahead of the organizer",
       blurb: [
-        "If Planned already knows each event's website, brand and photos, as I'm assuming it does, the agent doesn't need a brief. When the organiser opens Badges, three styles are already drafted, one suggested. The agent drafts once it knows enough of the brand to make three genuinely different styles, and once someone could use them: when the event site goes live, or when the organiser first opens Badges. After that, it waits to be asked. In the prototype, they come from planned.com.",
-        "The organiser stays in control: nothing is applied until they pick a draft, a change is one line away, and names and IDs never move. Everything else works as it does today. The agent also has a print order ready, sized from the guest list, though I don't know how Planned handles printing, so that part is my best guess.",
+        "If Planned already knows each event’s website, brand and photos, the agent doesn’t need a brief. When the organizer opens Badges, three styles are already drafted, one suggested. The agent drafts once it knows enough of the brand to make three genuinely different styles, and once someone could use them: when the event site goes live, or when the organizer first opens Badges. After that, it waits to be asked. In the prototype, they come from planned.com.",
+        "The organizer stays in control: nothing is applied until they pick a draft, a change is one line away, and names and IDs never move. Everything else works as it does today. The agent also has a print order ready, sized from the guest list, though that part depends on how Planned handles printing.",
       ],
       media: {
         kind: "demo",
-        caption: "The prototype: styles already drafted from planned.com when the organiser arrives.",
+        caption: "The prototype: styles already drafted from planned.com when the organizer arrives.",
         interactive: true,
         node: <PageFigure ai />,
         fullPage: "#planned",
@@ -619,7 +619,7 @@ export const PLANNED_CASE: CaseStudy = {
       label: "Principles",
       title: "Prepared, not presumptuous",
       blurb: [
-        "My hunch is that a proactive agent is only welcome if it stays out of the way. These four rules aren't specific to badges; they're how I'd approach any agentic interface, and they're among the first things I'd want to test.",
+        "A proactive agent is only welcome if it stays out of the way. These four rules aren’t specific to badges; they’re how I’d approach any agentic interface, and they’re among the first things I’d want to test.",
       ],
       media: {
         kind: "demo",
@@ -630,10 +630,10 @@ export const PLANNED_CASE: CaseStudy = {
     {
       id: "unsure",
       label: "Unsure",
-      title: "When the agent isn't sure",
+      title: "When the agent isn’t sure",
       blurb: [
-        "I'd expect an agent that comes prepared to sometimes come prepared with the wrong thing. My guess is that brand data is often messy: a low-res logo, colours that drift across a website, an old site that hasn't been updated. And I'd imagine some events won't have a website or brand to work from at all.",
-        "So I've designed the agent to say what it isn't sure about rather than pass a guess off as finished, to ask for the one thing it needs when it has nothing to go on, and to never take away the way out. Whether that's enough to keep organisers' trust is something I'd want to test.",
+        "An agent that comes prepared will sometimes come prepared with the wrong thing. Brand data can be messy: a low-res logo, colours that drift across a website, an old site that hasn’t been updated. Some events won’t have a website or brand to work from at all.",
+        "So I’ve designed the agent to say what it isn’t sure about rather than pass a guess off as finished, to ask for the one thing it needs when it has nothing to go on, and to never take away the way out. Whether that’s enough to keep organizers’ trust is something I’d want to test.",
       ],
       media: {
         kind: "demo",
@@ -656,8 +656,8 @@ export const PLANNED_CASE: CaseStudy = {
       label: "Skills",
       title: "Five skills behind one card",
       blurb: [
-        "The way I picture it, the agent can be a step ahead because its work is split into skills that run in the background, each with one job. Two read what I'm assuming Planned already knows, the event's website and its photos, long before anyone opens Badges. One reads any note the organiser adds. One composes the drafts with a sense of taste, and the last checks every draft for accessibility before anyone sees it.",
-        "My thinking is that splitting it up would let each skill be written, tested and improved on its own, and would make the accessibility check hard to skip: a draft that fails is sent back, not shown.",
+        "The agent can be a step ahead because its work is split into skills that run in the background, each with one job. Two read the event’s website and its photos, long before anyone opens Badges. One reads any note the organizer adds. One composes the drafts with a sense of taste, and the last checks every draft for accessibility before anyone sees it.",
+        "Splitting it up would let each skill be written, tested and improved on its own, and would make the accessibility check hard to skip: a draft that fails is sent back, not shown.",
       ],
       media: {
         kind: "demo",
@@ -668,12 +668,12 @@ export const PLANNED_CASE: CaseStudy = {
     },
     {
       id: "next",
-      label: "What's next",
-      title: "What I'd measure and ship first",
+      label: "What’s next",
+      title: "What I’d measure and ship first",
       blurb: [
-        "I wouldn't ship this all at once. The first step is just the drafts, then steering, and each one should earn the next.",
-        "To know whether it's working, I'd watch whether organisers keep the suggested drafts, how long it takes to reach a finished badge, how often they steer, and how many print orders come through Planned rather than outside vendors. Each ties back to one of the assumptions.",
-        "The biggest open question for me is whether organisers actually want an agent this proactive, or would rather start from a blank template and stay in full control. That's the first thing I'd want to learn, and the answer would shape everything above.",
+        "I wouldn’t ship this all at once. The first step is just the drafts, then steering, and each one should earn the next.",
+        "To know whether it’s working, I’d watch whether organizers keep the suggested drafts, how long it takes to reach a finished badge, how often they steer, and how many print orders come through Planned rather than outside vendors. Each ties back to one of the assumptions.",
+        "The biggest open question for me is whether organizers actually want an agent this proactive, or would rather start from a blank template and stay in full control. That’s the first thing I’d want to learn, and the answer would shape everything above.",
       ],
       media: {
         kind: "demo",
@@ -681,7 +681,7 @@ export const PLANNED_CASE: CaseStudy = {
         node: (
           <Timeline
             steps={[
-              { when: "1. Drafts from the website", text: "Three styles from the event's site, ready when Badges opens. Pick one or keep the standard badge.", tag: "Start here", loud: true },
+              { when: "1. Drafts from the website", text: "Three styles from the event’s site, ready when Badges opens. Pick one or keep the standard badge.", tag: "Start here", loud: true },
               { when: "2. Steering", text: "Ask for changes, add sources, attach pictures, and see how the drafts were made." },
               { when: "3. Beyond badges", text: "The same agent drafts signage, the agenda layout and the event app from the same brand." },
             ]}

@@ -115,7 +115,7 @@ function Name({ onHome }: { onHome: () => void }) {
         <span aria-hidden className="name-card-hand">
           <WavingHand />
         </span>
-        <p id="name-card-text">Designing and building digital products.</p>
+        <p id="name-card-text">Senior product designer specializing in AI features for data-heavy products.</p>
       </div>
     </div>
   )

@@ -574,7 +574,7 @@ const SPECS = {
   Callout: {
     lines: [
       ["component", "callout"],
-      ["use for", "the one finding a reader shouldn't miss"],
+      ["use for", "the one finding a reader shouldn’t miss"],
       ["tone", "caution"],
       ["title", "\"Watch\""],
       ["text", "\"SQL conversion has dropped for the second quarter running…\""],
@@ -1157,7 +1157,7 @@ function ReportFatigue() {
  * starts again. It only runs while it is on screen.
  */
 const PROMPT =
-  "Analyse our ICP across FY2026: revenue health, how win rate is trending, and where we're bottlenecked."
+  "Analyze our ICP across FY2026: revenue health, how win rate is trending, and where we’re bottlenecked."
 const TYPE_AT = 500
 const CHAR_MS = 26
 const TYPED_AT = TYPE_AT + PROMPT.length * CHAR_MS
@@ -1344,7 +1344,7 @@ function PromptToReport() {
 export const ARTIFACTS_CASE: CaseStudy = {
   title: "Artifacts",
   summary:
-    "Made recurring reporting effortless by generating tailored, template-backed reports users can customize, share, and regenerate on demand.",
+    "Recurring reports that keep the same shape every time, built from templates people can customize and share.",
   facts: [
     { label: "Company", value: "Vasco" },
     { label: "Role", value: "Senior Product Designer" },
@@ -1374,7 +1374,7 @@ export const ARTIFACTS_CASE: CaseStudy = {
       label: "My role",
       title: "Designing for an agent, as well as for a person",
       blurb: [
-        "The big challenge was designing for agents: a report the agent generates has to reflect what the user wants to see and the data it's pulling, every time. My answer was to stop the agent from inventing layouts and give it something to build from instead.",
+        "The big challenge was designing for agents: a report the agent generates has to reflect what the user wants to see and the data it’s pulling, every time. My answer was to stop the agent from inventing layouts and give it something to build from instead.",
         "I designed a group of report components an agent could read and pull from: headers, KPI cards, trend and bar charts, tables and callouts. Each one is a fixed, designed piece, so the same kind of data always lands in the same shape, and the user has the whole kit to choose from.",
       ],
       media: {
@@ -1388,7 +1388,7 @@ export const ARTIFACTS_CASE: CaseStudy = {
       label: "For agents",
       title: "Every component, written for the agent to read",
       blurb: [
-        "A component an agent can use has to be described as well as drawn. Each one carries what it's for and the fields it takes, so the agent can match the data it has to the component made for it: a figure a team tracks to a KPI card, a measure over time to a trend chart, a finding to a callout.",
+        "A component an agent can use has to be described as well as drawn. Each one carries what it’s for and the fields it takes, so the agent can match the data it has to the component made for it: a figure a team tracks to a KPI card, a measure over time to a trend chart, a finding to a callout.",
       ],
       media: {
         kind: "demo",
@@ -1402,7 +1402,7 @@ export const ARTIFACTS_CASE: CaseStudy = {
       label: "Templates",
       title: "Templates, so no one starts from a blank page",
       blurb: [
-        "On top of the kit, we created a library of templates: complete reports, built from the same components, for the reports teams ask for most. Users can pull one in as it is, use it for inspiration, or customize it whatever way they want.",
+        "On top of the kit, we created a library of templates: complete reports, built from the same components, for the reports teams asked for most. Users can pull one in as it is, use it for inspiration, or customize it whatever way they want.",
       ],
       media: {
         kind: "demo",
@@ -1416,7 +1416,7 @@ export const ARTIFACTS_CASE: CaseStudy = {
       label: "Key decisions",
       title: "Same shape, fresh numbers",
       blurb: [
-        "Build from a kit, not from scratch. The agent assembles reports from designed components rather than generating layout freely. That's what makes output predictable: the structure is decided once, and every run fills it with new data.",
+        "Build from a kit, not from scratch. The agent assembles reports from designed components rather than generating layout freely. That’s what makes output predictable: the structure is decided once, and every run fills it with new data.",
         "Templates are starting points, not cages. They give users a fast way in and ideas for what a good report contains, but every part of one can be changed, added to or removed.",
         "The user decides what a report is. The kit is shared by the agent and the user, so whatever the user customizes, the agent can regenerate on the next run without losing it.",
       ],
@@ -1432,8 +1432,8 @@ export const ARTIFACTS_CASE: CaseStudy = {
       label: "Outcome",
       title: "Our agents’ favourite thing to make",
       blurb: [
-        "Artifacts became the output our agents produce more than any other, and one of the pillars of the product. It's how much of Vasco's value reaches the people who use it: a report on their own cadence, in the shape they set up, ready to share with their team.",
-        "The kit and the templates did what they were built to do. The same report comes back the same way, run after run, so teams can rely on it and build a habit around it.",
+        "Artifacts became the output our agents produced more than any other, and one of the pillars of the product. Much of Vasco’s value reached people this way: a report on their own cadence, in the shape they set up, ready to share with their team.",
+        "The kit and the templates did what they were built to do. The same report came back the same way, run after run, so teams could rely on it and build a habit around it.",
       ],
       media: {
         kind: "demo",
@@ -1447,8 +1447,8 @@ export const ARTIFACTS_CASE: CaseStudy = {
       label: "Learnings",
       title: "Too consistent for its own good",
       blurb: [
-        "Success brought a new problem. Teams now receive so many generated reports that they've started to tune them out: one report looks much like the next, and most of each is text. We're seeing a kind of AI output fatigue, where the outputs are there but no longer read.",
-        "If I took this on again, I'd design for distinction as well as consistency. Each report would keep its own structure from run to run, but take more of its shape from its subject: components and layouts suited to what it covers, more room to customize by topic, and less text. Reports that look as different as the questions they answer are easier to tell apart, and more likely to be read.",
+        "Reliable reports weren’t always read. Teams received so many that they started to tune them out: one looked much like the next, and most of each was text. It was a kind of AI output fatigue, where the outputs were there but no longer read.",
+        "If I took this on again, I’d design for distinction as well as consistency. Each report would keep its own structure from run to run, but take more of its shape from its subject: components and layouts suited to what it covers, more room to customize by topic, and less text. Reports that look as different as the questions they answer are easier to tell apart, and more likely to be read.",
       ],
       media: {
         kind: "demo",

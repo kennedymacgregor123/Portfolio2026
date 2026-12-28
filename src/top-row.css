@@ -169,7 +169,7 @@ html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(
   top: calc(100% + 8px);
   left: 0;
   width: max-content;
-  max-width: calc(100vw - 2 * var(--gutter));
+  max-width: min(13.5rem, calc(100vw - 2 * var(--gutter)));
   padding: 14px 16px 15px;
   border: 1px solid #fff;
   border-radius: 20px;

@@ -14,6 +14,7 @@ import { ModeSwitch, useMode } from "./home"
 import { useWeather } from "./weather"
 
 const NAME = "Kennedy MacGregor"
+const ROLE = "Product designer"
 
 /**
  * A hand drawn in pen, for the name's easter egg: an open palm and two
@@ -55,38 +56,14 @@ function WavingHand() {
   )
 }
 
-/* The card opens by itself once per visit to the home page: after the loader
-   has lifted, and for long enough to read. */
-const GREET_AFTER_MS = 700
-const GREET_FOR_MS = 5000
-let greeted = false
-
 /**
- * The name, with a small card under it saying who this is. Hovering or
+ * The name and role, with a small card under them saying who this is. Hovering or
  * tabbing to the name opens the card, and a click goes home to Work. On a
  * phone or any touch screen a tap opens and closes the card instead: Work is
- * in the menu there. On arriving at the home page (`greet`) the card is
- * already open, and goes after a few seconds unless it's being hovered.
+ * in the menu there.
  */
-function Name({ greet, onHome }: { greet: boolean; onHome: () => void }) {
+function Name({ onHome }: { onHome: () => void }) {
   const [open, setOpen] = useState(false)
-  const leaveTimer = useRef<number | undefined>(undefined)
-  useEffect(() => {
-    if (!greet || greeted) return
-    const arrive = window.setTimeout(() => {
-      greeted = true
-      setOpen(true)
-      leaveTimer.current = window.setTimeout(() => setOpen(false), GREET_FOR_MS)
-    }, GREET_AFTER_MS)
-    return () => window.clearTimeout(arrive)
-  }, [greet])
-  /* Once the visitor hovers, tabs to or taps the name, the card is theirs to
-     open and close. */
-  const takeOver = () => {
-    greeted = true
-    window.clearTimeout(leaveTimer.current)
-  }
-  useEffect(() => () => window.clearTimeout(leaveTimer.current), [])
   const spot = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -107,21 +84,12 @@ function Name({ greet, onHome }: { greet: boolean; onHome: () => void }) {
     <div
       ref={spot}
       className={`name-spot ${open ? "is-open" : ""}`}
-      onPointerDown={takeOver}
-      onPointerEnter={(e) => {
-        if (!hovers(e)) return
-        takeOver()
-        setOpen(true)
-      }}
+      onPointerEnter={(e) => hovers(e) && setOpen(true)}
       onPointerLeave={(e) => hovers(e) && setOpen(false)}
     >
       <a
         href="#"
-        onFocus={(e) => {
-          if (!e.currentTarget.matches(":focus-visible")) return
-          takeOver()
-          setOpen(true)
-        }}
+        onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
         onBlur={() => setOpen(false)}
         onClick={(e) => {
           e.preventDefault()
@@ -131,7 +99,7 @@ function Name({ greet, onHome }: { greet: boolean; onHome: () => void }) {
           else onHome()
         }}
         className="top-name site-name float-glass"
-        aria-label={NAME}
+        aria-label={`${NAME}, ${ROLE.toLowerCase()}`}
         aria-describedby="name-card-text"
       >
         {/* A little easter egg: on hover the letters hop in a wave, left to
@@ -143,6 +111,7 @@ function Name({ greet, onHome }: { greet: boolean; onHome: () => void }) {
             </span>
           ))}
         </span>
+        <span aria-hidden className="top-role">{ROLE}</span>
       </a>
       <div className="name-card">
         <span aria-hidden className="name-card-hand">
@@ -264,7 +233,7 @@ export function TopRow({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
     <>
       <header className="top-row">
         <div className="top-row-start">
-          <Name greet={work} onHome={() => onTab("work")} />
+          <Name onHome={() => onTab("work")} />
         </div>
         <Tabs tab={tab} onTab={onTab} />
         <div className="top-row-end">
@@ -285,11 +254,12 @@ export function TopRow({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
         </div>
       )}
       {/* The clock floats in a layer of its own, above the weather, which
-          covers the row and everything else. An unseen copy of the name holds
-          its place beside the real one. */}
+          covers the row and everything else. An unseen copy of the name and
+          role holds its place beside the real one. */}
       <div className="top-clock">
         <span className="top-name float-glass" aria-hidden>
           {NAME}
+          <span className="top-role">{ROLE}</span>
         </span>
         <Clock weather={weather} onHover={setSky} />
       </div>

@@ -53,6 +53,9 @@ html[data-layout="panel"] .top-name {
   color: #0f0f0f;
   text-decoration: none;
 }
+/* What the name's owner does, quieter, in the same pill. */
+.top-role { margin-left: 8px; font-weight: 400; color: #6b6b68; }
+html[data-theme="dark"] .top-role { color: #a0a09b; }
 html[data-layout="panel"] :is(.top-row, .top-clock) .corner-pill {
   gap: 5px;
   padding: 0 11px;
@@ -159,6 +162,21 @@ html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(
   html[data-layout="panel"] :is(.top-row, .top-clock) .corner-clock:not(.is-open) .corner-time { display: none; }
   html[data-layout="panel"] :is(.top-row, .top-clock) .corner-clock:not(.is-open) { padding: 0 9px; }
   html[data-layout="panel"] .panel-surface { border-radius: 36px 36px 0 0; }
+}
+
+/* The role comes before the clock: as the window narrows the weather goes,
+   then the time (back on hover), then the clock. Only where even the pill
+   would meet the tabs does the role go, and the clock takes its place. */
+@media (min-width: 900px) and (max-width: 1079px) {
+  html[data-layout="panel"] .top-clock .corner-city { display: none; }
+  html[data-layout="panel"] .top-clock .corner-clock:not(.is-open) .corner-time { display: none; }
+  html[data-layout="panel"] .top-clock .corner-clock:not(.is-open) { padding: 0 9px; }
+}
+@media (min-width: 740px) and (max-width: 899px) {
+  html[data-layout="panel"] .top-clock { display: none; }
+}
+@media (min-width: 640px) and (max-width: 739px) {
+  .top-role { display: none; }
 }
 
 /* The card under the name: who this is, with the hand waving above it. */

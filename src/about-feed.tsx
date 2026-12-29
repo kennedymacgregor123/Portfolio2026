@@ -106,7 +106,7 @@ export function AboutFeed({ start }: { start: boolean }) {
               {p.icon}
             </div>
             <div className="flex min-w-0 flex-col gap-1">
-              <h3 className="about-text !text-[#0f0f0f] font-medium">{p.title}</h3>
+              <h2 className="about-text !text-[#0f0f0f] font-medium">{p.title}</h2>
               <p className="about-text">{p.text}</p>
             </div>
           </div>

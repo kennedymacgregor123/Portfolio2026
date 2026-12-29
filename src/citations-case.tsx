@@ -62,7 +62,7 @@ function AnatomyBreakdown() {
       <ol className="flex flex-col gap-3.5 text-left">
         {SLOT_ORDER.map((slot, i) => (
           <li key={slot} className="grid grid-cols-[1.75rem_1fr] gap-x-2">
-            <span className="tabular-nums text-[12px] leading-[1.6] text-[#a3a3a0]">
+            <span className="tabular-nums text-[12px] leading-[1.6] text-[#62625f]">
               {String(i + 1).padStart(2, "0")}
             </span>
             <div className="flex flex-col gap-0.5">
@@ -154,7 +154,7 @@ function DriftExample() {
       </ScribbleNote>
       <p className="project-title">Pipeline review: EMEA</p>
       <p className="case-text mt-2 !text-[14px]">
-        As of 12 September, EMEA has{" "}
+        As of 2026-09-12, EMEA has{" "}
         <span data-drift-report className="cite-mark is-on tabular-nums">
           37 accounts
         </span>{" "}

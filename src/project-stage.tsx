@@ -17,6 +17,8 @@ const N = PROJECTS.length
    never meets an end. */
 const SLOTS = N * 60
 const MID = SLOTS / 2
+/** The project last in frame, so coming back from a project page finds it there. */
+let lastSlot = MID
 const mod = (n: number) => ((n % N) + N) % N
 /** How far project `i` sits from the centre, the short way round. */
 const offset = (i: number, p: number) => mod(i - p + N / 2) - N / 2
@@ -27,7 +29,7 @@ const reduced = () => window.matchMedia("(prefers-reduced-motion: reduce)").matc
  * A project's hero drawn tiny for the rail: laid out at a comfortable size,
  * then scaled down, so it reads as a miniature of the real thing.
  */
-const THUMB = 46
+const THUMB = 36
 function Thumb({ project }: { project: Project }) {
   const LAYOUT = 280
   return (
@@ -74,15 +76,15 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
   const cards = useRef<(HTMLDivElement | null)[]>([])
   const stepPx = useRef(1)
   const dot = useRef<HTMLSpanElement>(null)
-  const last = useRef<number[]>(PROJECTS.map((_, i) => offset(i, 0)))
-  const [near, setNear] = useState(0)
+  const last = useRef<number[]>(PROJECTS.map((_, i) => offset(i, lastSlot)))
+  const [near, setNear] = useState(() => mod(lastSlot))
   /* Each project plays when it locks in. It is wound back only while out of
      sight, on its way round the far side of the loop. */
   const [plays, setPlays] = useState(() => PROJECTS.map(() => ({ live: false, run: 0 })))
   const tween = useRef(0)
   const goal = useRef<number | null>(null)
   /* The project in frame. Only the visitor moves it: a resize puts it back. */
-  const slot = useRef(MID)
+  const slot = useRef(lastSlot)
   const moved = useRef(false)
   /* Where a swipe began: it turns one project at most. */
   const swipeFrom = useRef<number | null>(null)
@@ -160,13 +162,13 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
     const el = scroller.current!
     cancelAnimationFrame(tween.current)
     goal.current = target
-    slot.current = target
+    slot.current = lastSlot = target
     moved.current = true
     swipeFrom.current = null
-    const from = el.scrollTop
-    const to = target * stepPx.current
+    /* In steps, not pixels: a resize on the way changes the size of a step. */
+    const from = el.scrollTop / stepPx.current
     const done = () => {
-      el.scrollTop = to
+      el.scrollTop = target * stepPx.current
       el.style.scrollSnapType = ""
       goal.current = null
     }
@@ -176,7 +178,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
     const tick = (now: number) => {
       const t = clamp((now - t0) / GLIDE_MS)
       const e = t < 0.5 ? 4 * t * t * t : 1 - (-2 * t + 2) ** 3 / 2
-      el.scrollTop = from + (to - from) * e
+      el.scrollTop = (from + (target - from) * e) * stepPx.current
       if (t < 1) tween.current = requestAnimationFrame(tick)
       else done()
     }
@@ -222,7 +224,13 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
       step(pushed > 0 ? 1 : -1)
       pushed = 0
     }
+    let held = false
+    const onLift = (e: TouchEvent) => {
+      held = e.touches.length > 0
+      if (!held) rest()
+    }
     const onTouch = () => {
+      held = true
       moved.current = true
       cancelAnimationFrame(tween.current)
       goal.current = null
@@ -230,6 +238,20 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
       swipeFrom.current = Math.round(el.scrollTop / stepPx.current)
     }
     let idle = 0
+    /* Once still: note where it is, and finish the turn if a long swipe was
+       stopped short of it. Never while a finger holds it. */
+    const rest = () => {
+      window.clearTimeout(idle)
+      idle = window.setTimeout(() => {
+        if (goal.current !== null || held) return
+        const p = el.scrollTop / stepPx.current
+        const at = Math.round(p)
+        if (Math.abs(p - at) > 0.02) return go(at)
+        slot.current = Math.abs(at - MID) > N * 12 ? MID + mod(at) : at
+        lastSlot = slot.current
+        if (slot.current !== at) el.scrollTop = slot.current * stepPx.current
+      }, 200)
+    }
     const onScroll = () => {
       const want = slot.current * stepPx.current
       if (!moved.current && Math.abs(el.scrollTop - want) > 1) el.scrollTop = want
@@ -239,13 +261,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
         if (Math.abs(by) > 1) el.scrollTop = (from + Math.sign(by)) * stepPx.current
       }
       draw()
-      window.clearTimeout(idle)
-      idle = window.setTimeout(() => {
-        const at = Math.round(el.scrollTop / stepPx.current)
-        if (goal.current !== null) return
-        slot.current = Math.abs(at - MID) > N * 12 ? MID + mod(at) : at
-        if (slot.current !== at) el.scrollTop = slot.current * stepPx.current
-      }, 200)
+      rest()
     }
     const onKey = (e: KeyboardEvent) => {
       if ((e.target as HTMLElement | null)?.closest("input, textarea, [role=radiogroup], nav")) return
@@ -256,17 +272,21 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
     }
     el.addEventListener("wheel", onWheel, { passive: false })
     el.addEventListener("touchstart", onTouch, { passive: true })
+    el.addEventListener("touchend", onLift, { passive: true })
+    el.addEventListener("touchcancel", onLift, { passive: true })
     el.addEventListener("scroll", onScroll, { passive: true })
     window.addEventListener("keydown", onKey)
     return () => {
       el.removeEventListener("wheel", onWheel)
       el.removeEventListener("touchstart", onTouch)
+      el.removeEventListener("touchend", onLift)
+      el.removeEventListener("touchcancel", onLift)
       el.removeEventListener("scroll", onScroll)
       window.removeEventListener("keydown", onKey)
       window.clearTimeout(idle)
       cancelAnimationFrame(tween.current)
     }
-  }, [draw, step])
+  }, [draw, go, step])
 
   /* The rail is mounted only where it shows: a hidden one would leave its
      miniatures measuring a zero-size box. */

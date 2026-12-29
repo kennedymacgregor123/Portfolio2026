@@ -1,5 +1,5 @@
 /*
- * The top row on Work, About and Writing: one slim line of small glass
+ * The top row on every page: one slim line of small glass
  * pills. The name and Montréal's clock on the left, the tabs centred, the
  * view switch and the theme on the right. On phones the tabs and the theme
  * fold into a menu, the clock goes, and the view switch floats at the foot
@@ -14,7 +14,7 @@ import { ModeSwitch, useMode } from "./home"
 import { useWeather } from "./weather"
 
 const NAME = "Kennedy MacGregor"
-const ROLE = "Product designer"
+const ROLE = "Senior product designer"
 
 /**
  * A hand drawn in pen, for the name's easter egg: an open palm and two
@@ -64,6 +64,9 @@ function WavingHand() {
  */
 function Name({ onHome }: { onHome: () => void }) {
   const [open, setOpen] = useState(false)
+  /* Opened by a tap: a layer behind the card then catches the tap that closes
+     it, so it doesn't also open the project underneath. */
+  const [tapped, setTapped] = useState(false)
   const spot = useRef<HTMLDivElement>(null)
   useEffect(() => {
     if (!open) return
@@ -84,19 +87,26 @@ function Name({ onHome }: { onHome: () => void }) {
     <div
       ref={spot}
       className={`name-spot ${open ? "is-open" : ""}`}
-      onPointerEnter={(e) => hovers(e) && setOpen(true)}
+      onPointerEnter={(e) => {
+        if (!hovers(e)) return
+        setTapped(false)
+        setOpen(true)
+      }}
       onPointerLeave={(e) => hovers(e) && setOpen(false)}
     >
+      {open && tapped && <div className="name-card-away" onClick={() => setOpen(false)} />}
       <a
         href="#"
         onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
-        onBlur={() => setOpen(false)}
+        onBlur={() => !tapped && setOpen(false)}
         onClick={(e) => {
           e.preventDefault()
           // A key press has no pointer, and always goes home.
           const pointer = (e.nativeEvent as PointerEvent).pointerType
-          if (pointer && (pointer === "touch" || phone())) setOpen(!open)
-          else onHome()
+          if (pointer && (pointer === "touch" || phone())) {
+            setTapped(true)
+            setOpen(!open)
+          } else onHome()
         }}
         className="top-name site-name float-glass"
         aria-label={`${NAME}, ${ROLE.toLowerCase()}`}
@@ -130,7 +140,10 @@ const TABS: { value: Tab; label: string }[] = [
   { value: "writing", label: "Writing" },
 ]
 
-function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
+/** "page" on the tab's own page; "true" inside a project, which sits under Work. */
+type Current = "page" | "true"
+
+function Tabs({ tab, current, onTab }: { tab: Tab; current: Current; onTab: (t: Tab) => void }) {
   return (
     <nav aria-label="Page" className="top-tabs float-glass">
       {TABS.map((t, i) => {
@@ -139,7 +152,7 @@ function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
           <button
             key={t.value}
             type="button"
-            aria-current={on ? "page" : undefined}
+            aria-current={on ? current : undefined}
             data-tab={t.value}
             onClick={() => onTab(t.value)}
             onKeyDown={(e) => {
@@ -165,7 +178,7 @@ function Tabs({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
  * Escape or picking a page closes it; the theme leaves it open, so the
  * change can be seen behind it.
  */
-function PhoneMenu({ tab, onTab, children }: { tab: Tab; onTab: (t: Tab) => void; children: React.ReactNode }) {
+function PhoneMenu({ tab, current, onTab, children }: { tab: Tab; current: Current; onTab: (t: Tab) => void; children: React.ReactNode }) {
   const [open, setOpen] = useState(false)
   const button = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -207,7 +220,7 @@ function PhoneMenu({ tab, onTab, children }: { tab: Tab; onTab: (t: Tab) => void
             <button
               key={t.value}
               type="button"
-              aria-current={t.value === tab ? "page" : undefined}
+              aria-current={t.value === tab ? current : undefined}
               onClick={() => {
                 setOpen(false)
                 onTab(t.value)
@@ -224,26 +237,27 @@ function PhoneMenu({ tab, onTab, children }: { tab: Tab; onTab: (t: Tab) => void
   )
 }
 
-export function TopRow({ tab, onTab }: { tab: Tab; onTab: (t: Tab) => void }) {
+export function TopRow({ tab, inProject = false, onTab }: { tab: Tab; inProject?: boolean; onTab: (t: Tab) => void }) {
   const [theme, chooseTheme] = useTheme()
   const [mode, chooseMode] = useMode()
   const weather = useWeather()
-  const work = tab === "work"
+  const work = tab === "work" && !inProject
+  const current: Current = inProject ? "true" : "page"
   return (
     <>
       <header className="top-row">
         <div className="top-row-start">
           <Name onHome={() => onTab("work")} />
         </div>
-        <Tabs tab={tab} onTab={onTab} />
+        <Tabs tab={tab} current={current} onTab={onTab} />
         <div className="top-row-end">
-          {/* Only Work has views; elsewhere the switch keeps its place, unseen. */}
+          {/* Only the home page has views; elsewhere the switch keeps its place, unseen. */}
           <div className={`top-modes ${work ? "" : "is-away"}`} aria-hidden={!work || undefined} inert={!work || undefined}>
             <ModeSwitch mode={mode} onChange={chooseMode} />
           </div>
           <ThemeToggle theme={theme} onChange={chooseTheme} />
         </div>
-        <PhoneMenu tab={tab} onTab={onTab}>
+        <PhoneMenu tab={tab} current={current} onTab={onTab}>
           <ThemeToggle theme={theme} onChange={chooseTheme} named />
         </PhoneMenu>
       </header>

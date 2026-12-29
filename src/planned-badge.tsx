@@ -1408,6 +1408,8 @@ export function PlannedBadge({
     setPattern(s.pattern)
   }
 
+  // Inside a case study it sits under a section's own heading.
+  const Title = embedded ? "h3" : "h1"
   return (
     // One window tall: the preview fills the height, and the settings scroll
     // inside their own column, cut off at the window's foot.
@@ -1480,7 +1482,7 @@ export function PlannedBadge({
               cut off at both; the padding only shows at either end of the scroll. */}
           <div className={`flex min-w-0 flex-1 flex-col gap-4 pt-6 pb-6 ${ai ? "tight-cards" : ""} ${embedded ? "overflow-y-auto pr-1" : "xl:overflow-y-auto xl:pr-1"}`}>
             <div className="flex items-center justify-between">
-              <h1 className="text-[22px] font-semibold tracking-[-0.01em]">Badge</h1>
+              <Title className="text-[22px] font-semibold tracking-[-0.01em]">Badge</Title>
               <span className="flex items-center gap-2 text-[13px]" style={{ color: MUTED }}>
                 visible to
                 <span className="flex items-center gap-1.5 rounded-[9px] border px-3 py-1.5 text-[13px]" style={{ borderColor: LINE, color: INK }}>
@@ -2158,7 +2160,7 @@ export function PlannedBadge({
               <div className="mt-3 grid grid-cols-3 gap-2.5">
                 {(
                   [
-                    ["window", "Print window", "Pre-printed color stock"],
+                    ["window", "Print window", "Pre-printed colour stock"],
                     ["band", "Top band", "Clean, high-contrast"],
                     ["big", "Big type", "Maximum legibility"],
                   ] as const
@@ -2188,7 +2190,7 @@ export function PlannedBadge({
             </Card>
 
             <Card className="p-4">
-              <div className="text-[13px]" style={{ color: MUTED }}>Attendee colors</div>
+              <div className="text-[13px]" style={{ color: MUTED }}>Attendee colours</div>
               <div className="mt-3 flex flex-wrap gap-2">
                 {ROLES.map((r) => (
                   <button
@@ -2235,7 +2237,7 @@ export function PlannedBadge({
                 />
               </div>
               <p className="mt-3 text-[12px]" style={{ color: MUTED }}>
-                The color is produced on pre-printed stock. On-site thermal printers add attendee details in black only.
+                The colour is produced on pre-printed stock. On-site thermal printers add attendee details in black only.
               </p>
             </Card>
 

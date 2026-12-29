@@ -119,7 +119,7 @@ function MediaSlot({ media, figure }: { media: Media; figure: number }) {
                   target="_blank"
                   rel="noopener"
                   data-open
-                  className="hidden items-center gap-1.5 rounded-full border sm:inline-flex border-white bg-white/70 py-1 pr-2.5 pl-2 text-[11.5px] tracking-[0.2px] text-[#4a4a4a] no-underline shadow-[0_1px_2px_rgba(15,15,15,0.05)] backdrop-blur-sm transition-colors hover:bg-white"
+                  className="inline-flex items-center gap-1.5 rounded-full border border-white bg-white/70 py-1 pr-2.5 pl-2 text-[11.5px] tracking-[0.2px] text-[#4a4a4a] no-underline shadow-[0_1px_2px_rgba(15,15,15,0.05)] backdrop-blur-sm transition-colors hover:bg-white"
                 >
                   <svg viewBox="0 0 24 24" className="size-3.5 text-[#7a7a77]" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
                     <path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7" />
@@ -169,10 +169,10 @@ function Legend({ sections, active }: { sections: Section[]; active: string }) {
                 aria-current={on ? "true" : undefined}
                 onClick={() => scrollToSection(s.id)}
                 className={`case-legend-item flex w-full items-center gap-2.5 rounded-[8px] px-2.5 py-1.5 text-left transition-colors duration-200 ${
-                  on ? "bg-[#e6e6e3] text-[#0f0f0f]" : "text-[#7a7a77] hover:text-[#0f0f0f]"
+                  on ? "bg-[#e6e6e3] text-[#0f0f0f]" : "text-[#62625f] hover:text-[#0f0f0f]"
                 }`}
               >
-                <span className="tabular-nums text-[11px] text-[#a3a3a0]">
+                <span className="tabular-nums text-[11px] text-[#62625f]">
                   {String(i + 1).padStart(2, "0")}
                 </span>
                 <span className={on ? "font-medium" : ""}>{s.label}</span>
@@ -282,7 +282,7 @@ function SectionDial({ sections, active }: { sections: Section[]; active: string
                   on ? "bg-[#e6e6e3] text-[#0f0f0f]" : "text-[#62625f]"
                 }`}
               >
-                <span className="tabular-nums text-[11px] text-[#82827f]">{String(i + 1).padStart(2, "0")}</span>
+                <span className="tabular-nums text-[11px] text-[#62625f]">{String(i + 1).padStart(2, "0")}</span>
                 <span className={on ? "font-medium" : ""}>{s.label}</span>
               </button>
             </li>
@@ -344,7 +344,37 @@ function NextProjectTile({ next }: { next: NextProject }) {
   )
 }
 
-export function CaseStudyPage({ study, next }: { study: CaseStudy; next?: NextProject }) {
+/** Back to the home page: a chevron and a word or two. */
+function BackLink({ label, onBack, className }: { label: string; onBack: () => void; className: string }) {
+  return (
+    <a
+      href="#"
+      onClick={(e) => {
+        if (e.metaKey || e.ctrlKey || e.shiftKey) return
+        e.preventDefault()
+        onBack()
+      }}
+      aria-label="Back to all work"
+      className={`case-legend group w-fit items-center gap-1.5 rounded-[8px] py-1.5 pr-2.5 pl-1.5 font-medium text-[#0f0f0f] no-underline transition-colors duration-200 hover:bg-[#e6e6e3] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground ${className}`}
+    >
+      <svg
+        viewBox="0 0 16 16"
+        className="size-3.5 text-[#62625f] transition-transform duration-200 group-hover:-translate-x-0.5"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden
+      >
+        <path d="M10 3.5 5.5 8l4.5 4.5" />
+      </svg>
+      {label}
+    </a>
+  )
+}
+
+export function CaseStudyPage({ study, next, onBack }: { study: CaseStudy; next?: NextProject; onBack: () => void }) {
   const [active, setActive] = useState(study.sections[0]!.id)
   const refs = useRef<Record<string, HTMLElement | null>>({})
 
@@ -379,11 +409,14 @@ export function CaseStudyPage({ study, next }: { study: CaseStudy; next?: NextPr
   }, [study.sections])
 
   return (
-    <main className="view-in mx-auto w-full max-w-[64rem] px-7 pt-10 pb-32 sm:px-4">
+    <main className="case-page view-in mx-auto w-full max-w-[64rem] px-7 sm:px-4">
+      {/* Smaller screens: the way back sits over the title. */}
+      <BackLink label="All work" onBack={onBack} className="mb-5 -ml-1.5 flex lg:hidden" />
       <div className="lg:grid lg:grid-cols-[12rem_1fr] lg:gap-12">
         {/* Wide screens: the list beside the content. Phones: the dial at the
             foot of the screen. */}
-        <aside className="case-legend-wrap sticky top-[108px] z-10 hidden self-start lg:block">
+        <aside className="case-legend-wrap sticky top-[88px] z-10 hidden self-start lg:block">
+          <BackLink label={study.title} onBack={onBack} className="mb-3 flex" />
           <Legend sections={study.sections} active={active} />
         </aside>
         <SectionDial sections={study.sections} active={active} />
@@ -396,7 +429,7 @@ export function CaseStudyPage({ study, next }: { study: CaseStudy; next?: NextPr
               <dl className="mt-4 grid grid-cols-[auto_auto] justify-start gap-x-12 gap-y-4 sm:flex sm:flex-wrap">
                 {study.facts.map((f) => (
                   <div key={f.label} className="flex flex-col gap-0.5">
-                    <dt className="project-blurb !text-[13px] !text-[#898889]">{f.label}</dt>
+                    <dt className="project-blurb !text-[13px] !text-[#62625f]">{f.label}</dt>
                     <dd className="project-blurb !text-[#0f0f0f]">{f.value}</dd>
                   </div>
                 ))}
@@ -417,7 +450,7 @@ export function CaseStudyPage({ study, next }: { study: CaseStudy; next?: NextPr
               className="case-section flex flex-col gap-6"
             >
               <div className="flex flex-col gap-3">
-                <p className="tabular-nums text-[13px] text-[#a3a3a0]">
+                <p className="tabular-nums text-[13px] text-[#62625f]">
                   {String(i + 1).padStart(2, "0")} / {s.label}
                 </p>
                 <h2 id={`${s.id}-title`} className="case-heading">

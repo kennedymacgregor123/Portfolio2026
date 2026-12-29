@@ -333,7 +333,7 @@ function AssumptionsFigure() {
               </span>
               <div className="min-w-0 flex-1">
                 <div className="text-[12.5px] font-semibold text-[#1d1d1b]">{a.area}</div>
-                <div className="font-mono text-[10.5px] text-[#9a9a96]">{String(k + 1).padStart(2, "0")}</div>
+                <div className="font-mono text-[10.5px] text-[#62625f]">{String(k + 1).padStart(2, "0")}</div>
               </div>
             </div>
             <p className="mt-3.5 text-[14px] leading-[1.45] font-medium text-[#1d1d1b]">{a.text}</p>
@@ -392,7 +392,7 @@ function PrinciplesFigure() {
               </span>
               <div>
                 <div className="text-[14px] font-medium text-[#1d1d1b]">{p.title}</div>
-                <div className="font-mono text-[10.5px] text-[#9a9a96]">{String(k + 1).padStart(2, "0")}</div>
+                <div className="font-mono text-[10.5px] text-[#62625f]">{String(k + 1).padStart(2, "0")}</div>
               </div>
             </div>
             <p className="mt-3 text-[13.5px] leading-[1.45] text-[#1d1d1b]">{p.text}</p>
@@ -427,12 +427,12 @@ function ManualVsAgent() {
       <div className="flex flex-col rounded-[16px] border bg-white p-4" style={{ borderColor: "var(--fig-line, #ebebe9)" }}>
         <div className="flex items-baseline justify-between">
           <span className="text-[13px] font-medium text-[#1d1d1b]">By hand</span>
-          <span className="text-[11.5px] text-[#9a9a96]">{manual.length} steps</span>
+          <span className="text-[11.5px] text-[#62625f]">{manual.length} steps</span>
         </div>
         <ol className="mt-3 flex flex-col gap-1.5">
           {manual.map((m, k) => (
             <li key={m} className="flex items-center gap-2.5 rounded-[9px] px-2.5 py-[6px] text-[12.5px] text-[#4a4a48]" style={{ background: "var(--fig-panel, #f6f6f4)" }}>
-              <span className="w-[14px] font-mono text-[10.5px] text-[#a3a3a0]">{k + 1}</span>
+              <span className="w-[14px] font-mono text-[10.5px] text-[#62625f]">{k + 1}</span>
               {m}
             </li>
           ))}
@@ -444,7 +444,7 @@ function ManualVsAgent() {
             <AiLabel size={12} />
             With the agent
           </span>
-          <span className="text-[11.5px] text-[#9a9a96]">{agent.length} steps</span>
+          <span className="text-[11.5px] text-[#62625f]">{agent.length} steps</span>
         </div>
         <ol className="mt-3 flex flex-col gap-1.5">
           {agent.map((m, k) => (
@@ -515,8 +515,8 @@ function Timeline({ steps }: { steps: { when: string; text: string; tag?: string
             style={
               // The site's own style: the step to start with in ink, the rest as rings.
               st.loud
-                ? { background: "#1d1d1b", boxShadow: "inset 0 0 0 4px #fff, 0 0 0 1.5px #1d1d1b, 0 0 0 4px #fff" }
-                : { background: "var(--fig-card, #fff)", boxShadow: "inset 0 0 0 1.5px #c9c9c6, 0 0 0 3px #fff" }
+                ? { background: "var(--fig-ink, #1d1d1b)", boxShadow: "inset 0 0 0 4px var(--fig-card, #fff), 0 0 0 1.5px var(--fig-ink, #1d1d1b)" }
+                : { background: "var(--fig-card, #fff)", boxShadow: "inset 0 0 0 1.5px #c9c9c6, 0 0 0 3px var(--fig-ground, #f6f6f5)" }
             }
           />
           <div className="min-w-0 flex-1">

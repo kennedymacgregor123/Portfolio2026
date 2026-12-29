@@ -351,7 +351,7 @@ export function CitedReport({
           </p>
         </div>
         {hint && (
-          <p className="project-blurb mt-5 !text-[12px] !text-[#898889]">
+          <p className="project-blurb mt-5 !text-[12px] !text-[#62625f]">
             Select any marked figure, name or quote to open its citation.
           </p>
         )}

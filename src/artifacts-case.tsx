@@ -604,7 +604,7 @@ function AgentReadable() {
             type="button"
             onClick={() => setTab(k)}
             className={`rounded-[8px] px-2.5 py-1 text-[13px] transition-colors ${
-              k === tab ? "bg-[#e6e6e3] font-medium text-[#0f0f0f]" : "text-[#7a7a77] hover:text-[#0f0f0f]"
+              k === tab ? "bg-[#e6e6e3] font-medium text-[#0f0f0f]" : "text-[#62625f] hover:text-[#0f0f0f]"
             }`}
           >
             {k}
@@ -641,7 +641,7 @@ function AgentReadable() {
                       : "bg-white font-medium text-[#0f0f0f] shadow-[0_1px_2px_rgba(15,15,15,0.06)]"
                     : code
                       ? "text-[#8b93a3] hover:text-white"
-                      : "text-[#7a7a77] hover:text-[#0f0f0f]"
+                      : "text-[#62625f] hover:text-[#0f0f0f]"
                 }`}
               >
                 {v}
@@ -973,7 +973,7 @@ function RecurringRuns() {
             type="button"
             onClick={() => setI(j)}
             className={`rounded-[8px] px-2.5 py-1 text-[13px] whitespace-nowrap tabular-nums transition-colors ${
-              j === i ? "bg-[#e6e6e3] font-medium text-[#0f0f0f]" : "text-[#7a7a77] hover:text-[#0f0f0f]"
+              j === i ? "bg-[#e6e6e3] font-medium text-[#0f0f0f]" : "text-[#62625f] hover:text-[#0f0f0f]"
             }`}
           >
             Week {r.week}

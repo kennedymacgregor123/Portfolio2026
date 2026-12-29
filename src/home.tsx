@@ -161,10 +161,15 @@ function ProjectList({ onOpen }: { onOpen: OpenProject }) {
   }, [hovered])
 
   const onMove = (e: React.MouseEvent) => {
-    // Up and to the right of the cursor, flipped left near the screen's edge.
+    const row = (e.target as HTMLElement).closest(".project-row")?.getBoundingClientRect()
+    if (!row) return
+    // Beside the cursor, flipped left near the screen's edge. Just under the
+    // row, or over it near the foot of the screen, so the row stays readable.
     const w = 360
+    const h = 225
     const x = e.clientX + 28 + w > window.innerWidth ? e.clientX - w - 28 : e.clientX + 28
-    target.current = { x, y: e.clientY - 120 }
+    const y = row.bottom + 12 + h > window.innerHeight ? row.top - h - 12 : row.bottom + 12
+    target.current = { x, y }
   }
 
   return (
@@ -228,7 +233,7 @@ export function Home({ onOpen }: { onOpen: OpenProject }) {
         mode === "carousel" ? "home-fit px-4 sm:px-5 sm:pb-5" : mode === "grid" ? "px-4 sm:px-20 sm:pb-5 lg:pb-[4.5rem]" : "px-4 sm:px-20"
       }`}
     >
-      <h1 className="sr-only">Kennedy MacGregor, product designer: selected work</h1>
+      <h1 className="sr-only">Kennedy MacGregor, senior product designer: selected work</h1>
       {/* The carousel and grid span the window, their controls at its
           edges; the list keeps to the header's width. */}
       <div key={mode} className={`view-in flex w-full flex-1 flex-col ${mode === "list" ? "max-w-[64rem]" : ""}`}>

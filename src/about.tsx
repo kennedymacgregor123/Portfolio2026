@@ -130,6 +130,7 @@ function EmailDialog({ onClose }: { onClose: () => void }) {
     <dialog
       ref={ref}
       onClose={onClose}
+      aria-labelledby="email-dialog-title"
       onClick={(e) => {
         // A click on the backdrop lands on the dialog itself.
         if (e.target === ref.current) ref.current.close()
@@ -138,7 +139,7 @@ function EmailDialog({ onClose }: { onClose: () => void }) {
     >
       {/* Type and colours are the project caption's; the button is the
           Work | About switch's active option. */}
-      <h2 className="project-title">Send an email</h2>
+      <h2 id="email-dialog-title" className="project-title">Send an email</h2>
       <p className="project-blurb mt-1">
         Your email app will open with the recipient already filled in.
       </p>
@@ -166,7 +167,8 @@ export function About() {
     <main className="about-page flex flex-1 justify-center px-7 sm:px-6">
       {/* The bio starts partway down the panel (top-row.css), nearer the
           middle of the screen, with the feed following below. */}
-      <div className="about flex w-full max-w-[38rem] flex-col">
+      <div className="about flex w-full max-w-[34rem] flex-col">
+        <h1 className="sr-only">About</h1>
         {BIO.map((runs, i) => (
           <BlurInText
             key={i}

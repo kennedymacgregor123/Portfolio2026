@@ -1,6 +1,5 @@
-/* The top row and the panel under it, on Work, About and Writing. Scoped
-   to html[data-layout="panel"], which those pages set, so project pages
-   keep their own header. */
+/* The top row and the panel under it, on every page of the site. Scoped to
+   html[data-layout="panel"], which the badge-builder prototypes never set. */
 html[data-layout="panel"] {
   --row-h: 56px;      /* the top row: 32px pills, 12px above and below */
   --gutter: 12px;     /* the row's inset from the window's sides */
@@ -147,6 +146,12 @@ html[data-layout="panel"] .signature { clip-path: inset(2px); }
 /* About's bio starts partway down, towards the middle of the first screen. */
 html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(56px, 21svh, 240px); padding-bottom: 12vh; }
 
+/* A project page: room at the foot for the section dial on smaller screens. */
+html[data-layout="panel"] .panel-surface > main.case-page { padding-top: 36px; padding-bottom: 96px; }
+@media (max-width: 1023px) {
+  html[data-layout="panel"] .panel-surface > main.case-page { padding-top: 24px; padding-bottom: 128px; }
+}
+
 /* Narrower windows: the weather goes first, then the time, leaving the
    clock's face (the time shows on hover, and the sky still fills), so the
    ends keep clear of the centred tabs. */
@@ -162,20 +167,22 @@ html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(
 /* The role comes before the clock: as the window narrows the weather goes,
    then the time (back on hover), then the clock. Only where even the pill
    would meet the tabs does the role go, and the clock takes its place. */
-@media (min-width: 900px) and (max-width: 1079px) {
+@media (min-width: 990px) and (max-width: 1079px) {
   html[data-layout="panel"] .top-clock .corner-city { display: none; }
   html[data-layout="panel"] .top-clock .corner-clock:not(.is-open) .corner-time { display: none; }
   html[data-layout="panel"] .top-clock .corner-clock:not(.is-open) { padding: 0 9px; }
 }
-@media (min-width: 740px) and (max-width: 899px) {
+@media (min-width: 820px) and (max-width: 989px) {
   html[data-layout="panel"] .top-clock { display: none; }
 }
-@media (min-width: 640px) and (max-width: 739px) {
+@media (min-width: 640px) and (max-width: 819px), (max-width: 359px) {
   .top-role { display: none; }
 }
 
 /* The card under the name: who this is, with the hand waving above it. */
 .name-spot { position: relative; }
+/* Behind the name and its card, over everything else, while a tap has it open. */
+.name-card-away { position: fixed; inset: 0; }
 .name-card {
   position: absolute;
   z-index: 1;

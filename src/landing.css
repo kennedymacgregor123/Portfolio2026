@@ -104,37 +104,14 @@ body {
   animation: blur-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
   animation-delay: calc(80ms + var(--i) * 3ms);
 }
-/* The shelf behind the floating bar is solid page colour down to the
-   bar's bottom edge (the shelf's 12px bottom padding stays clear), so
-   content scrolling up is cut off at that line across the whole width and
-   never shows above or behind the bar. */
-.header-shelf {
-  background: linear-gradient(to bottom, var(--page) calc(100% - 12px), transparent calc(100% - 12px));
-}
-
-/* The header bar: frosted glass. The page behind is blurred and brightened
-   under a half tint, so content scrolling under it shows as soft shapes
-   while the text on it keeps its contrast. A soft two-layer shadow lifts it
-   off the page. */
-.site-bar {
-  background: color-mix(in oklab, var(--bar) 50%, transparent);
-  -webkit-backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
-  backdrop-filter: blur(10px) saturate(180%) brightness(1.04);
-  border-color: #fff;
-  box-shadow:
-    0 1px 2px rgba(15, 15, 15, 0.04),
-    0 8px 24px -8px rgba(15, 15, 15, 0.1);
-}
 /* Solid where the blur isn't available, or for anyone who has asked their
    system for less transparency. */
 @supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
-  .site-bar,
   .section-dial {
     background: var(--bar);
   }
 }
 @media (prefers-reduced-transparency: reduce) {
-  .site-bar,
   .section-dial {
     background: var(--bar);
     -webkit-backdrop-filter: none;
@@ -189,7 +166,7 @@ body {
 }
 /* Jumping to a section leaves room for the floating header. */
 .case-section {
-  scroll-margin-top: 120px;
+  scroll-margin-top: 88px;
 }
 /* On phones the legend is a dial floating at the foot of the screen, in the
    header bar's surface: a row of sections that scrolls sideways, snaps each
@@ -222,7 +199,7 @@ body {
   bottom: 0;
   z-index: 29;
   height: calc(47px + max(14px, env(safe-area-inset-bottom)));
-  background: var(--page);
+  background: var(--page-panel);
   pointer-events: none;
 }
 .section-dial-track {
@@ -248,7 +225,7 @@ body {
 }
 @media (max-width: 1023px) {
   .case-section {
-    scroll-margin-top: 100px;
+    scroll-margin-top: 84px;
   }
 }
 
@@ -450,8 +427,9 @@ body {
   font-variation-settings: "opsz" 32;
   font-size: 11.5px;
   letter-spacing: 0.2px;
-  color: #898889;
+  color: #62625f;
 }
+html[data-theme="dark"] .ba-label { color: var(--ink-2); }
 
 /* The card-type wheel: each card with the same soft shadow as elsewhere,
    a little smaller on a narrow screen, where the arrows sit below it. */
@@ -881,6 +859,11 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
   }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .rb-skel { animation: none; }
+  .rb-draw { transition: none !important; }
+}
+
 /* The assistant thinking: a light runs along its label. */
 .rb-thinking {
   background: linear-gradient(90deg, #9aa0aa 35%, #e2e4e8 50%, #9aa0aa 65%);
@@ -1019,7 +1002,7 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
   font-size: 12px;
   line-height: 1.5;
   letter-spacing: 0.01em;
-  color: #898889;
+  color: #62625f;
 }
 .case-fig {
   flex-shrink: 0;
@@ -1042,7 +1025,7 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
 .feed-in {
   animation: feed-in 600ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-.about-feed h3 {
+.about-feed h2 {
   font-family: "Inter Display", "Inter Variable", sans-serif;
   font-variation-settings: "opsz" 32;
 }
@@ -1862,39 +1845,8 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
 }
 
 /* ---------------------------------------------------------------------
-   The four corners: Montréal's time, light and dark, the copyright and a
-   way to say hello, floating in the header's glass at the window's corners.
+   The clock and the light and dark toggle, in the top row's glass.
    --------------------------------------------------------------------- */
-.corners {
-  font-family: "Inter Display", "Inter Variable", sans-serif;
-  font-variation-settings: "opsz" 32;
-}
-.corner {
-  position: fixed;
-  z-index: 30;
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  animation: view-in 500ms cubic-bezier(0.4, 0, 0.2, 1) 200ms both;
-}
-.corner-tl,
-.corner-tr {
-  top: 20px;
-  height: var(--bar-h, 58px);
-}
-.corner-tl { left: 20px; }
-.corner-tr { right: 20px; }
-.corner-bl,
-.corner-br {
-  bottom: max(20px, env(safe-area-inset-bottom));
-}
-.corner-bl { left: 20px; }
-.corner-br { right: 20px; }
-/* The wrappers that move pieces between corners add no box of their own. */
-.corner > :is(.corner-moved, .corner-extra) {
-  display: contents;
-}
-
 .corner-pill {
   display: inline-flex;
   height: 36px;
@@ -1907,9 +1859,6 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
   letter-spacing: 0.2px;
   white-space: nowrap;
   color: #4a4a4a;
-}
-.corner-dim {
-  color: #8a8a87;
 }
 .corner-time {
   font-variant-numeric: tabular-nums;
@@ -1991,26 +1940,6 @@ html[data-theme="dark"] .corner-city { color: var(--ink-3); }
   .corner-city { transition: none; }
 }
 
-.corner-link {
-  text-decoration: none;
-  transition: color 200ms ease, background-color 200ms ease;
-}
-.corner-link:hover {
-  color: #0f0f0f;
-}
-.corner-arrow {
-  color: #8a8a87;
-  transition: translate 250ms cubic-bezier(0.2, 0.8, 0.2, 1), color 200ms ease;
-}
-.corner-link:hover .corner-arrow {
-  translate: 2px -2px;
-  color: currentColor;
-}
-.corner-link:focus-visible {
-  outline: 2px solid #0f0f0f;
-  outline-offset: 2px;
-}
-
 /* Light and dark: the view switch's two-button pill, trimmed to the
    corner pills' height. */
 .theme-switch {
@@ -2019,19 +1948,6 @@ html[data-theme="dark"] .corner-city { color: var(--ink-3); }
 .theme-switch .mode-option {
   width: 28px;
   height: 28px;
-}
-
-/* Desktop only. Wide windows have room beside the header for the top
-   pair, the clock open on hover included; between 1024 and 1359px they
-   move down beside the bottom pair. */
-.corner-moved { display: none !important; }
-@media (max-width: 1359px) {
-  .corner-tl,
-  .corner-tr { display: none; }
-  .corner-moved { display: contents !important; }
-}
-@media (max-width: 1023px) {
-  .corners { display: none; }
 }
 
 /* ---------------------------------------------------------------------
@@ -2085,16 +2001,13 @@ html[data-theme="dark"] .case-media {
 }
 
 /* Glass: a darker tint and a faint edge. */
-html[data-theme="dark"] :is(.site-bar, .float-glass, .section-dial) {
+html[data-theme="dark"] :is(.float-glass, .section-dial) {
   border-color: var(--edge);
   -webkit-backdrop-filter: blur(10px) saturate(160%) brightness(0.9);
   backdrop-filter: blur(10px) saturate(160%) brightness(0.9);
   box-shadow:
     0 1px 2px rgb(0 0 0 / 0.3),
     0 8px 24px -8px rgb(0 0 0 / 0.5);
-}
-html[data-theme="dark"] .site-bar {
-  border-color: var(--edge);
 }
 /* Glass laid over a light figure keeps the light glass. */
 html[data-theme="dark"] .light-island .float-glass {
@@ -2116,9 +2029,6 @@ html[data-theme="dark"] :is(.project-blurb, .about-text, .case-text, .corner-pil
 }
 html[data-theme="dark"] :is(.corner-dim, .corner-arrow) {
   color: var(--ink-3);
-}
-html[data-theme="dark"] .corner-link:hover {
-  color: var(--ink-1);
 }
 
 /* The colour classes the pages use, outside the work. */
@@ -2152,7 +2062,7 @@ html[data-theme="dark"] .mode-option.is-active {
   background: var(--hover);
   color: var(--ink-1);
 }
-html[data-theme="dark"] :is(.mode-option, .stage-thumb-hit, .corner-link):focus-visible {
+html[data-theme="dark"] :is(.mode-option, .stage-thumb-hit):focus-visible {
   outline-color: var(--ink-1);
 }
 html[data-theme="dark"] .stage-thumb-frame {
@@ -2187,6 +2097,9 @@ html[data-theme="dark"] .case-media.border-dashed {
 @layer utilities {
   html[data-theme="dark"] .\!text-\[\#0f0f0f\]:not(:is(.light-island, .hero-slide) *) {
     color: var(--ink-1) !important;
+  }
+  html[data-theme="dark"] .\!text-\[\#62625f\]:not(:is(.light-island, .hero-slide) *) {
+    color: var(--ink-2) !important;
   }
   html[data-theme="dark"] .\!text-\[\#898889\]:not(:is(.light-island, .hero-slide) *) {
     color: var(--ink-3) !important;
@@ -2363,6 +2276,7 @@ html[data-theme="dark"] .case-hero .artifacts-hero .kit-callout {
    used for bars and handles. Inline colours are set per figure with
    CSS variables in their components. */
 html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) {
+  --fig-ground: #141414;
   --fig-canvas: #171717;
   --fig-panel: #1c1c1c;
   --fig-card: #232323;

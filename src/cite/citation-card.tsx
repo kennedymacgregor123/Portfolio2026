@@ -73,7 +73,7 @@ export const SLOT_HOLDS: Record<Slot, string> = {
   source: "Where it comes from: the system’s mark and name, plus a shield once the citation has been checked.",
   header: "The thing being cited: the figure with its name beside it, or just the name when there is no number.",
   pager: "Which source you are looking at when several back the same claim, and arrows to move between them.",
-  description: "A sentence on what it means: the measure’s definition, or how Gama got there when no query exists.",
+  description: "A sentence on what it means: the measure’s definition, or how the agent got there when no query exists.",
   chips: "The scope it holds under: time window, breakdown, filters, and who said it.",
   evidence: "The proof underneath: accounts counted, conversations read, or the transcript around a quote.",
   cta: "A single way onward, labelled with where it takes you.",
@@ -421,13 +421,13 @@ export function CitationCard({
         case "metric":
           return <Cta label="Open in Studio" href={c.studioHref} />
         case "derived":
-          return <Cta label="Ask Gama" />
+          return <Cta label="Ask the agent" />
         case "connector": {
           const src = c.sources.find((s) => s.href !== undefined)
           return src ? (
             <Cta label={`Open in ${src.name}`} href={src.href} />
           ) : (
-            <Cta label="Ask Gama" />
+            <Cta label="Ask the agent" />
           )
         }
         default:

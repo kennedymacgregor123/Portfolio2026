@@ -205,7 +205,7 @@ function Chat() {
         </span>
         <span className="flex items-center gap-[7px] text-[13.5px]" style={{ color: INK }}>
           <MessageSquare strokeWidth={2.25} aria-hidden className="size-[12px] text-[var(--rh-ink-2,#4b5160)]" />
-          Today 10:59 am
+          Today 10:59
           <ChevronDown strokeWidth={2.25} aria-hidden className="size-[8px] text-[var(--rh-faint,#a3a7b0)]" />
         </span>
         <span className="flex items-center gap-[14px]">

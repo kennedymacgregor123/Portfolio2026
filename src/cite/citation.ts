@@ -208,7 +208,7 @@ export function attributionOf(c: Citation): Attribution {
     return { key: "graph", label: "Context graph", mark: "graph", sources: [] }
   }
   if (c.kind === "derived" || c.sources.every((s) => !s.domain)) {
-    return { key: "gama", label: "Gama", mark: "gama", sources: [] }
+    return { key: "gama", label: "Agent", mark: "gama", sources: [] }
   }
   const names = c.sources.map((s) => s.name)
   const label =

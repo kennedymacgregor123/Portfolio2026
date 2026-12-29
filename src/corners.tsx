@@ -1,8 +1,7 @@
 import { useEffect, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
-import { ArrowUpRight, Moon, Sun } from "lucide-react"
+import { Moon, Sun } from "lucide-react"
 
-import { EMAIL } from "./about"
 import { formatTemp, useWeather, type Weather } from "./weather"
 import { WeatherSky } from "./weather-sky"
 
@@ -18,9 +17,8 @@ function startTheme(): Theme {
   return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
 }
 
-/* The theme and the weather sky are small shared stores, so the
-   home page's top row and a project page's corners can both hold the
-   toggle and the clock. */
+/* The theme and the weather sky are small shared stores, so the top row, its
+   phone menu and the weather layer can all read them. */
 let theme: Theme = startTheme()
 let sky = false
 const listeners = new Set<() => void>()
@@ -34,6 +32,8 @@ export function useTheme() {
   const current = useSyncExternalStore(subscribe, () => theme)
   useEffect(() => {
     document.documentElement.dataset.theme = current
+    // The browser's own bar follows the site's choice, not the system's.
+    document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content = current === "dark" ? "#131313" : "#f9f9f7"
   }, [current])
   const choose = (next: Theme) => {
     localStorage.setItem(THEME_KEY, next)
@@ -244,68 +244,9 @@ export function ThemeToggle({
   )
 }
 
-function Copyright() {
-  return (
-    <span className="corner-pill float-glass">
-      <span className="corner-dim">©</span> {new Date().getFullYear()} Kennedy MacGregor
-    </span>
-  )
-}
-
-function SayHello() {
-  return (
-    <a href={`mailto:${EMAIL}`} className="corner-pill corner-link float-glass">
-      Say hello
-      <ArrowUpRight className="corner-arrow size-3.5" strokeWidth={1.8} aria-hidden />
-    </a>
-  )
-}
-
-/** The weather alone, over the whole window, for pages with the top row. */
+/** The weather, over the whole window. */
 export function WeatherLayer() {
   const [theme] = useTheme()
   const weather = useWeather()
   return createPortal(<WeatherSky weather={weather} on={useSky()} theme={theme} />, document.body)
-}
-
-/**
- * On a project page, four small things floating in the window's corners, in the header's glass:
- * Montréal's time top left, light and dark top right, the copyright bottom
- * left and a way to say hello bottom right, on desktop only. Where the
- * window is too narrow to leave room beside the header, the top two drop
- * down to join the bottom pair. Portalled to the body
- * so no transformed ancestor unpins them.
- */
-export function Corners() {
-  const [theme, choose] = useTheme()
-  const weather = useWeather()
-  const sky = useSky()
-  return createPortal(
-    <div className="corners">
-      <WeatherSky weather={weather} on={sky} theme={theme} />
-      <div className="corner corner-tl">
-        <Clock weather={weather} onHover={setSky} />
-      </div>
-      <div className="corner corner-tr">
-        <ThemeToggle theme={theme} onChange={choose} />
-      </div>
-      <div className="corner corner-bl">
-        <span className="corner-moved">
-          <Clock weather={weather} onHover={setSky} />
-        </span>
-        <span className="corner-extra">
-          <Copyright />
-        </span>
-      </div>
-      <div className="corner corner-br">
-        <span className="corner-extra">
-          <SayHello />
-        </span>
-        <span className="corner-moved">
-          <ThemeToggle theme={theme} onChange={choose} />
-        </span>
-      </div>
-    </div>,
-    document.body,
-  )
 }

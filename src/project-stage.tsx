@@ -6,6 +6,8 @@ import "./project-stage.css"
 import { Playing } from "./playing"
 import { PROJECTS, type OpenProject, type Project } from "./projects"
 
+/** The space between the centre card and its neighbours: less on phones. */
+const gap = () => (window.matchMedia("(min-width: 640px) and (min-height: 500px)").matches ? 34 : 14)
 /** How long the glide from one project to the next takes. */
 const GLIDE_MS = 720
 
@@ -115,7 +117,10 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
          title's way until the card is nearly in. */
       c.querySelector<HTMLElement>(".loop-hero")!.style.opacity = String(clamp((0.9 - d) / 0.5))
       const cap = c.querySelector<HTMLElement>(".grid-caption")!
-      cap.style.transform = `translateY(${-(c.offsetHeight - cap.offsetHeight - 26) * clamp(d)}px)`
+      const blurb = cap.querySelector<HTMLElement>(".project-blurb")!
+      const down = blurb.offsetHeight * clamp(-d) - (c.offsetHeight - cap.offsetHeight - 26) * clamp(d)
+      cap.style.transform = `translateY(${down}px)`
+      blurb.style.opacity = cap.querySelector<SVGElement>(".grid-arrow")!.style.opacity = String(clamp(1 - a * 1.6))
     })
     if (wrapped.length) setPlays((s) => s.map((x, i) => (wrapped.includes(i) && x.live ? { live: false, run: x.run + 1 } : x)))
     const r = Math.round(p)
@@ -131,7 +136,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
     const el = scroller.current!
     const fit = () => {
       const c = cards.current[0]!
-      stepPx.current = Math.round(c.offsetHeight * 0.93 + 18)
+      stepPx.current = Math.round(c.offsetHeight * 0.93 + gap())
       el.style.setProperty("--step", `${stepPx.current}px`)
       el.scrollTop = slot.current * stepPx.current
       draw()
@@ -139,7 +144,13 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
     fit()
     const ro = new ResizeObserver(fit)
     ro.observe(el)
-    return () => ro.disconnect()
+    // A caption can change height by itself, as when its font arrives.
+    const captions = new ResizeObserver(draw)
+    el.querySelectorAll(".grid-caption").forEach((c) => captions.observe(c))
+    return () => {
+      ro.disconnect()
+      captions.disconnect()
+    }
   }, [draw])
 
   // A hero wound back is a new element: place it before it is seen.

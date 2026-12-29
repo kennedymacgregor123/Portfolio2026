@@ -1,5 +1,6 @@
 import { createContext, useContext, useEffect, useLayoutEffect, useRef, useState } from "react"
 import { ChevronDown, ChevronRight, ArrowRightToLine, FileText, House, MessageSquare, Share, SquarePen, TrendingDown, TrendingUp, X } from "lucide-react"
+import { Playing } from "./playing"
 
 /*
  * The ReportUI hero, built from the "Deploy" frame in Portfolio '26: the app
@@ -63,11 +64,13 @@ const useT = () => useContext(Clock)
 
 function useBuildClock() {
   const [t, setT] = useState(0)
+  const playing = useContext(Playing)
   useEffect(() => {
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       setT(Number.POSITIVE_INFINITY)
       return
     }
+    if (!playing) return
     const start = performance.now()
     const id = window.setInterval(() => {
       const e = performance.now() - start
@@ -75,7 +78,7 @@ function useBuildClock() {
       if (e > END) window.clearInterval(id)
     }, 40)
     return () => window.clearInterval(id)
-  }, [])
+  }, [playing])
   return t
 }
 

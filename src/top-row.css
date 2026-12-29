@@ -134,13 +134,8 @@ html[data-layout="panel"] .panel-surface {
      blend in (About's signature strip) blends with the panel. */
   --page: var(--page-panel);
 }
-/* The carousel fills it: the row, the panel's top padding, and its foot. */
-html[data-layout="panel"] .home-fit { padding: 20px 24px 0; }
-@media (min-width: 640px) {
-  html[data-layout="panel"] .home-fit .stage-panel {
-    height: max(34rem, calc(100svh - var(--row-h) - 20px));
-  }
-}
+/* The carousel fills it to the edges. */
+html[data-layout="panel"] .home-fit { padding: 0; }
 /* The thumbnails, arrow keys, wheel and swipe move between projects. */
 html[data-layout="panel"] .stage-rail { --thumb: 38px; }
 /* The grid and the list sit in the panel with room at the top. */
@@ -282,12 +277,9 @@ html[data-theme="dark"] .name-card-hand g { stroke: var(--ink-1); }
   html[data-layout="panel"] .top-row .top-name { height: 36px; }
   .name-card { font-size: 15px; }
   html[data-layout="panel"] .panel-surface { border-radius: 28px 28px 0 0; }
-  html[data-layout="panel"] .home-fit { padding: 12px 16px 96px; }
   html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(40px, 13svh, 128px); }
   /* The end of the grid and the list clears the view switch. */
   html[data-layout="panel"]:has(.view-dock) .panel-surface > main:not(.home-fit) { padding-bottom: 112px; }
-  /* The project sits in the middle of a tall phone, not up against the top. */
-  html[data-layout="panel"] .home-fit > div { justify-content: center; }
 
   .top-menu { display: block; position: relative; }
   .top-menu-away { position: fixed; inset: 0; }

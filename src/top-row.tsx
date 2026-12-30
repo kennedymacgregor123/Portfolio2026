@@ -2,8 +2,8 @@
  * The top row on every page: one slim line of small glass
  * pills. The name and Montréal's clock on the left, the tabs centred, the
  * view switch and the theme on the right. On phones the tabs and the theme
- * fold into a menu, the clock goes, and the view switch floats at the foot
- * of the screen, in reach of a thumb.
+ * fold into a menu, and the clock and the view switch go: Work is always the
+ * grid there.
  */
 import { useEffect, useRef, useState } from "react"
 
@@ -261,12 +261,6 @@ export function TopRow({ tab, inProject = false, onTab }: { tab: Tab; inProject?
           <ThemeToggle theme={theme} onChange={chooseTheme} named />
         </PhoneMenu>
       </header>
-      {/* On phones, Work's views float at the foot of the screen. */}
-      {work && (
-        <div className="view-dock">
-          <ModeSwitch mode={mode} onChange={chooseMode} />
-        </div>
-      )}
       {/* The clock floats in a layer of its own, above the weather, which
           covers the row and everything else. An unseen copy of the name and
           role holds its place beside the real one. */}

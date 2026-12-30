@@ -8,7 +8,8 @@ import { fact, PROJECTS, type OpenProject, type Project } from "./projects"
 /*
  * The home page: one frame holding the work. As a carousel it fits the
  * screen, one project at a time; as a grid or a list it grows to hold them
- * all. The switch in the top row picks, and is remembered.
+ * all. The switch in the top row picks, and is remembered. Phones have no
+ * switch and always show the grid.
  */
 
 export type Mode = "carousel" | "grid" | "list"
@@ -31,10 +32,17 @@ function savedMode(): Mode {
 /* The chosen view is a small shared store, so the top row can hold the switch. */
 let current: Mode = savedMode()
 const listeners = new Set<() => void>()
+const phone = window.matchMedia("(max-width: 639px)")
 function subscribe(fn: () => void) {
   listeners.add(fn)
-  return () => listeners.delete(fn)
+  phone.addEventListener("change", fn)
+  return () => {
+    listeners.delete(fn)
+    phone.removeEventListener("change", fn)
+  }
 }
+/* A phone's grid leaves the saved choice alone, for when the window is wider. */
+const shown = (): Mode => (phone.matches ? "grid" : current)
 function changeMode(m: Mode) {
   current = m
   try {
@@ -45,7 +53,7 @@ function changeMode(m: Mode) {
   listeners.forEach((fn) => fn())
 }
 export function useMode() {
-  return [useSyncExternalStore(subscribe, () => current), changeMode] as const
+  return [useSyncExternalStore(subscribe, shown), changeMode] as const
 }
 
 /**

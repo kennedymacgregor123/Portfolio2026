@@ -344,7 +344,11 @@ function NextProjectTile({ next }: { next: NextProject }) {
   )
 }
 
-/** Back to the home page: a chevron and a word or two. */
+/**
+ * Back to the home page: a chevron and a word or two. Over the section list on
+ * wide screens it takes a row's shape, the chevron starting where the numbers
+ * do and the title where the section names do.
+ */
 function BackLink({ label, onBack, className }: { label: string; onBack: () => void; className: string }) {
   return (
     <a
@@ -355,11 +359,11 @@ function BackLink({ label, onBack, className }: { label: string; onBack: () => v
         onBack()
       }}
       aria-label="Back to all work"
-      className={`case-legend group w-fit items-center gap-1.5 rounded-[8px] py-1.5 pr-2.5 pl-1.5 font-medium text-[#0f0f0f] no-underline transition-colors duration-200 hover:bg-[#e6e6e3] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground ${className}`}
+      className={`case-legend group w-fit items-center gap-1.5 rounded-[8px] py-1.5 pr-2.5 pl-1.5 font-medium text-[#0f0f0f] no-underline lg:w-full lg:gap-2.5 lg:px-2.5 transition-colors duration-200 hover:bg-[#e6e6e3] focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-foreground ${className}`}
     >
       <svg
         viewBox="0 0 16 16"
-        className="size-3.5 text-[#62625f] transition-transform duration-200 group-hover:-translate-x-0.5"
+        className="size-3.5 shrink-0 text-[#62625f] transition-transform lg:mr-[4.6px] lg:-ml-1 duration-200 group-hover:-translate-x-0.5"
         fill="none"
         stroke="currentColor"
         strokeWidth="1.8"

@@ -18,6 +18,10 @@ import { Playing } from "./playing"
     curves run parallel. */
 const WIN_W = 1377
 const WIN_H = 820
+/** The window's fade, as how far down it (0 to 1) and how much still shows.
+    Eased at both ends, so it dissolves with no visible line, and the shadow
+    goes with it rather than pooling grey under the foot. */
+const FADE = [[0.62, 1], [0.7, 0.93], [0.77, 0.75], [0.83, 0.5], [0.89, 0.25], [0.95, 0.07], [1, 0]] as const
 /** Where the report sheet's middle sits across the window, for narrow heroes. */
 
 export const INK = "var(--rh-ink, #2d3340)"
@@ -544,7 +548,7 @@ export function ReportUIHero() {
           className={`report-window-fade absolute inset-0 overflow-hidden ${fit.cropped ? "cropped" : ""}`}
           style={
             {
-              "--fade-y": `linear-gradient(to bottom, #000 ${fit.top + WIN_H * fit.scale * 0.76}px, transparent ${fit.top + WIN_H * fit.scale * 0.967}px)`,
+              "--fade-y": `linear-gradient(to bottom, ${FADE.map(([y, a]) => `rgb(0 0 0 / ${a}) ${fit.top + WIN_H * fit.scale * y}px`).join(", ")})`,
             } as React.CSSProperties
           }
         >

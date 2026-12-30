@@ -542,9 +542,9 @@ dd {
    alone lifts it. Drawn large, as the window is scaled to about half size. */
 .report-window {
   --rh-window: #fff;
-  box-shadow:
-    0 12px 40px -6px rgba(15, 15, 15, 0.05),
-    0 40px 140px -10px rgba(15, 15, 15, 0.12);
+  /* Its margin is 44px a side at this scale, so the shadow ends within it
+     rather than being sliced by the card's edge. */
+  box-shadow: var(--window-shadow, 0 10px 24px -4px rgb(15 15 15 / 0.05), 0 26px 52px -10px rgb(15 15 15 / 0.13));
 }
 /* In the next-project tile the window is drawn at about a quarter size, so
    its shadow shrinks to a grey smudge. There it gets one drawn about four
@@ -2195,9 +2195,7 @@ html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-til
   --rh-soft: #2c2c2b;
   box-shadow:
     inset 0 0 0 2px rgb(255 255 255 / 0.1),
-    0 6px 14px rgb(0 0 0 / 0.25),
-    0 20px 56px -4px rgb(0 0 0 / 0.45),
-    0 40px 130px -10px rgb(0 0 0 / 0.6);
+    var(--window-shadow-dark, 0 10px 24px -4px rgb(0 0 0 / 0.3), 0 26px 52px -10px rgb(0 0 0 / 0.55));
 }
 html[data-theme="dark"] :is(.hero-slide, .project-card, .list-preview, .next-tile, .stage-thumb-frame, .case-hero, .case-fig-panel) .report-sheet {
   box-shadow:

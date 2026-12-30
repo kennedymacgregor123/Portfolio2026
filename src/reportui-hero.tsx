@@ -22,6 +22,9 @@ const WIN_H = 820
     It covers the lower half, eased at both ends, so the window dissolves with
     no visible line, and its shadow goes with it. */
 const FADE = [[0, 1], [0.15, 0.96], [0.3, 0.83], [0.45, 0.63], [0.6, 0.4], [0.75, 0.19], [0.88, 0.05], [1, 0]] as const
+/** The fading layer reaches this far past the frame (screen px), or its mask
+    would cut the window's shadow off in a straight line at the frame's edge. */
+const ROOM = 120
 /** Where the report sheet's middle sits across the window, for narrow heroes. */
 
 export const INK = "var(--rh-ink, #2d3340)"
@@ -517,22 +520,20 @@ function Report() {
 
 export function ReportUIHero() {
   const frameRef = useRef<HTMLDivElement>(null)
-  const [fit, setFit] = useState({ scale: 0.45, left: 0, top: 0, foot: 1, cropped: false })
+  const [fit, setFit] = useState({ scale: 0.45, left: 0, top: 0, cropped: false })
   const t = useBuildClock()
 
-  /* The window shows at its full width, so the chat and the report are both in
-     view, on a phone too. Its foot has faded away, so it may run past the
-     frame's: that makes it larger, and leaves less empty card around it. */
+  /* The whole window sits in the frame, centred, so its padding shows evenly
+     all round, at every width: on a phone too, it's shown whole rather than
+     cropped, so the chat and the report are both in view. */
   useLayoutEffect(() => {
     const frame = frameRef.current
     if (!frame) return
     const run = () => {
       const w = frame.clientWidth
       const h = frame.clientHeight
-      const scale = Math.min((w * 0.94) / WIN_W, (h * 1.16) / WIN_H)
-      const tall = WIN_H * scale
-      const top = Math.max(h * 0.07, (h - tall * 0.9) / 2)
-      setFit({ scale, left: (w - WIN_W * scale) / 2, top, foot: Math.min(tall, h - top), cropped: false })
+      const scale = Math.min((w * 0.94) / WIN_W, (h * 0.92) / WIN_H)
+      setFit({ scale, left: (w - WIN_W * scale) / 2, top: (h - WIN_H * scale) / 2, cropped: false })
     }
     run()
     const ro = new ResizeObserver(run)
@@ -547,10 +548,11 @@ export function ReportUIHero() {
             frame is far taller than the window, and a frame-based fade would
             end below it. */}
         <div
-          className={`report-window-fade absolute inset-0 overflow-hidden ${fit.cropped ? "cropped" : ""}`}
+          className={`report-window-fade absolute ${fit.cropped ? "cropped" : ""}`}
           style={
             {
-              "--fade-y": `linear-gradient(to bottom, ${FADE.map(([y, a]) => `rgb(0 0 0 / ${a}) ${fit.top + fit.foot * (0.45 + 0.55 * y)}px`).join(", ")})`,
+              inset: -ROOM,
+              "--fade-y": `linear-gradient(to bottom, ${FADE.map(([y, a]) => `rgb(0 0 0 / ${a}) ${ROOM + fit.top + WIN_H * fit.scale * (0.45 + 0.55 * y)}px`).join(", ")})`,
             } as React.CSSProperties
           }
         >
@@ -559,8 +561,8 @@ export function ReportUIHero() {
             style={{
               width: WIN_W,
               height: WIN_H,
-              left: fit.left,
-              top: fit.top,
+              left: ROOM + fit.left,
+              top: ROOM + fit.top,
               transform: `scale(${fit.scale})`,
               transformOrigin: "top left",
             }}

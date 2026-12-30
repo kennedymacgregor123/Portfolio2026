@@ -77,9 +77,13 @@ html[data-layout="panel"] .loop {
     translate: none !important;
   }
   .loop-hero { bottom: 5.5rem; }
-  /* The report window keeps its own small margin at the top and fades out by
-     the caption, so its frame needs none. */
-  .p-artifacts .loop-hero { inset: 0 0.5rem 5.5rem; }
+  /* The report is a window inside a card: clear space keeps their edges apart,
+     and leaves room for a wider shadow than elsewhere. */
+  .p-artifacts .loop-hero {
+    inset: 1.75rem 2rem 6.5rem;
+    --window-shadow: 0 12px 40px -6px rgb(15 15 15 / 0.05), 0 40px 120px -14px rgb(15 15 15 / 0.13);
+    --window-shadow-dark: 0 12px 40px -6px rgb(0 0 0 / 0.3), 0 40px 120px -14px rgb(0 0 0 / 0.6);
+  }
   .grid-caption { will-change: transform; transition: background-color 300ms ease, border-color 300ms ease, box-shadow 300ms ease; }
   /* Off centre a card is only its outline and its name. */
   .loop-card:not(.is-on) .grid-caption {

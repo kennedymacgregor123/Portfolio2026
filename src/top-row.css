@@ -167,15 +167,15 @@ html[data-layout="panel"] .panel-surface > main.case-page { padding-top: 36px; p
 /* The role comes before the clock: as the window narrows the weather goes,
    then the time (back on hover), then the clock. Only where even the pill
    would meet the tabs does the role go, and the clock takes its place. */
-@media (min-width: 990px) and (max-width: 1079px) {
+@media (min-width: 900px) and (max-width: 1079px) {
   html[data-layout="panel"] .top-clock .corner-city { display: none; }
   html[data-layout="panel"] .top-clock .corner-clock:not(.is-open) .corner-time { display: none; }
   html[data-layout="panel"] .top-clock .corner-clock:not(.is-open) { padding: 0 9px; }
 }
-@media (min-width: 820px) and (max-width: 989px) {
+@media (min-width: 740px) and (max-width: 899px) {
   html[data-layout="panel"] .top-clock { display: none; }
 }
-@media (min-width: 640px) and (max-width: 819px), (max-width: 359px) {
+@media (min-width: 640px) and (max-width: 739px) {
   .top-role { display: none; }
 }
 
@@ -284,6 +284,21 @@ html[data-theme="dark"] .name-card-hand g { stroke: var(--ink-1); }
   html[data-layout="panel"] .top-row .top-name { height: 36px; }
   .name-card { font-size: 15px; }
   html[data-layout="panel"] .panel-surface { border-radius: 28px 28px 0 0; }
+  /* The panel's round top stays put while the page scrolls: the row carries
+     the two corners, so everything slides out of sight inside the grey. */
+  html[data-layout="panel"] .top-row::after {
+    content: "";
+    position: absolute;
+    z-index: -1;
+    top: 100%;
+    right: 0;
+    left: 0;
+    height: 28px;
+    background:
+      radial-gradient(circle at 100% 100%, transparent 27.5px, var(--page) 28px) 0 0 / 28px 28px no-repeat,
+      radial-gradient(circle at 0 100%, transparent 27.5px, var(--page) 28px) 100% 0 / 28px 28px no-repeat;
+    pointer-events: none;
+  }
   html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(40px, 13svh, 128px); }
   /* The grid: less room above and below than on wider screens. */
   html[data-layout="panel"] .panel-surface > main:has(.grid-fit) { padding-top: 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }

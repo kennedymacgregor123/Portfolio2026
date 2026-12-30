@@ -14,7 +14,7 @@ import { ModeSwitch, useMode } from "./home"
 import { useWeather } from "./weather"
 
 const NAME = "Kennedy MacGregor"
-const ROLE = "Senior product designer"
+const ROLE = "Product designer"
 
 /**
  * A hand drawn in pen, for the name's easter egg: an open palm and two

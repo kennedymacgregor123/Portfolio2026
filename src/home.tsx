@@ -120,7 +120,7 @@ function ProjectGrid({ onOpen }: { onOpen: OpenProject }) {
             onClick={(e) => onOpen(e, p.href)}
             style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
             className={`project-card case-media group relative block overflow-hidden no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground lg:aspect-auto ${
-              lead ? "aspect-[4/5] sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
+              lead ? "aspect-[20/19] sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
             }`}
           >
             {/* The hero fills the tile above the caption pane. */}

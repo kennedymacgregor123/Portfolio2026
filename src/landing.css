@@ -538,16 +538,13 @@ dd {
   mask-image: var(--fade-y), var(--fade-x);
   mask-composite: intersect;
 }
-/* The window's edge: a white rim inside a hairline, then three shadows, close
-   to wide, that lift it off the card. Drawn large, as the window is scaled to
-   half size or less. */
+/* The window is whiter than its card and has no outline: a wide, soft shadow
+   alone lifts it. Drawn large, as the window is scaled to about half size. */
 .report-window {
+  --rh-window: #fff;
   box-shadow:
-    inset 0 0 0 2px #fff,
-    0 0 0 1.5px rgba(15, 15, 15, 0.09),
-    0 6px 14px rgba(15, 15, 15, 0.07),
-    0 20px 56px -4px rgba(15, 15, 15, 0.16),
-    0 40px 130px -10px rgba(15, 15, 15, 0.22);
+    0 12px 40px -6px rgba(15, 15, 15, 0.05),
+    0 40px 140px -10px rgba(15, 15, 15, 0.12);
 }
 /* In the next-project tile the window is drawn at about a quarter size, so
    its shadow shrinks to a grey smudge. There it gets one drawn about four

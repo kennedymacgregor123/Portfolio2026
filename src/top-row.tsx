@@ -11,6 +11,7 @@ import "./top-row.css"
 
 import { Clock, setSky, ThemeToggle, useTheme } from "./corners"
 import { ModeSwitch, useMode } from "./home"
+import { HOME_START } from "./project-stage"
 import { useWeather } from "./weather"
 
 const NAME = "Kennedy MacGregor"
@@ -56,18 +57,25 @@ function WavingHand() {
   )
 }
 
+/** Two taps closer together than this are a double tap. */
+const DOUBLE_TAP_MS = 350
+
 /**
  * The name and role, with a small card under them saying who this is. Hovering or
  * tabbing to the name opens the card, and a click goes home to Work. On a
- * phone or any touch screen a tap opens and closes the card instead: Work is
- * in the menu there.
+ * phone or any touch screen a tap opens and closes the card instead, and two
+ * quick taps go home.
  */
-function Name({ onHome }: { onHome: () => void }) {
+function Name({ onHome, onDoubleTap }: { onHome: () => void; onDoubleTap: () => void }) {
   const [open, setOpen] = useState(false)
   /* Opened by a tap: a layer behind the card then catches the tap that closes
      it, so it doesn't also open the project underneath. */
   const [tapped, setTapped] = useState(false)
   const spot = useRef<HTMLDivElement>(null)
+  /* When the last tap landed, and what pressed the name: some browsers leave
+     the pointer's type off the click itself. */
+  const lastTap = useRef(-Infinity)
+  const pressedBy = useRef("")
   useEffect(() => {
     if (!open) return
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false)
@@ -99,13 +107,21 @@ function Name({ onHome }: { onHome: () => void }) {
         href="#"
         onFocus={(e) => e.currentTarget.matches(":focus-visible") && setOpen(true)}
         onBlur={() => !tapped && setOpen(false)}
+        onPointerDown={(e) => {
+          pressedBy.current = e.pointerType
+        }}
         onClick={(e) => {
           e.preventDefault()
           // A key press has no pointer, and always goes home.
-          const pointer = (e.nativeEvent as PointerEvent).pointerType
+          const pointer = (e.nativeEvent as PointerEvent).pointerType || (e.detail ? pressedBy.current : "")
           if (pointer && (pointer === "touch" || phone())) {
+            /* The first tap acts at once rather than waiting to see if a
+               second follows; the second then closes the card and goes home. */
+            const double = e.timeStamp - lastTap.current < DOUBLE_TAP_MS
+            lastTap.current = double ? -Infinity : e.timeStamp
             setTapped(true)
-            setOpen(!open)
+            setOpen(!double && !open)
+            if (double) onDoubleTap()
           } else onHome()
         }}
         className="top-name site-name float-glass"
@@ -127,7 +143,9 @@ function Name({ onHome }: { onHome: () => void }) {
         <span aria-hidden className="name-card-hand">
           <WavingHand />
         </span>
-        <p id="name-card-text">Senior product designer specializing in AI features for data-heavy products.</p>
+        <p id="name-card-text">
+          Senior product designer specializing in AI features for <span className="whitespace-nowrap">data-heavy</span> products.
+        </p>
       </div>
     </div>
   )
@@ -243,11 +261,19 @@ export function TopRow({ tab, inProject = false, onTab }: { tab: Tab; inProject?
   const weather = useWeather()
   const work = tab === "work" && !inProject
   const current: Current = inProject ? "true" : "page"
+  /* Home, or back to its start when already there: the top of the page, and
+     the carousel's first project. */
+  const goToStart = () => {
+    if (!work) return onTab("work")
+    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches
+    window.scrollTo({ top: 0, behavior: reduced ? "auto" : "smooth" })
+    window.dispatchEvent(new Event(HOME_START))
+  }
   return (
     <>
       <header className="top-row">
         <div className="top-row-start">
-          <Name onHome={() => onTab("work")} />
+          <Name onHome={() => onTab("work")} onDoubleTap={goToStart} />
         </div>
         <Tabs tab={tab} current={current} onTab={onTab} />
         <div className="top-row-end">

@@ -65,6 +65,9 @@ function Rail({ index, onPick }: { index: number; onPick: (i: number) => void })
   )
 }
 
+/** Sent to the window to turn the carousel back to its first project. */
+export const HOME_START = "home-start"
+
 /**
  * The projects as an endless vertical loop. The one in the centre locks into
  * frame and plays; its neighbours wait smaller above and below, fading towards
@@ -270,6 +273,8 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
       e.preventDefault()
       step(d)
     }
+    const onStart = () => pick(0)
+    window.addEventListener(HOME_START, onStart)
     el.addEventListener("wheel", onWheel, { passive: false })
     el.addEventListener("touchstart", onTouch, { passive: true })
     el.addEventListener("touchend", onLift, { passive: true })
@@ -283,6 +288,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
       el.removeEventListener("touchcancel", onLift)
       el.removeEventListener("scroll", onScroll)
       window.removeEventListener("keydown", onKey)
+      window.removeEventListener(HOME_START, onStart)
       window.clearTimeout(idle)
       cancelAnimationFrame(tween.current)
     }

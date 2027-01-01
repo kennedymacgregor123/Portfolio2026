@@ -180,17 +180,19 @@ html[data-layout="panel"] .panel-surface > main.case-page { padding-top: 36px; p
 }
 
 /* The card under the name: who this is, with the hand waving above it. */
-.name-spot { position: relative; }
+/* A little wider than the name's pill, whatever that comes to, so the text
+   fills it in two even lines, starting level with the name. Two quick taps are
+   the name's own, so they never zoom the page. */
+.name-spot { position: relative; touch-action: manipulation; }
 /* Behind the name and its card, over everything else, while a tap has it open. */
 .name-card-away { position: fixed; inset: 0; }
 .name-card {
   position: absolute;
   z-index: 1;
   top: calc(100% + 8px);
+  right: -20px;
   left: 0;
-  width: max-content;
-  max-width: min(13.5rem, calc(100vw - 2 * var(--gutter)));
-  padding: 14px 16px 15px;
+  padding: 14px 13px 15px;
   border: 1px solid #fff;
   border-radius: 20px;
   background: color-mix(in oklab, var(--bar) 88%, transparent);
@@ -282,7 +284,7 @@ html[data-theme="dark"] .name-card-hand g { stroke: var(--ink-1); }
   }
   html[data-layout="panel"] :is(.top-tabs, .top-row-end, .top-clock) { display: none; }
   html[data-layout="panel"] .top-row .top-name { height: 36px; }
-  .name-card { font-size: 15px; }
+  .name-card { font-size: 14px; }
   html[data-layout="panel"] .panel-surface { border-radius: 28px 28px 0 0; }
   /* The panel's round top stays put while the page scrolls: the row carries
      the two corners, so everything slides out of sight inside the grey. */

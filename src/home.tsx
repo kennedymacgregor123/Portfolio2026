@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, useSyncExternalStore } from "react"
+import { useEffect, useLayoutEffect, useRef, useState, useSyncExternalStore } from "react"
 import { createPortal } from "react-dom"
 import { ArrowRight, ArrowUpRight, GalleryHorizontalEnd, LayoutGrid, List } from "lucide-react"
 
@@ -102,6 +102,83 @@ export function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode)
   )
 }
 
+/* On phones the cards stack: how far apart they sit (gap-10 is 40px), and how
+   faded the far edge of a card gets while another one is in focus (0 is clear,
+   1 is gone). The edge nearest the card in focus stays clear. */
+const PHONE_GAP = "gap-10"
+const PHONE_FADE = 0.95
+
+/**
+ * On phones, fades every card but the one in focus, more and more with distance
+ * from it: a veil of the panel's own colour lies over each card, clear at the
+ * near edge. It is fitted to the part on screen, so a card below is all but gone
+ * by the foot of the screen, and one above by the header. The point of focus runs
+ * from the first card's middle to the last one's as the page scrolls from top
+ * to foot, so each card has its turn on any height of screen. Positions are
+ * measured only when the layout changes; scrolling only sets the
+ * veils' opacity and their transform.
+ */
+function usePhoneFade(grid: React.RefObject<HTMLDivElement | null>) {
+  useLayoutEffect(() => {
+    const el = grid.current!
+    const cards = [...el.children] as HTMLElement[]
+    const veils = cards.map((c) => c.querySelector<HTMLElement>(".card-veil")!)
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)")
+    let mids: number[] = []
+    let tops: number[] = []
+    let heights: number[] = []
+    let header = 0
+    let room = 0
+    let frame = 0
+    const draw = () => {
+      frame = 0
+      const on = phone.matches && !still.matches && room > 0
+      const first = mids[0]!
+      const focus = first + (mids[mids.length - 1]! - first) * Math.min(1, Math.max(0, window.scrollY / room))
+      veils.forEach((v, i) => {
+        if (!on) return void (v.style.opacity = "0")
+        /* How far focus has gone towards the neighbour: 0 here, 1 there. Two
+           cards trading places are both clear halfway. */
+        const next = mids[i + (focus > mids[i]! ? 1 : -1)]
+        const away = next === undefined ? 0 : Math.min(1, (focus - mids[i]!) / (next - mids[i]!))
+        const t = Math.max(0, (away - 0.4) / 0.6)
+        v.style.opacity = String(PHONE_FADE * t * t * (3 - 2 * t))
+        /* Each runs a little past the edge it fades towards, so a phone's
+           shrinking address bar never uncovers its end. */
+        const top = tops[i]! - window.scrollY
+        const h = heights[i]!
+        const fit = (seen: number) => Math.min(1, Math.max(0.1, seen / h))
+        v.style.transform =
+          focus > mids[i]! ? `translateY(100%) scaleY(${-fit(top + h - header + 20)})` : `scaleY(${fit(window.innerHeight + 60 - top)})`
+      })
+    }
+    const measure = () => {
+      mids = cards.map((c) => c.offsetTop + c.offsetHeight / 2)
+      tops = cards.map((c, i) => c.getBoundingClientRect().top + window.scrollY + veils[i]!.offsetTop)
+      heights = veils.map((v) => v.offsetHeight)
+      header = document.querySelector<HTMLElement>(".top-row")?.offsetHeight ?? 0
+      room = document.documentElement.scrollHeight - window.innerHeight
+      draw()
+    }
+    const onScroll = () => {
+      frame ||= requestAnimationFrame(draw)
+    }
+    measure()
+    const ro = new ResizeObserver(measure)
+    ro.observe(el)
+    window.addEventListener("resize", measure)
+    window.addEventListener("scroll", onScroll, { passive: true })
+    still.addEventListener("change", draw)
+    return () => {
+      cancelAnimationFrame(frame)
+      ro.disconnect()
+      window.removeEventListener("resize", measure)
+      window.removeEventListener("scroll", onScroll)
+      still.removeEventListener("change", draw)
+    }
+  }, [grid])
+}
+
 /**
  * Every project at once, as a bento that fills the screen: the first
  * project large on the left, the rest stacked beside it (and, as more are
@@ -109,33 +186,37 @@ export function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode)
  * title and blurb on a pane of frosted glass floating at its foot.
  */
 function ProjectGrid({ onOpen }: { onOpen: OpenProject }) {
+  const grid = useRef<HTMLDivElement>(null)
+  usePhoneFade(grid)
   return (
-    <div className="grid-fit mx-auto grid w-full max-w-[64rem] gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:auto-rows-[minmax(15rem,1fr)]">
+    <div ref={grid} className={`grid-fit mx-auto grid w-full max-w-[64rem] ${PHONE_GAP} sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:auto-rows-[minmax(15rem,1fr)]`}>
       {PROJECTS.map((p, i) => {
         const lead = i === 0
         return (
-          <a
-            key={p.id}
-            href={p.href}
-            onClick={(e) => onOpen(e, p.href)}
-            style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
-            className={`project-card case-media group relative block overflow-hidden no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground lg:aspect-auto ${
-              lead ? "max-sm:pt-[calc(49%+2.5rem)] max-sm:pb-3 sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
-            }`}
-          >
-            {/* The hero fills the tile above the caption pane. On phones the lead's
-                pane sits in the flow, where the window's fade runs out. */}
-            <div className={`hero-slide pointer-events-none absolute inset-x-0 top-0 ${lead ? "max-sm:top-3.5 max-sm:aspect-[5/3] sm:bottom-[7.5rem] lg:bottom-[5.5rem]" : "bottom-[7.5rem] lg:bottom-[6.25rem]"}`}>
-              {lead ? p.hero : (p.preview ?? p.hero)}
-            </div>
-            <div className={`grid-caption float-glass absolute inset-x-3 bottom-3 rounded-[14px] px-4 py-3.5 ${lead ? "max-sm:relative max-sm:inset-auto max-sm:mx-3" : ""}`}>
-              <div className="flex items-center justify-between gap-3">
-                <h3 className="project-title">{p.title}</h3>
-                <ArrowUpRight className="grid-arrow size-4 shrink-0 text-[#7a7a77]" strokeWidth={1.8} aria-hidden />
+          <div key={p.id} className="relative sm:contents">
+            <a
+              href={p.href}
+              onClick={(e) => onOpen(e, p.href)}
+              style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
+              className={`project-card case-media group relative block overflow-hidden no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground lg:aspect-auto ${
+                lead ? "max-sm:pt-[calc(49%+2.5rem)] max-sm:pb-3 sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
+              }`}
+            >
+              {/* The hero fills the tile above the caption pane. On phones the lead's
+                  pane sits in the flow, where the window's fade runs out. */}
+              <div className={`hero-slide pointer-events-none absolute inset-x-0 top-0 ${lead ? "max-sm:top-3.5 max-sm:aspect-[5/3] sm:bottom-[7.5rem] lg:bottom-[5.5rem]" : "bottom-[7.5rem] lg:bottom-[6.25rem]"}`}>
+                {lead ? p.hero : (p.preview ?? p.hero)}
               </div>
-              <p className={`project-blurb mt-0.5 text-[13px] ${lead ? "line-clamp-3" : "line-clamp-3 lg:line-clamp-2"}`}>{p.blurb}</p>
-            </div>
-          </a>
+              <div className={`grid-caption float-glass absolute inset-x-3 bottom-3 rounded-[14px] px-4 py-3.5 ${lead ? "max-sm:relative max-sm:inset-auto max-sm:mx-3" : ""}`}>
+                <div className="flex items-center justify-between gap-3">
+                  <h3 className="project-title">{p.title}</h3>
+                  <ArrowUpRight className="grid-arrow size-4 shrink-0 text-[#7a7a77]" strokeWidth={1.8} aria-hidden />
+                </div>
+                <p className={`project-blurb mt-0.5 text-[13px] ${lead ? "line-clamp-3" : "line-clamp-3 lg:line-clamp-2"}`}>{p.blurb}</p>
+              </div>
+            </a>
+            <span className="card-veil sm:hidden" aria-hidden />
+          </div>
         )
       })}
     </div>

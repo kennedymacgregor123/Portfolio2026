@@ -302,8 +302,13 @@ html[data-theme="dark"] .name-card-hand g { stroke: var(--ink-1); }
     pointer-events: none;
   }
   html[data-layout="panel"] .panel-surface > main.about-page { padding-top: clamp(40px, 13svh, 128px); }
-  /* The grid: less room above and below than on wider screens. */
-  html[data-layout="panel"] .panel-surface > main:has(.grid-fit) { padding-top: 16px; padding-bottom: calc(24px + env(safe-area-inset-bottom, 0px)); }
+  /* The grid: the same space above, between and below the cards. The cards'
+     own wrapper adds 8px at the top. */
+  html[data-layout="panel"] .panel-surface > main:has(.grid-fit) {
+    --card-gap: 40px;
+    padding-top: calc(var(--card-gap) - 8px);
+    padding-bottom: max(var(--card-gap), env(safe-area-inset-bottom, 0px));
+  }
 
   .top-menu { display: block; position: relative; }
   .top-menu-away { position: fixed; inset: 0; }

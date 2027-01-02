@@ -102,10 +102,11 @@ export function ModeSwitch({ mode, onChange }: { mode: Mode; onChange: (m: Mode)
   )
 }
 
-/* On phones the cards stack: how far apart they sit (gap-10 is 40px), and how
+/* On phones the cards stack: how far apart they sit (--card-gap in
+   top-row.css, which also sets the space above and below them), and how
    faded the far edge of a card gets while another one is in focus (0 is clear,
    1 is gone). The edge nearest the card in focus stays clear. */
-const PHONE_GAP = "gap-10"
+const PHONE_GAP = "gap-[var(--card-gap)]"
 const PHONE_FADE = 0.95
 
 /**
@@ -199,11 +200,12 @@ function ProjectGrid({ onOpen }: { onOpen: OpenProject }) {
               onClick={(e) => onOpen(e, p.href)}
               style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
               className={`project-card case-media group relative block overflow-hidden no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground lg:aspect-auto ${
-                lead ? "max-sm:pt-[calc(49%+2.5rem)] max-sm:pb-3 sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
+                lead ? "max-sm:pt-[calc(50.5%+3rem)] max-sm:pb-3 sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
               }`}
             >
               {/* The hero fills the tile above the caption pane. On phones the lead's
-                  pane sits in the flow, where the window's fade runs out. */}
+                  pane sits in the flow, as far below where the window fades out as
+                  the window is from the card's top. */}
               <div className={`hero-slide pointer-events-none absolute inset-x-0 top-0 ${lead ? "max-sm:top-3.5 max-sm:aspect-[5/3] sm:bottom-[7.5rem] lg:bottom-[5.5rem]" : "bottom-[7.5rem] lg:bottom-[6.25rem]"}`}>
                 {lead ? p.hero : (p.preview ?? p.hero)}
               </div>

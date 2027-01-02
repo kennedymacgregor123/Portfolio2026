@@ -3,6 +3,13 @@ import { useState, type CSSProperties } from "react"
 const faviconUrl = (domain: string) =>
   `https://www.google.com/s2/favicons?domain=${encodeURIComponent(domain)}&sz=64`
 
+/** Favicons drawn as a circle, and the colour of it. Painted behind them, it
+    fills the corners, so each is a full square tile like the others. */
+const ROUND: Record<string, string> = {
+  "ramp.com": "#e4f222",
+  "amplitude.com": "#1d61f0",
+}
+
 /**
  * A company's mark: its favicon, or its first letter on a quiet grey square
  * when there is no domain or the image fails to load.
@@ -56,7 +63,7 @@ export function Logo({
       referrerPolicy="no-referrer"
       onError={() => setFailedFor(domain)}
       className={`inline-block shrink-0 object-contain align-middle ${className ?? ""}`}
-      style={box}
+      style={{ backgroundColor: ROUND[domain], ...box }}
     />
   )
 }

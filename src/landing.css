@@ -138,8 +138,12 @@ body {
 }
 /* Media sits on the header bar's surface, with its white edge. */
 .case-media {
-  border-radius: 16px;
-  border: 1px solid #fff;
+  --card-radius: 16px;
+  --card-edge: 1px;
+  /* Between a project card's edge and the pane holding its title. */
+  --caption-gap: 8px;
+  border-radius: var(--card-radius);
+  border: var(--card-edge) solid #fff;
   background: var(--bar);
   box-shadow:
     0 1px 2px rgba(15, 15, 15, 0.04),
@@ -1749,7 +1753,10 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
   --lift-x: 4px;
   --lift-y: -8px;
 }
+/* The pane's corners share a centre with the card's: the card's radius, less
+   its edge and the gap between them. */
 .grid-caption {
+  border-radius: max(0px, calc(var(--card-radius) - var(--card-edge) - var(--caption-gap)));
   transition: background-color 300ms ease;
 }
 .project-card:hover .grid-caption {

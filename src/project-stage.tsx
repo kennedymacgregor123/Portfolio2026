@@ -320,7 +320,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
                   <Playing.Provider value={play.live}>
                     <div key={play.run} className="hero-slide loop-hero pointer-events-none absolute inset-x-0 top-0" inert>{p.hero}</div>
                   </Playing.Provider>
-                  <div className="grid-caption float-glass absolute inset-x-3 bottom-3 rounded-[14px] px-4 py-3.5">
+                  <div className="grid-caption float-glass absolute inset-x-(--caption-gap) bottom-(--caption-gap) px-4 py-3.5">
                     <div className="flex items-center justify-between gap-3">
                       <h2 className="project-title">{p.title}</h2>
                       <ArrowUpRight className="grid-arrow size-4 shrink-0 text-[#7a7a77]" strokeWidth={1.8} aria-hidden />

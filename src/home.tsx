@@ -200,7 +200,7 @@ function ProjectGrid({ onOpen }: { onOpen: OpenProject }) {
               onClick={(e) => onOpen(e, p.href)}
               style={{ "--d": `${i * 70}ms` } as React.CSSProperties}
               className={`project-card case-media group relative block overflow-hidden no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-foreground lg:aspect-auto ${
-                lead ? "max-sm:pt-[calc(50.5%+3rem)] max-sm:pb-3 sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
+                lead ? "max-sm:pt-[calc(50.5%+3rem)] max-sm:pb-(--caption-gap) sm:col-span-2 sm:aspect-[16/10] lg:col-span-2 lg:row-span-2" : "aspect-[4/5]"
               }`}
             >
               {/* The hero fills the tile above the caption pane. On phones the lead's
@@ -209,7 +209,7 @@ function ProjectGrid({ onOpen }: { onOpen: OpenProject }) {
               <div className={`hero-slide pointer-events-none absolute inset-x-0 top-0 ${lead ? "max-sm:top-3.5 max-sm:aspect-[5/3] sm:bottom-[7.5rem] lg:bottom-[5.5rem]" : "bottom-[7.5rem] lg:bottom-[6.25rem]"}`}>
                 {lead ? p.hero : (p.preview ?? p.hero)}
               </div>
-              <div className={`grid-caption float-glass absolute inset-x-3 bottom-3 rounded-[14px] px-4 py-3.5 ${lead ? "max-sm:relative max-sm:inset-auto max-sm:mx-3" : ""}`}>
+              <div className={`grid-caption float-glass absolute inset-x-(--caption-gap) bottom-(--caption-gap) px-4 py-3.5 ${lead ? "max-sm:relative max-sm:inset-auto max-sm:mx-(--caption-gap)" : ""}`}>
                 <div className="flex items-center justify-between gap-3">
                   <h3 className="project-title">{p.title}</h3>
                   <ArrowUpRight className="grid-arrow size-4 shrink-0 text-[#7a7a77]" strokeWidth={1.8} aria-hidden />

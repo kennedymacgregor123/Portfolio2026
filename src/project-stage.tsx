@@ -327,7 +327,7 @@ export function ProjectStage({ onOpen }: { onOpen: OpenProject }) {
                     </div>
                     <p className="project-blurb mt-0.5 text-[13px]">{p.blurb}</p>
                   </div>
-                  <a href={p.href} aria-label={on ? `Open ${p.title}` : `Show ${p.title}`} tabIndex={on ? 0 : -1} className="absolute inset-0 rounded-2xl focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground"
+                  <a href={p.href} aria-label={on ? `Open ${p.title}` : `Show ${p.title}`} tabIndex={on ? 0 : -1} className="absolute inset-0 rounded-[inherit] focus-visible:outline-2 focus-visible:-outline-offset-4 focus-visible:outline-foreground"
                     onClick={(e) => {
                       if (on) return onOpen(e, p.href)
                       e.preventDefault()

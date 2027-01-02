@@ -1724,6 +1724,11 @@ main:has(.hero-slide a:focus-visible) .title-chevron,
 
 /* Grid cards: each rises in turn and lifts on hover, its caption pane
    brightening and its arrow nudging out. */
+:is(.project-card, .loop-card) {
+  /* Rounder than other media, so the title pane has room and round corners. */
+  --card-radius: 20px;
+  --caption-gap: 10px;
+}
 .project-card {
   animation: view-in 450ms cubic-bezier(0.4, 0, 0.2, 1) var(--d, 0ms) both;
   transition:

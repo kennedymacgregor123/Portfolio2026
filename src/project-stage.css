@@ -71,7 +71,7 @@ html[data-layout="panel"] .loop {
     position: absolute;
     inset: 0;
     overflow: clip;
-    border-radius: 15px;
+    border-radius: calc(var(--card-radius) - var(--card-edge));
     animation: none;
     box-shadow: none !important;
     translate: none !important;

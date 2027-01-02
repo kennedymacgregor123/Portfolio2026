@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <title>Page not found — Kennedy MacGregor</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <!-- The site's pages live behind a hash. An address typed as a path, such
+         as /about, goes to its page. -->
+    <script>
+      var name = location.pathname.replace(/^\/+|\/+$/g, "").toLowerCase()
+      if (["about", "writing", "articles", "artifacts", "citations", "planned-badges"].indexOf(name) > -1) location.replace("/#" + name)
+      var dark = matchMedia("(prefers-color-scheme: dark)").matches
+      try { dark = localStorage.getItem("theme") ? localStorage.getItem("theme") === "dark" : dark } catch (e) {}
+      if (dark) document.documentElement.className = "dark"
+    </script>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; text-align: center; background: #ecece9; color: #4a4a4a; font: 17px/1.4 "Inter Variable", Inter, system-ui, -apple-system, sans-serif; }
+      h1 { margin: 0 0 8px; font-size: 22px; font-weight: 500; color: #0f0f0f; }
+      p { margin: 0; }
+      a { color: #0f0f0f; text-underline-offset: 3px; }
+      .dark body { background: #232322; color: #b4b4b0; }
+      .dark :is(h1, a) { color: #f1f1ef; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>Page not found</h1>
+      <p><a href="/">Go to the home page</a></p>
+    </main>
+  </body>
+</html>
